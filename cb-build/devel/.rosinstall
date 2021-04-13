@@ -1,0 +1,2 @@
+- setup-file:
+    local-name: /home/hargalaten/catkin_ws/src/seed/cb-build/devel/setup.sh

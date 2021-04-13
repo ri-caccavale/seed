@@ -1,0 +1,100 @@
+#####     #####     SEED version 4.0     #####     #####
+
+1- competition for variables resturcuted (under_development)
+
+2- sequential behaviors should be now faster, due to the new competition!
+
+3- NeuralNetwork api added to design simple neural networks (unstable)
+
+4- Random class added to utils (seed_geometry.h for now)
+
+5- Operator \ added to LTM, now tasks an variables can be represented as
+   natural language sentences using spaces between words. 
+
+6- Kinesthetic Teaching behaviors added (kinesthetic_teaching.h)
+
+
+
+#####     #####     SEED version 3.2     #####     #####
+
+1- vocalStream and say behaviors are added again, now are more stable
+
+
+
+
+#####     #####     SEED version 3.1     #####     #####
+
+1- behaviours are now correctly deallocated when removed from WM
+
+2- GUI updated (unstable)
+
+
+
+
+#####     #####     SEED version 3.0     #####     #####
+
+1- added a SWI-Prolog interface for the LTM (TOBEtested):
+	1.1 LTM_swipl.h is now the header for the LTM-like functions
+	1.2 LTM_swipl.cpp added for implementations
+
+   NOTE: differently from eclipseclp SWI can be downloaded from repository
+   	 at https://www.swi-prolog.org/build/PPA.html, the linkage should be
+   	 automatic (TOBEtested).
+
+2- added ltm_stream behavior
+
+3- now each WM node have a unique id.
+   
+   NOTE: the id is just a sequential number, it can be overfloting for very
+	 long executions, this have to be avoided (TODO). 
+
+4- threads are now detached (except for Alive that is still joined by the 
+	main process)
+
+5- sequential behaviors added
+
+
+
+
+#####     #####     SEED version 2.1     #####     #####
+
+1- reorganized LTM as an object:
+	1.1 LTM_eclipseclp.h is now the header for the LTM-like functions
+	1.2 LTM_eclipseclp.cpp added for implementations
+
+2- "map" changed to "unordered_map" to save computations
+
+3- added history for WMVs (unstable) (TOBEtested)
+
+4- seed_time fixed: the "elapsed" function was always negative
+
+5- GUI added, it is based on qt5. WARNING: now qt5 is a new dependacy of SEED
+
+
+
+
+#####     #####     SEED version 2.0     #####     #####
+
+1- learning enabled
+
+2- seed_utils added:
+	2.1- seed_debug
+	2.2- seed_geometry
+	2.3- seed_time
+	2.4- seed_cv (unstable)
+
+3- reorganized core functions in cpp/h files:
+	3.1- seed.h is now the core header instead of seed_header.h
+			NOTE: seed_header.h is still available for backward-compatibility
+	3.2- created cpp files:
+			3.2.1- seed.cpp
+			3.2.2- WM.cpp
+			3.2.3- behaviour.cpp
+
+4- seed namespace added
+
+5- changelog added
+
+ 
+		
+	
