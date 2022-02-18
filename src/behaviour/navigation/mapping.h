@@ -337,10 +337,10 @@ public:
         for( int i = 0; i< anchor.size(); i++ )
         {
             if(anchor[i].score>=SCORE_GOAL){
-                cv::line( mapImg, cv::Point(anchor[i].segment[0], anchor[i].segment[1]), cv::Point(anchor[i].segment[2], anchor[i].segment[3]), cv::Scalar(0,255,255), 3, CV_AA);
+                cv::line( mapImg, cv::Point(anchor[i].segment[0], anchor[i].segment[1]), cv::Point(anchor[i].segment[2], anchor[i].segment[3]), cv::Scalar(0,255,255), 3, cv::LINE_AA);
             }
             else {
-                cv::line( mapImg, cv::Point(anchor[i].segment[0], anchor[i].segment[1]), cv::Point(anchor[i].segment[2], anchor[i].segment[3]), cv::Scalar(0,150,150), 3, CV_AA);
+                cv::line( mapImg, cv::Point(anchor[i].segment[0], anchor[i].segment[1]), cv::Point(anchor[i].segment[2], anchor[i].segment[3]), cv::Scalar(0,150,150), 3, cv::LINE_AA);
             }
         }
 

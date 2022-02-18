@@ -15,6 +15,7 @@ git status
 
 Push updated versions:
 ```
+git add --all
 git commit -m "descriptive message"
 git push
 ```

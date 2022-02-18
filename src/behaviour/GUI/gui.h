@@ -16,6 +16,7 @@
 #include <qt5/QtWidgets/QPushButton>
 #include <qt5/QtWidgets/QProgressBar>
 #include <qt5/QtWidgets/QSlider>
+#include <qt5/QtWidgets/QSplitter>
 
 //examples from http://zetcode.com/gui/qt5/eventsandsignals/
 
@@ -59,21 +60,32 @@ public:
         frame = new QFrame(this);
         setCentralWidget(frame);
         
+        QSplitter *v_splitter = new QSplitter(Qt::Vertical,frame);
+        QSplitter *h_splitter = new QSplitter(Qt::Horizontal,frame);
         
-        QGridLayout *grid = new QGridLayout(frame);
+        //QGridLayout *grid = new QGridLayout(frame);
         
-        grid->addWidget(panel_wm(), 0, 0);
+        QWidget *widget_wm_graph = new GraphWidget(frame);
+        QWidget *widget_wm = panel_wm();
+        QWidget *widget_eg = panel_eg();
+        QWidget *widget_send = panel_send();
         
-        //grid->addWidget(panel_behavior(), 0, 1);
-        grid->addWidget(panel_eg(), 1, 0);
+        //grid->addWidget(widget_wm, 0, 0);
+        //grid->addWidget(widget_eg, 1, 0);
+        //grid->addWidget(widget_send, 2, 0, 1, 1);
         
-        grid->addWidget(panel_send(), 2, 0, 1, 1);
+        v_splitter->addWidget(widget_wm);
+        v_splitter->addWidget(widget_eg);
+        v_splitter->addWidget(widget_send);
         
-        //grid->addWidget(new GraphWidget(frame), 3, 0);
-        grid->addWidget(new GraphWidget(frame), 0, 1, 3, 1);
+        h_splitter->addWidget(v_splitter);
+        h_splitter->addWidget(widget_wm_graph);
+        
+        QHBoxLayout *layout = new QHBoxLayout(frame);
+        layout->addWidget(h_splitter);
 
         setWindowTitle(tr("Group Boxes"));
-        resize(860, 640);
+        //resize(860, 640);
         
         statusBar();
         

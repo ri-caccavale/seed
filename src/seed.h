@@ -18,7 +18,7 @@
 #include "std_msgs/String.h"
 #include "std_msgs/Float32.h"
 #include "std_msgs/UInt32.h"
-#include "opencv/cv.h"
+//#include "opencv/cv.h"
 #include "opencv2/opencv.hpp"
 #include "opencv2/ml/ml.hpp"
 #include "boost/random.hpp"
