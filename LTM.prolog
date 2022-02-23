@@ -345,7 +345,8 @@ schema(deliver\Object\from\Shelf,$[
 	[leave\Object\on\poor\from\poor_left,1,[Object\is\placed\on\self]] ],
 	[Object\is\placed\on\poor] ).
 
-schema(prepare\kit\in\sequence,$[
+%schema(prepare\kit\in\sequence,$[
+schema(prepare\kit,$[
 	[collect\components\in\sequence,1,["TRUE"]],
 	[deliver\components\in\sequence,1,["TRUE"]] ],
 	[tube\is\placed\on\poor] ).

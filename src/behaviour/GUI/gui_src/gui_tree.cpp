@@ -43,9 +43,11 @@ bool Node::releaser2qstring(WM_node *node, QString *qs){
             //ss<<"<u>"<<node->releaser[i]<<"</u>"; //html not enabled in qtree
             //ss<<"~"<<node->releaser[i];
             
-            qs->append("<i>");
+            //qs->append("<i>");
+            qs->append("<font color=\"DarkRed\">");
             qs->append(qstr);
-            qs->append("</i");
+            //qs->append("</i>");
+            qs->append("</font>");
         }
         //otherwise (is true) plot it as green
         else
@@ -82,9 +84,11 @@ bool Node::goal2qstring(WM_node *node, QString *qs){
             //ss<<"<font color=\"black\">"<<node->releaser[i]<<"</font>"; //html not enabled in qtree
             //ss<<"~"<<node->goal[i];
             
-            qs->append("<i>");
+            //qs->append("<i>");
+            qs->append("<font color=\"DarkRed\">");
             qs->append(qstr);
-            qs->append("</i>");
+            //qs->append("</i>");
+            qs->append("</font>");
         }
         //otherwise (is true) plot it as blue
         else{
@@ -1084,7 +1088,7 @@ void GraphWidget::mouseMoveEvent(QMouseEvent* event)
     }
 }
 
-
+/*
 void GraphWidget::drawBackground(QPainter *painter, const QRectF &rect)
 {
     Q_UNUSED(rect);
@@ -1124,7 +1128,7 @@ void GraphWidget::drawBackground(QPainter *painter, const QRectF &rect)
     painter->setPen(Qt::black);
     painter->drawText(textRect, message);
 }
-
+*/
 
 void GraphWidget::scaleView(qreal scaleFactor)
 {
