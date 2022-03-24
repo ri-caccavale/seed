@@ -551,8 +551,10 @@ int main(int argc, char** argv) {
     //seed::LTM = new seed::LongTermMemory_eclipseclp(argc,argv);
     seed::LTM = new seed::LongTermMemory_swipl(argc,argv);
     
-    if( !seed::LTM->loadLTM(seed::SEED_HOME_PATH + "/LTM.prolog") )
+    if( !seed::LTM->loadLTM(seed::SEED_HOME_PATH + "/LTM/" + seed::SEED_NAME + "_LTM.prolog") ){
+        std::cout<<"SEED-ERROR: unable to find a LTM for the name "<<seed::SEED_NAME<<std::endl;
         return 1;
+    }
 
     signal(SIGSEGV,seed::faultHandler);
     

@@ -35,7 +35,12 @@ bool LongTermMemory_eclipseclp::loadLTM(std::string path){
     
     PlTermv args(1);
     args[0] = ltm_path.c_str();
-    PlQuery pq("consult", args);
+    try{
+        PlQuery pq("consult", args);
+    }
+    catch(const PlException& e){
+        return false;
+    }
     
     if ( pq.next_solution() ) {
         std::cout<<"SWI: consult("<<ltm_path<<") done!"<<std::endl;

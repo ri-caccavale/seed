@@ -32,12 +32,19 @@ bool LongTermMemory_swipl::loadLTM(std::string path){
 
     PlTermv args(1);
     args[0] = ltm_path.c_str();
-    PlQuery pq("consult", args);
-    if (pq.next_solution()) {
-        std::cout << "SWIPL: LTM loaded"<<std::endl;
-        return true;
-    } else {
-        std::cout << "SWIPL: LTM load fail"<<std::endl;
+
+    try{
+        PlQuery pq("consult", args);
+
+        if (pq.next_solution()) {
+            std::cout << "SWIPL: LTM loaded"<<std::endl;
+            return true;
+        } else {
+            std::cout << "SWIPL: LTM load fail"<<std::endl;
+            return false;
+        }
+    }
+    catch(const PlException& e){
         return false;
     }
 }
