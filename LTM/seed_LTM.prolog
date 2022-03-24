@@ -524,8 +524,8 @@ schema(joyStream,[],[]).
 schema(ltm(_),[],[]).
 schema(set(_,_,_),[],[]).
 schema(set(_,_),[],[]). %means only once
-schema(send(_,_,_,_),[],[]).
-schema(send(_,_,_),[],[]). %means only once
+schema(compete(_,_,_,_),[],[]).
+schema(compete(_,_,_),[],[]). %means only once
 
 schema(decide(_,_),[],[]).
 schema(freeze(_),[],[]).
@@ -550,7 +550,7 @@ schema(gui,[],[]).
 schema(randsetPlayer,[],[]).
 
 schema(sonarStreamLearn,[],[]).
-schema(send(_,_),[],[]).
+schema(compete(_,_),[],[]).
 
 schema(tmPlanner,[],[]).
 

@@ -96,30 +96,24 @@ class SetBehaviour : public WMVBehaviour{
 
 
 /*
-*   send a value to a WMV (suffer of contention):
-*       set(varName,varValue,rtm)
+*   compete to set a value for a WMV (suffer of contention):
+*       set(varName,varType,varValue)
 *           varName: name of the WMV to contend
+*           varType: type of the WMV to contend (string, bool, int, double)
 *           varValue: desired value (bool string or double)
-*           rtm: period-rate of sending (only once if 0)
 */
-class SendBehaviour : public WMVBehaviour{
+class CompeteBehaviour : public WMVBehaviour{
     public:
-    SendBehaviour(std::string instance){
+    CompeteBehaviour(std::string instance){
       setName(instance2vector(instance)[0]);
       setInstance(instance);
       setRtm(QUIESCENCE);
 
-      varowner = instance2vector(instance)[1];
-      varname = instance2vector(instance)[2];
+      //varowner = instance2vector(instance)[1]; //this is not used anymor from SEED 4.0
+      varowner = "none";
+      varname = instance2vector(instance)[1];
+      vartype = instance2vector(instance)[2];
       varvalue = instance2vector(instance)[3];
-
-      if(instance2vector(instance).size()==5)
-        rate = atof(instance2vector(instance)[4].c_str());
-      else
-        rate = 0;
-
-      vartype = getStringType(varvalue);
-      std::cout<<"vartype: "<<vartype<<"\n";
     }
 
     bool perceptualSchema(){
@@ -137,7 +131,10 @@ class SendBehaviour : public WMVBehaviour{
             wmv_compete<std::string>(varowner, varname, varvalue );
         }
 
-        cond_loop();
+        
+
+        //cond_loop();
+        updateRtm(1,2,1); //fixed at maximum
         pthread_mutex_unlock(&memMutex);
     }
     void exit(){
@@ -147,4 +144,84 @@ class SendBehaviour : public WMVBehaviour{
     }
 protected:
     std::string varowner;
+};
+
+
+
+/*
+*   solve the competition for a WMV (suffer of contention):
+*       solve(varName,topic,period)
+*           varName: name of the contended WMV 
+*           varType: type of the contended WMV (string, bool, int, double)
+*           topic: name of the toipic to publish with the retreived value
+*           period: duration of the competition (time to compete to that variable)
+*/
+class SolveBehaviour : public WMVBehaviour{
+    public:
+    SolveBehaviour(std::string instance){
+      setName(instance2vector(instance)[0]);
+      setInstance(instance);
+      setRtm(QUIESCENCE);
+
+      //varowner = instance2vector(instance)[1]; //this is not used anymor from SEED 4.0
+      varowner = "none";
+      varname = instance2vector(instance)[1];
+      vartype = instance2vector(instance)[2];
+      topic = instance2vector(instance)[3];
+
+      if(instance2vector(instance).size()==5)
+        rate = atof(instance2vector(instance)[4].c_str());
+      else
+        rate = 0;
+
+        if(vartype == "double"){
+            pb = nh.advertise<std_msgs::Float32>(topic, 1);
+        } else if(vartype == "int"){
+            pb = nh.advertise<std_msgs::UInt32>(topic, 1);
+        } else if(vartype == "bool"){
+            pb = nh.advertise<std_msgs::Bool>(topic, 1);
+        } else {
+            pb = nh.advertise<std_msgs::String>(topic, 1);
+        }
+
+    }
+
+    bool perceptualSchema(){
+      return true;
+      }
+    void motorSchema(){
+        pthread_mutex_lock(&memMutex);
+        if(vartype == "double"){
+            std_msgs::Float32 msg;
+            msg.data = wmv_solve<double>(varname);
+            pb.publish(msg);
+        } else if(vartype == "int"){
+            std_msgs::UInt32 msg;
+            msg.data = wmv_solve<double>(varname);
+            pb.publish(msg);
+        } else if(vartype == "bool"){
+            std_msgs::Bool msg;
+            msg.data = wmv_solve<bool>(varname);
+            pb.publish(msg);
+        } else {
+            std_msgs::String msg;
+            msg.data = wmv_solve<std::string>(varname);
+            pb.publish(msg);
+        }
+
+        cond_loop();
+        ros::spinOnce();
+        pthread_mutex_unlock(&memMutex);
+    }
+    void exit(){
+        pthread_mutex_lock(&memMutex);
+        wmv_set<double>(this->getInstance() + ".done",0);
+        pthread_mutex_unlock(&memMutex);
+    }
+protected:
+    std::string varowner;
+    std::string topic;
+
+    ros::NodeHandle nh;
+    ros::Publisher pb;
 };

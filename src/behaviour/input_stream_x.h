@@ -1,5 +1,7 @@
 #include "../seed_header.h"
 
+#include "seed/set_wmv.h"
+
 
 #ifndef INPUT_STREAM_X_H
 #define INPUT_STERAM_X_H
@@ -82,6 +84,8 @@ void ros_input_callback(const std_msgs::String::ConstPtr& msg){
 }
 
 
+
+
 class RosStreamBehaviour : public IOBehaviour{
 public:   
     RosStreamBehaviour(std::string instance){
@@ -90,7 +94,8 @@ public:
         setRtm(QUIESCENCE);
 
         sb=nh.subscribe(SEED_NAME + "/stream", 0, ros_input_callback);
-        
+
+        sr=nh.advertiseService(SEED_NAME + "/set_wmv", &RosStreamBehaviour::service_set_variable, this);
     }
     bool perceptualSchema(){
         //std::cin>>input;
@@ -131,10 +136,21 @@ public:
         ros_input="";
         
     }
+
+//service:
+
+    bool service_set_variable(seed::set_wmv::Request  &req, seed::set_wmv::Response &res){
+        wmv_set<double>(req.var,req.val);
+        res.result = true;
+        return true;
+    }
+
 protected:
     int importance;
     ros::NodeHandle nh;
     ros::Subscriber sb;
+
+    ros::ServiceServer sr;
 };
 
 
