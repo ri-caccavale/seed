@@ -54,7 +54,7 @@ public:
         
         //enable ROS image-stream
         image_transport::ImageTransport it(nh);
-        image_pub = it.advertise("image_show", 1);
+        image_pub = it.advertise(SEED_NAME + "/show", 1);
         
     }
     bool perceptualSchema(){

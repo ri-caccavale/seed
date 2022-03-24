@@ -55,6 +55,8 @@ double dtor(double);
 extern std::string SYS_HOME_PATH;
 extern std::string SEED_HOME_PATH;
 
+extern std::string SEED_NAME;
+
 extern pthread_mutex_t memMutex;
 extern std::string agentName;
 

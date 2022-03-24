@@ -27,6 +27,8 @@ pthread_mutex_t memMutex = PTHREAD_MUTEX_INITIALIZER;
 std::string SYS_HOME_PATH;
 std::string SEED_HOME_PATH;
 
+std::string SEED_NAME;
+
 std::string winner("none");
 
 int seed_wm_id = 0;
@@ -527,13 +529,24 @@ void *execution(void *arg){
  */
 int main(int argc, char** argv) {
 
-    ros::init(argc,argv,"seed");
+    //std::cout<<"SEED ARGS: ";
+    //for (int i = 0; i < argc; ++i)
+    //    std::cout << argv[i] << "|";
+    //std::cout<<std::endl;
+
+    seed::SEED_NAME = argc>1 ? "seed_" + std::string(argv[1]) : "seed";
+    std::cout<<"SEED, starting node "<<seed::SEED_NAME<<std::endl;
+
+    ros::init(argc,argv,seed::SEED_NAME);
+    //ros::init(argc,argv,"seed");
 
     seed::SEED_HOME_PATH = ros::package::getPath("seed");
     std::cout << seed::SEED_HOME_PATH << std::endl;
 
     seed::SYS_HOME_PATH = getenv("HOME");
     std::cout << seed::SYS_HOME_PATH << std::endl;
+
+    
     
     //seed::LTM = new seed::LongTermMemory_eclipseclp(argc,argv);
     seed::LTM = new seed::LongTermMemory_swipl(argc,argv);

@@ -88,11 +88,8 @@ public:
         setName(instance2vector(instance)[0]);
         setInstance(instance);
         setRtm(QUIESCENCE);
-        
-//        if ( agentName!="" )
-//            sb=nh.subscribe(agentName + "/seed_stream", 0, ros_input_callback);
-//        else
-            sb=nh.subscribe("seed_stream", 0, ros_input_callback);
+
+        sb=nh.subscribe(SEED_NAME + "/stream", 0, ros_input_callback);
         
     }
     bool perceptualSchema(){
