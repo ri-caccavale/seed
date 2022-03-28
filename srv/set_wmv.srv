@@ -1,4 +1,4 @@
-string var 
-float32 val 
+string variable 
+float32 value 
 --- 
 bool result

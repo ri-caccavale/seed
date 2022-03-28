@@ -1,6 +1,9 @@
 #include "../seed_header.h"
 
 #include "seed/set_wmv.h"
+#include "seed/set_reg.h"
+#include "seed/add_node.h"
+#include "seed/del_node.h"
 
 
 #ifndef INPUT_STREAM_X_H
@@ -43,16 +46,23 @@ public:
     }
     void motorSchema(){
         WM_node *son;
-        WM_node *req;
-
+        std::vector<WM_node *> reqs;
+        
+        //std::cout<< "SYSTEM: " << input << "\n";
+        
         pthread_mutex_lock(&memMutex);
-        if(WM!=NULL)
-            if((req=WM->getNodesByInstance(reqStream)[0]) != NULL){
-                son=req->addSon(input);
-                //son->ltMagnitude+=importance;
-            }
-            else
-                std::cout<<"SYSTEM: no requestStream!\n";
+        if(dead())
+            return;
+
+        reqs=WM->getNodesByInstance( reqStream );
+        if(reqs.size()>0){
+            
+            son=reqs[0]->addSon(input);
+            //son->ltMagnitude+=importance;
+        }
+        else
+            std::cout<<"SYSTEM: no requestStream!\n";
+        
         pthread_mutex_unlock(&memMutex);
         
     }
@@ -79,10 +89,6 @@ protected:
 
 std::string ros_input;
 
-void ros_input_callback(const std_msgs::String::ConstPtr& msg){
-    ros_input = msg->data;
-}
-
 
 
 
@@ -93,14 +99,24 @@ public:
         setInstance(instance);
         setRtm(QUIESCENCE);
 
-        sb=nh.subscribe(SEED_NAME + "/stream", 0, ros_input_callback);
+        sb=nh.subscribe(SEED_NAME + "/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
 
-        sr=nh.advertiseService(SEED_NAME + "/set_wmv", &RosStreamBehaviour::service_set_variable, this);
+        ss_wmv=nh.advertiseService(SEED_NAME + "/set_wmv", &RosStreamBehaviour::service_set_variable, this);
+        ss_reg=nh.advertiseService(SEED_NAME + "/set_reg", &RosStreamBehaviour::service_set_regulation, this);
+        ss_add=nh.advertiseService(SEED_NAME + "/add_node", &RosStreamBehaviour::service_add_node, this);
+        ss_del=nh.advertiseService(SEED_NAME + "/del_node", &RosStreamBehaviour::service_del_node, this);
     }
     bool perceptualSchema(){
         //std::cin>>input;
         pthread_mutex_lock(&memMutex);
         ros::spinOnce();
+
+        if(!ros::ok()){
+            std::cout<<"SEED (ros_stream): ROS shutdown received..."<<std::endl;
+            remove(WM);
+            ros_input = "";
+        }
+
         pthread_mutex_unlock(&memMutex);
         
         if(ros_input == "")
@@ -115,34 +131,78 @@ public:
     }
     void motorSchema(){
         WM_node *son;
-        WM_node *req;
+        std::vector<WM_node *> reqs;
         
         //std::cout<< "SYSTEM: " << input << "\n";
         
         pthread_mutex_lock(&memMutex);
-        if(WM!=NULL){
-            if((req=WM->getNodesByInstance( this->getInstance() )[0]) != NULL){
-                
-                if(req->son.size()!=0)
-                    remove(req->son[0]);
-                
-                son=req->addSon(ros_input);
-                //son->ltMagnitude+=importance;
-            }
-            else
-                std::cout<<"SYSTEM: no requestStream!\n";
+        if(dead())
+            return;
+
+        reqs=WM->getNodesByInstance( "requestStream" );
+        if(reqs.size()>0){
+            
+            son=reqs[0]->addSon(ros_input);
+            //son->ltMagnitude+=importance;
         }
+        else
+            std::cout<<"SYSTEM: no requestStream!\n";
+        
         pthread_mutex_unlock(&memMutex);
         ros_input="";
         
     }
 
+//callbacks:
+
+    void ros_input_callback(const std_msgs::String::ConstPtr& msg){
+        ros_input = msg->data;
+    }
+
 //service:
 
     bool service_set_variable(seed::set_wmv::Request  &req, seed::set_wmv::Response &res){
-        wmv_set<double>(req.var,req.val);
+        wmv_set<double>(req.variable,req.value);
         res.result = true;
         return true;
+    }
+
+    bool service_set_regulation(seed::set_reg::Request  &req, seed::set_reg::Response &res){
+        setContribution(req.source,req.instance,req.value);
+        res.result = true;
+        return true;
+    }
+
+    bool service_add_node(seed::add_node::Request  &req, seed::add_node::Response &res){
+        std::vector<WM_node *> reqs;
+
+        reqs=WM->getNodesByInstance( "requestStream" );
+        if(reqs.size()>0){
+            reqs[0]->addSon(req.instance);
+            //son->ltMagnitude+=importance;
+            res.result = true;
+        }
+        else{
+            std::cout<<"SYSTEM: no requestStream!\n";
+            res.result = false;
+        }
+
+        return res.result;
+    }
+
+    bool service_del_node(seed::del_node::Request  &req, seed::del_node::Response &res){
+        std::vector<WM_node *> reqs;
+
+        reqs=WM->getNodesByInstance( req.instance );
+        if(reqs.size()>0){
+            remove(reqs[0]);
+            res.result = true;
+        }
+        else{
+            res.result = false;
+        }
+
+        return res.result;
     }
 
 protected:
@@ -150,7 +210,10 @@ protected:
     ros::NodeHandle nh;
     ros::Subscriber sb;
 
-    ros::ServiceServer sr;
+    ros::ServiceServer ss_wmv;
+    ros::ServiceServer ss_reg;
+    ros::ServiceServer ss_add;
+    ros::ServiceServer ss_del;
 };
 
 

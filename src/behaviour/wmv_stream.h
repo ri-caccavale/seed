@@ -109,7 +109,7 @@ class CompeteBehaviour : public WMVBehaviour{
       setInstance(instance);
       setRtm(QUIESCENCE);
 
-      //varowner = instance2vector(instance)[1]; //this is not used anymor from SEED 4.0
+      //varowner = instance2vector(instance)[1]; //this is not used anymore from SEED 4.0
       varowner = "none";
       varname = instance2vector(instance)[1];
       vartype = instance2vector(instance)[2];

@@ -72,7 +72,7 @@ schema(map, [], []).
 schema(alive,[
 	[inputStream,1,["TRUE"]],
 	[rosStream,1,["TRUE"]],
-	[show(requestStream),1,["TRUE"]],
+	[show(alive),1,["TRUE"]],
 	[requestStream,1,["TRUE"]] ],
 	[] ).
 
@@ -83,14 +83,14 @@ schema(q,[[forget(alive),1,["TRUE"]]], []).
 
 % test for ROS interface
 
-schema(ros_interface,[
+schema(seed_semaphore,[
 	[solve(seed.winner,string,seed_test/winner,1),1,["TRUE"]],
 	[ros_task,1,["TRUE"]] ],
 	[] ).
 	
 schema(ros_task,[
-	[compete(seed.winner,string,green),1,[ros.semaphore]],
-	[compete(seed.winner,string,red),1,[-ros.semaphore]] ],
+	[compete(seed.winner,string,green),1,[semaphore.green]],
+	[compete(seed.winner,string,red),1,[semaphore.red]] ],
 	[] ).
 
 % --
