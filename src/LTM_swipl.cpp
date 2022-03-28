@@ -195,6 +195,17 @@ void LongTermMemory_swipl::loadSemantics(std::string semantic_from_prolog ,WM_no
         std::vector<std::string> ev = read_list(sem_elem);
         
         newSon=expNode->addSon( ev[0] );
+
+        //set LTM contribution
+        float number = 0.0f;
+        std::istringstream istr(ev[1]);
+        istr.imbue(std::locale::classic());
+        istr >> number;
+
+        double *ltm_contribution = new double(number); //new double(std::stod(ev[1]) - 1);
+        //std::cout<<"\t contr: "<<ev[1]<<", "<<*ltm_contribution<<std::endl;
+        if(*ltm_contribution > 0)
+            newSon->contribution["LTM"] = ltm_contribution;
         
         if( expNode->is_sequential ){
             newSon->in_sequence = true;

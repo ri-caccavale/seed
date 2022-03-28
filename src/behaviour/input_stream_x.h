@@ -120,7 +120,7 @@ public:
         pthread_mutex_unlock(&memMutex);
         
         if(ros_input == "")
-            return false;
+            return true;
         
         importance=0;
         while(ros_input[ros_input.size()-1]=='!'){
@@ -132,6 +132,9 @@ public:
     void motorSchema(){
         WM_node *son;
         std::vector<WM_node *> reqs;
+
+        if(ros_input == "")
+            return;
         
         //std::cout<< "SYSTEM: " << input << "\n";
         

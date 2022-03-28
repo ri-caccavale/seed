@@ -137,12 +137,14 @@ void Behaviour::updateRtm_weber(double newStimulus, double fake1, double fake2) 
 */
 
 void Behaviour::setSelfContribution(double c){
+    //std::string self_cont_name = this->getName();
+    std::string self_cont_name = "self";
     std::vector<WM_node *> nodes = WM->getNodesByInstance(this->getInstance());
     for (int i = 0; i < nodes.size(); i++) {
-        if(nodes[i]->contribution[this->getName()] == NULL)
-            nodes[i]->contribution[this->getName()] = new double(c);
+        if(nodes[i]->contribution[self_cont_name] == NULL)
+            nodes[i]->contribution[self_cont_name] = new double(c);
         else
-            *(nodes[i]->contribution[this->getName()]) = c;
+            *(nodes[i]->contribution[self_cont_name]) = c;
     }
 }
 
