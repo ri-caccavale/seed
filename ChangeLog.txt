@@ -1,3 +1,24 @@
+#####     #####     SEED version 5.0     #####     #####
+
+1- ROS interface "rosStream" updated to catch ros::ok() and to provide the following servicies:
+	1.1 add_node -> add new node in WM
+	1.2 del_node -> delete a node from WM
+	1.3 set_reg -> set a new contribution for a node
+	1.4 set_wmv -> set the value for a WMV
+	
+2- WMV behaviors updated:
+	2.1 compete behavior -> compete for a specific variable
+	2.2 solve behavior -> solve the competition on a specific value and publishes the winning value on specific topic
+	
+3- SEED_NAME added to differentiate multiple ROSnodes of SEED
+
+4- Different LTMs ar now available in the folder "LTM/" with names "seed_[SEED_NAME]_LTM.prolog"
+	NOTE: if no name is specified the default LTM is loaded named "seed_LTM.prolog"
+
+5- QT-GUI updated to resize the sub-windows
+
+
+
 #####     #####     SEED version 4.0     #####     #####
 
 1- competition for variables resturcuted (under_development)
