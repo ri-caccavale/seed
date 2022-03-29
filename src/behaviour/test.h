@@ -19,7 +19,75 @@
 #include <csignal>
 #include <syscall.h>
 
+
+/*
+//  DEFAULT TEST BEHAVIOR, USE THIS AS A TEMPLATE TO WRITE YOUR OWN TEST BEHAVIOR
+
+class TestBehaviour : public Behaviour{
+public:
+    TestBehaviour(std::string instance){
+        setName(instance2vector(instance)[0]);
+        setInstance(instance);
+        setRtm(QUIESCENCE);
+    }
+    bool perceptualSchema(){
+        return true;
+    }
+    void motorSchema(){
+        
+        pthread_mutex_lock(&memMutex);
+        this->setRtm(1);
+        pthread_mutex_unlock(&memMutex);
+    }
+    void start() {
+    }
+    void exit(){
+    }
+protected:
+};
+*/
+
+
+class TestBehaviour : public Behaviour{
+public:
+    TestBehaviour(std::string instance){
+        setName(instance2vector(instance)[0]);
+        setInstance(instance);
+        setRtm(QUIESCENCE);
+    }
+    bool perceptualSchema(){
+        return true;
+    }
+    void motorSchema(){
+        current_rtm -= 0.05;
+
+        if(current_rtm<0.1)
+            current_rtm = 1;
+
+        std::cout<<"test-elapsed: "<<clk.toc()<<std::endl;
+        clk.tic();
+
+        pthread_mutex_lock(&memMutex);
+        this->setRtm(current_rtm);
+        pthread_mutex_unlock(&memMutex);
+    }
+    void start() {
+        clk.tic();
+        current_rtm = 1;
+    }
+    void exit(){
+    }
+protected:
+    seed::time::Clock clk;
+    double current_rtm;
+};
+
+
+
+/*
 //test NeuralNetwork
+//  neuralNetwork node is a node that allow to learn part of the task
+
 #include "../utils/machine_learning/seed_nn.h"
 //rand
 //#include "../utils/seed_geometry.h"
@@ -311,6 +379,7 @@ protected:
     ml::NeuralNetwork best_net;
     double best_accuracy;
 };
+*/
 
 /*
 class TestBehaviour : public Behaviour{

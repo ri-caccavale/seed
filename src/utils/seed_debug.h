@@ -34,31 +34,15 @@ const std::string back_cyan      = "\033[46m";
 const std::string back_white     = "\033[47m";
 }
 
-//convert string to number giving the decimal separator ( '.' or ',' )
-inline double ston(std::string s, char csep = '.'){
-    int i=1;
-    bool decimal = false;
-    double inte = 0;
-    double deci = 0;
-    
-    //std::cout<<"ston: "<<s<<std::endl;
-    
-    for(char& c : s) {
-        double d = c - '0';
-        
-        if(c == csep){
-            decimal = true;
-        }
-        else if(!decimal){
-            inte = inte*10.0 + d;
-        }
-        else {
-            deci = deci + d/( std::pow(10.0,i) );
-            i++;
-            //std::cout<<"\t dec: "<<deci<<std::endl;
-        }
-    }
-    return inte + deci;
+//convert string to number considering the std::locale::classic()
+//  NOTE: the decimal are always separated by "." independently from the current system
+//        this should be more reliable than atof and stod
+inline double ston(std::string str){
+    float number = 0.0f;
+    std::istringstream istr(str);
+    istr.imbue(std::locale::classic());
+    istr >> number;
+    return number;
 }
 
 //replace all instances of the substring "str" from the string "from" to the string "to"

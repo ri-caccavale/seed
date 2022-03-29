@@ -16,6 +16,8 @@ Behaviour::Behaviour() {
 
 
 //update del ritmo (inteso come periodo di attesa)
+//  NOTA: qui il rtm viene aggiornato considerato sia la distanza dall'affordance che l'enfasi del nodo!!
+//  il rtm che risulta è sempre nell'intervallo [0.01, 1]
 void Behaviour::updateRtm(double affordance, double max, double min) {
     //retta passante per (min,0.1) e (max,1)
     double m = 9 / ((max - min)*10);
@@ -43,7 +45,6 @@ void Behaviour::updateRtm(double affordance, double max, double min) {
     //double emp = WM->getNodesByInstance(this->getInstance())[0]->emphasis();
 
     double emp = WM->getInstanceEmphasis(this->getInstance());
-    this->setEmphasis(emp);
 
     if(emp <= 0)
         emp = 1;
@@ -57,8 +58,51 @@ void Behaviour::updateRtm(double affordance, double max, double min) {
     else
         setRtm(emp);
 
+    //comunica alla WM lo stato del ritmo (per eventuali stampe)
+    std::vector<WM_node*> app = WM->getNodesByInstance(getInstance());
+    for (int i = 0; i < app.size(); i++)
+        app[i]->rtm = rtm;
+
     this->updated = true;
 }
+
+//update del ritmo (inteso come periodo di attesa) - EX sedDefaultRtm
+//  NOTA: qui il rtm viene aggiornato considerato la sola enfasi del nodo!!
+//  il rtm che risulta NON è compreso in nessun itnervallo
+void Behaviour::updateRtm() {
+
+    double newRtm = 1;
+
+    pthread_mutex_lock(&memMutex);
+
+    if(dead()){
+        std::cout<<this->getInstance()<<"\n";
+        return;
+    }
+
+    std::vector<WM_node*> app = WM->getNodesByInstance(getInstance());
+
+    updated = true;
+
+    //double emph = app[0]->emphasis();
+    double emph = WM->getInstanceEmphasis(this->getInstance());
+
+    if (emph != 0)
+        newRtm = 1 / emph;
+
+
+    int trun = (int) (newRtm * PRECISION);
+    rtm = ((double) trun) / PRECISION;
+
+    //comunica alla WM lo stato del ritmo (per eventuali stampe)
+    for (int i = 0; i < app.size(); i++)
+        app[i]->rtm = rtm;
+
+
+    pthread_mutex_unlock(&memMutex);
+}
+
+
 /*
 //funzione di aggiornamento del periodo con legge di weber e soglia
 // il max diventa la soglia oltre il quale lo stimolo viene percepito
@@ -175,96 +219,50 @@ double Behaviour::addContribution(std::string source, std::string target, double
 }
 
 double Behaviour::getRtm() {
-    return behaviourRtm;
+    return rtm;
 }
 
-void Behaviour::setDefaultRtm() {
-
-    double newRtm = 1;
-
-    pthread_mutex_lock(&memMutex);
-
-    if(dead()){
-        std::cout<<this->getInstance()<<"\n";
-        return;
-    }
-
-    std::vector<WM_node*> app = WM->getNodesByInstance(getInstance());
-
-    updated = true;
-
-    //double emph = app[0]->emphasis();
-    double emph = WM->getInstanceEmphasis(this->getInstance());
-    this->setEmphasis(emph);
-
-    if (emph != 0)
-        newRtm = 1 / emph;
-
-
-    int trun = (int) (newRtm * PRECISION);
-    behaviourRtm = ((double) trun) / PRECISION;
-
-    //comunica alla WM lo stato del ritmo (per eventuali stampe)
-    for (int i = 0; i < app.size(); i++)
-        app[i]->rtm = behaviourRtm;
-
-
-    pthread_mutex_unlock(&memMutex);
-}
-
+//setta un qualsiasi rtm
+//  NOTA: questo rtm non dipende da emfasi ne da affordance, va direttamente a modificare la frequenza del behavior
+//        il rtm settato NON è vincolato in nessun intervallo
 void Behaviour::setRtm(double newRtm) {
 
     updated = true;
 
     int trun = (int) (newRtm * PRECISION);
-    behaviourRtm = ((double) trun) / PRECISION;
+    rtm = ((double) trun) / PRECISION;
 
     //comunica alla WM lo stato del ritmo (per eventuali stampe)
     if (WM != NULL) {
         std::vector<WM_node*> app = WM->getNodesByInstance(getInstance());
         for (int i = 0; i < app.size(); i++)
-            app[i]->rtm = behaviourRtm;
+            app[i]->rtm = rtm;
     }
 
-
-    //quando si è in quiescenza non aspettare 2 secondi!!
-    if (behaviourRtm == QUIESCENCE)
-        behaviourRtm = SEED_DEFAULT_RTM;
+    //se il ritmo richiesto è quello di quiescenza (2 secs) non applicarlo
+    //     quando si è in quiescenza non aspettare 2 secondi!!
+    if (rtm == QUIESCENCE)
+        rtm = SEED_DEFAULT_RTM;
 }
 
-void Behaviour::setBehaviourRtm(double newRtm) {
-
-    int trun = (int) (newRtm * PRECISION);
-    behaviourRtm = ((double) trun) / PRECISION;
-
-}
-
-double Behaviour::getEmphasis() {
-    return behaviourEmphasis;
-}
-
-void Behaviour::setEmphasis(double newEmp) {
-    behaviourEmphasis = newEmp;
-}
 //setta il nome del behaviour
-
 void Behaviour::setName(std::string newName) {
-    behaviourName = newName;
+    name = newName;
 }
 //restituisce il nome del behaviour, compreso di parametri
 
 std::string Behaviour::getName() {
-    return behaviourName;
+    return name;
 }
 //setta l'istanza del behaviour (nome+parametri)
 
 void Behaviour::setInstance(std::string newInstance) {
-    behaviourInstance = newInstance;
+    instance = newInstance;
 }
 //restituisce l'istanza del behaviour, compreso di parametri
 
 std::string Behaviour::getInstance() {
-    return behaviourInstance;
+    return instance;
 }
 
 void Behaviour::setReleaser(bool r) {
@@ -372,7 +370,7 @@ void Behaviour::debug_write(std::string filename ,std::string s) {
  *
  * @return TRUE se il behaviour è presente in WM
  *
- * inoltre, setta il behaviourInstance e behaviourRtm sulla base
+ * inoltre, setta il "instance" e "rtm" sulla base
  * del nodo eventualmente trovato
  */
 bool Behaviour::perceptWM() {
@@ -403,8 +401,6 @@ bool Behaviour::perceptWM() {
             setReleaser(false);
         }//altrimenti sono rilasciato
         else {
-            setEmphasis(WM->getInstanceEmphasis(getInstance()));
-
             setReleaser(true);
         }
 

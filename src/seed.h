@@ -806,8 +806,10 @@ public:
     //schema motorio del behaviour
     virtual void motorSchema() = 0;
 
-    //update del ritmo (inteso come periodo di attesa)
+    //update del ritmo considerando affordance ed enfasi dalla WM
     void updateRtm(double affordance, double max, double min);
+    //update del ritmo considerando la sola enfasi dalla WM - EX setDefaultRtm
+    void updateRtm();
 /*
     //funzione di aggiornamento del periodo con legge di weber e soglia
     // il max diventa la soglia oltre il quale lo stimolo viene percepito
@@ -829,15 +831,7 @@ public:
 
     double getRtm();
 
-    void setDefaultRtm();
-
     void setRtm(double newRtm);
-
-    void setBehaviourRtm(double newRtm);
-
-    double getEmphasis();
-
-    void setEmphasis(double newEmp);
 
     //setta il nome del behaviour
     void setName(std::string newName);
@@ -896,7 +890,7 @@ public:
      *
      * @return TRUE se il behaviour è presente in WM
      *
-     * inoltre, setta il behaviourInstance e behaviourRtm sulla base
+     * inoltre, setta "instance" e "rtm" sulla base
      * del nodo eventualmente trovato
      */
     bool perceptWM();
@@ -1070,14 +1064,11 @@ private:
     //id of the executing thread
     pthread_t tid;
     
-    std::string behaviourName;
-    std::string behaviourInstance;
-    //rhythm of the behavior given from WM
-    double behaviourRtm;
-//    //TODO:
-//    //frequence of behavior activation (if not specified frequence == behaviorRtm)
-//    double frequence; //Hz
-    double behaviourEmphasis;
+    std::string name;
+    std::string instance;
+    //rhythm of the behavior, ie. period of time between 2 activations (rtm = 1/frequency)
+    double rtm;
+
     bool releaser;
     //true se il rtm è stato aggiornato
     bool updated;

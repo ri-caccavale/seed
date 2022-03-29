@@ -123,6 +123,7 @@ public:
     QTextDocument releaser,goal; //qdoc has HTML tags! //QString releaser,goal;
     
     double emp;
+    double rtm;
     bool abstract;
     
     double w_father;

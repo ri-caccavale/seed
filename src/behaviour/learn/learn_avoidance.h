@@ -211,7 +211,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -236,7 +237,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -261,7 +263,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -286,7 +289,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -311,7 +315,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -338,7 +343,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -363,7 +369,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -388,7 +395,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -413,7 +421,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -438,7 +447,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -463,7 +473,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}
@@ -488,7 +499,8 @@ public:
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         wmv_compete(this->getInstance(),variable,value);
-        this->setBehaviourRtm(0.1);
+        //this->setBehaviourRtm(0.1);
+        this->setRtm(0.1);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){}

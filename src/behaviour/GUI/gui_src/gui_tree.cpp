@@ -125,6 +125,8 @@ void Node::loadWMN(WM_node *node){
     abstract = node->abstract;
     
     emp = node->emphasis();
+
+    rtm = node->rtm;
     
     px_x_node = GUI_TREE_X_NODE >= instance.length() * GUI_TREE_X_CHAR2PX ? GUI_TREE_X_NODE : instance.length() * GUI_TREE_X_CHAR2PX;
     px_y_node = GUI_TREE_Y_NODE;

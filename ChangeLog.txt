@@ -15,7 +15,18 @@
 4- Different LTMs ar now available in the folder "LTM/" with names "seed_[SEED_NAME]_LTM.prolog"
 	NOTE: if no name is specified the default LTM is loaded named "seed_LTM.prolog"
 
-5- QT-GUI updated to resize the sub-windows
+5- rtm/behaviorRtm/emph ambiguity SOLVED (TOBEtested)
+	NOTE: now rtm is ONLY the period of time between 2 activations of a behavior (1/frequency)
+	      while the emph is ONLY the representative of all contributions (top-down and bottom-up)
+	6.1 updateRtm is now the function that updates the rtm w.r.t the emph and possibly one affordance
+	6.2 setRtm sets whatever rtm value independently from the emphasis
+	 
+6- QT-GUI updated to resize the sub-windows and to show the frequency of behaviors
+
+7- LTM contribution modified, now starts from 0 instead of 1
+
+8- Function ston from "utils" updated in order to use std::locale::classic()
+
 
 
 
@@ -33,6 +44,7 @@
    natural language sentences using spaces between words. 
 
 6- Kinesthetic Teaching behaviors added (kinesthetic_teaching.h)
+
 
 
 

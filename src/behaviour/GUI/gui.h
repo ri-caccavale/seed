@@ -464,7 +464,7 @@ private:
         tree->setColumnCount(5);
         
         QStringList ColumnNames;
-        ColumnNames << "Working Memory Tree" << "Emphasis"<< "Releaser"<< "Goal"<< "State" << "ID";
+        ColumnNames << "Working Memory Tree" << "Emphasis"<< "Frequency" << "Releaser"<< "Goal"<< "State" << "ID";
 
         tree->setHeaderLabels(ColumnNames);
         tree->setColumnWidth(0,200);
@@ -662,38 +662,44 @@ private:
             
         //add the emphasis
         item->setText(1, QString::number( WM->getInstanceEmphasis(node->instance) ) );
+
+        //add the frequency
+        if(node->abstract)
+            item->setText(2, QString( "N/A" ) );
+        else
+            item->setText(2, QString::number( node->rtm ) );
         
         //add the releaser
         QString qs;
         bool released = releaser2qstring(node, &qs);
-        item->setText(2, qs );
+        item->setText(3, qs );
         
         if( released ){
-            item->setText(4, QString( "enabled" ) );
-            item->setTextColor(4, QColor(0,255,0));
+            item->setText(5, QString( "enabled" ) );
+            item->setTextColor(5, QColor(0,255,0));
             //item->setBackgroundColor(4, QColor(0,255,0));
             item->setIcon(0, QIcon( QString::fromStdString( SEED_HOME_PATH + "/src/behaviour/GUI/icons/icon_enabled.png" ) ) );
         }
         else{
-            item->setText(4, QString( "disabled" ) );
-            item->setTextColor(4, QColor(255,0,0));
+            item->setText(5, QString( "disabled" ) );
+            item->setTextColor(5, QColor(255,0,0));
             //item->setBackgroundColor(4, QColor(255,0,0));
             item->setIcon(0, QIcon( QString::fromStdString( SEED_HOME_PATH + "/src/behaviour/GUI/icons/icon_disabled.png" ) ) );
         }
         
         //add the goal
         bool accomplished = goal2qstring(node, &qs);
-        item->setText(3, qs );
+        item->setText(4, qs );
         
         if( accomplished ){
-            item->setText(4, QString( "accomplished" ) );
-            item->setTextColor(4, QColor(0,0,255));
+            item->setText(5, QString( "accomplished" ) );
+            item->setTextColor(5, QColor(0,0,255));
             //item->setBackgroundColor(4, QColor(0,0,255));
             item->setIcon(0, QIcon( QString::fromStdString( SEED_HOME_PATH + "/src/behaviour/GUI/icons/icon_accomplished.png" ) ) );
         }
         
         //add the id
-        item->setText(5, QString::number(node->id) );
+        item->setText(6, QString::number(node->id) );
         
     }
     

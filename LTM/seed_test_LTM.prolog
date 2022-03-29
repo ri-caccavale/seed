@@ -52,7 +52,7 @@ includeEffect(Schema,X):-
 
 % Structure of a Schema:
 %	a schema has name, list of sub-schemata and goal, all within the schema()
-%	predicate. The name can countain parameters that are propagated to the 
+%	predicate. The name can countains parameters that are propagated to the 
 %	list and the goal (unified). Each sub-schema countains a default emphasis value
 %	and a list of enabling variables (releaer). If the goal is not present, the schema
 %	is not teleological.
@@ -82,9 +82,9 @@ schema(seed\semaphore,[
 	[] ).
 	
 schema(semaphore\task,[
-	[compete(seed.winner,string,yellow),0,["TRUE"]],
-	[compete(seed.winner,string,green),0.1,[semaphore.green]],
-	[compete(seed.winner,string,red),0.1,[semaphore.red]] ],
+	[compete(seed.winner,string,yellow,0.1),0,["TRUE"]],
+	[compete(seed.winner,string,green,0.1),0.1,[semaphore.green]],
+	[compete(seed.winner,string,red,0.1),0.1,[semaphore.red]] ],
 	[] ).
 % --
 
@@ -135,7 +135,9 @@ schema(set(_,_,_),[],[]).
 %set(X,V): set the WM variable X to a value V only once
 schema(set(_,_),[],[]).
 
-%compete(X,T,V): compete to write on a variable X of type T the value V 
+%compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
+schema(compete(_,_,_,_),[],[]).
+%compete(X,T,V): compete to write on a variable X of type T the value V only once
 schema(compete(_,_,_),[],[]).
 
 %solve(X,T,R,P): solve the competition every P seconds for a variable X of type T and publish the value on the ROStopic R 

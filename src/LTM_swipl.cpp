@@ -197,10 +197,11 @@ void LongTermMemory_swipl::loadSemantics(std::string semantic_from_prolog ,WM_no
         newSon=expNode->addSon( ev[0] );
 
         //set LTM contribution
-        float number = 0.0f;
-        std::istringstream istr(ev[1]);
-        istr.imbue(std::locale::classic());
-        istr >> number;
+        //float number = 0.0f;
+        //std::istringstream istr(ev[1]);
+        //istr.imbue(std::locale::classic());
+        //istr >> number;
+        double number = ston(ev[1]);
 
         double *ltm_contribution = new double(number); //new double(std::stod(ev[1]) - 1);
         //std::cout<<"\t contr: "<<ev[1]<<", "<<*ltm_contribution<<std::endl;

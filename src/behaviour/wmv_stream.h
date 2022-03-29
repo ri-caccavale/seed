@@ -50,7 +50,7 @@ class SetBehaviour : public WMVBehaviour{
       varvalue = instance2vector(instance)[2];
 
       if(instance2vector(instance).size()==4)
-        rate = atof(instance2vector(instance)[3].c_str());
+        rate = ston(instance2vector(instance)[3]);
       else
         rate = 0;
 
@@ -65,9 +65,9 @@ class SetBehaviour : public WMVBehaviour{
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         if(vartype == "double"){
-            wmv_set<double>(varname, atof(varvalue.c_str()) );
+            wmv_set<double>(varname, ston(varvalue) );
         } else if(vartype == "int"){
-            wmv_set<double>(varname, atoi(varvalue.c_str()) );
+            wmv_set<double>(varname, ston(varvalue) );
         } else if(vartype == "bool"){
             wmv_set<bool>(varname, varvalue=="TRUE"?true:false );
         } else {
@@ -101,6 +101,7 @@ class SetBehaviour : public WMVBehaviour{
 *           varName: name of the WMV to contend
 *           varType: type of the WMV to contend (string, bool, int, double)
 *           varValue: desired value (bool string or double)
+*           period: rtm of the behavior, i.e. the rate of the competition (rate of access to the variable)
 */
 class CompeteBehaviour : public WMVBehaviour{
     public:
@@ -114,6 +115,11 @@ class CompeteBehaviour : public WMVBehaviour{
       varname = instance2vector(instance)[1];
       vartype = instance2vector(instance)[2];
       varvalue = instance2vector(instance)[3];
+
+      if(instance2vector(instance).size()==5)
+        rate = ston(instance2vector(instance)[4]);
+      else
+        rate = 0;
     }
 
     bool perceptualSchema(){
@@ -122,9 +128,9 @@ class CompeteBehaviour : public WMVBehaviour{
     void motorSchema(){
         pthread_mutex_lock(&memMutex);
         if(vartype == "double"){
-            wmv_compete<double>(varowner, varname, atof(varvalue.c_str()) );
+            wmv_compete<double>(varowner, varname, ston(varvalue) );
         } else if(vartype == "int"){
-            wmv_compete<double>(varowner, varname, atoi(varvalue.c_str()) );
+            wmv_compete<double>(varowner, varname, ston(varvalue) );
         } else if(vartype == "bool"){
             wmv_compete<bool>(varowner, varname, varvalue=="TRUE"?true:false );
         } else {
@@ -133,8 +139,8 @@ class CompeteBehaviour : public WMVBehaviour{
 
         
 
-        //cond_loop();
-        updateRtm(1,2,1); //fixed at maximum
+        cond_loop();
+        //updateRtm(1,2,1); //fixed at maximum
         pthread_mutex_unlock(&memMutex);
     }
     void exit(){
@@ -154,7 +160,7 @@ protected:
 *           varName: name of the contended WMV 
 *           varType: type of the contended WMV (string, bool, int, double)
 *           topic: name of the toipic to publish with the retreived value
-*           period: duration of the competition (time to compete to that variable)
+*           period: rtm of the behavior, i.e. duration of the competition (time to compete to that variable)
 */
 class SolveBehaviour : public WMVBehaviour{
     public:
@@ -170,7 +176,7 @@ class SolveBehaviour : public WMVBehaviour{
       topic = instance2vector(instance)[3];
 
       if(instance2vector(instance).size()==5)
-        rate = atof(instance2vector(instance)[4].c_str());
+        rate = ston(instance2vector(instance)[4]);
       else
         rate = 0;
 

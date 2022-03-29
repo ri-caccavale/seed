@@ -496,7 +496,7 @@ void *execution(void *arg){
             //se non è stato fatto l'update manuale del ritmo
             if (!behaviour->isUpdated())
                 //settalo al valore di defaut (1/magnitude)
-                behaviour->setDefaultRtm();
+                behaviour->updateRtm();
         }
         //se il releaser non è attivo setta il ritmo a quiescenza
         else {
