@@ -87,8 +87,6 @@ protected:
     bool new_goal;
 };
 
-std::string ros_input;
-
 
 
 
@@ -99,7 +97,10 @@ public:
         setInstance(instance);
         setRtm(QUIESCENCE);
 
-        sb=nh.subscribe(SEED_NAME + "/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
+        sb_local_stream=nh.subscribe(SEED_NAME + "/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
+
+        sb_global_stream=nh.subscribe("seed/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
+        sb_global_state=nh.subscribe("seed/state", 0, &RosStreamBehaviour::ros_state_callback, this);
 
         ss_wmv=nh.advertiseService(SEED_NAME + "/set_wmv", &RosStreamBehaviour::service_set_variable, this);
         ss_reg=nh.advertiseService(SEED_NAME + "/set_reg", &RosStreamBehaviour::service_set_regulation, this);
@@ -162,6 +163,18 @@ public:
         ros_input = msg->data;
     }
 
+    void ros_state_callback(const std_msgs::String::ConstPtr& msg){
+        ros_state = msg->data;
+        if(ros_state[0] == '-'){
+            char c;
+            std::stringstream ss(ros_state);
+            ss >> c>>ros_state;
+            wmv_set<double>(ros_state,0.0);
+        }
+        else
+            wmv_set<double>(ros_state,1.0);
+    }
+
 //service:
 
     bool service_set_variable(seed::set_wmv::Request  &req, seed::set_wmv::Response &res){
@@ -211,12 +224,18 @@ public:
 protected:
     int importance;
     ros::NodeHandle nh;
-    ros::Subscriber sb;
+    ros::Subscriber sb_local_stream;
+    ros::Subscriber sb_global_stream;
+
+    ros::Subscriber sb_global_state;
 
     ros::ServiceServer ss_wmv;
     ros::ServiceServer ss_reg;
     ros::ServiceServer ss_add;
     ros::ServiceServer ss_del;
+
+    std::string ros_input;
+    std::string ros_state;
 };
 
 

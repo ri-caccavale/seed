@@ -135,6 +135,8 @@ bool wakeUp(std::string behaviour, std::string instance){
         obj=new CompeteBehaviour(instance);
     else if(behaviour=="solve")
         obj=new SolveBehaviour(instance);
+    else if(behaviour=="state")
+        obj=new StateBehaviour(instance);
     else if(behaviour=="ltm")
         obj=new LTMBehaviour(instance);
 

@@ -231,3 +231,62 @@ protected:
     ros::NodeHandle nh;
     ros::Publisher pb;
 };
+
+
+
+/*
+*   state a variable to be true or false and publish it on a specific topic. 
+*   The topic is always of type String and the value is "varName" if this node is active 
+*   (ie. released and not accomplished) and "-varName" otherwise.
+*       state(varName,topic)
+*           varName: the anme of the variable to be stated
+*           topic: name of the toipic to publish with the retreived value
+*       NOTE: The value is published only ONCE everytime the node is activated/deactivated
+*/
+class StateBehaviour : public WMVBehaviour{
+    public:
+    StateBehaviour(std::string instance){
+      setName(instance2vector(instance)[0]);
+      setInstance(instance);
+      setRtm(QUIESCENCE);
+
+      varname = instance2vector(instance)[1];
+      topic = instance2vector(instance)[2];
+      
+      pb = nh.advertise<std_msgs::String>(topic, 1);
+
+      releaser_status = false;
+    }
+    bool perceptualSchema(){
+        pthread_mutex_lock(&memMutex);
+
+        if(getReleaser() != releaser_status){
+            std_msgs::String msg;
+            releaser_status = getReleaser();
+            if(releaser_status)
+                msg.data = varname;
+            else
+                msg.data = "-" + varname;
+
+            pb.publish(msg);
+        }
+
+        ros::spinOnce();
+        pthread_mutex_unlock(&memMutex);
+
+        return true;
+      }
+    void motorSchema(){
+        //do nothing
+    }
+    void exit(){
+    }
+protected:
+    std::string varowner;
+    std::string topic;
+
+    bool releaser_status;
+
+    ros::NodeHandle nh;
+    ros::Publisher pb;
+};

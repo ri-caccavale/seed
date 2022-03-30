@@ -1086,9 +1086,12 @@ public:
         
         //SeedWindow window;
         SeedWindow *window = new SeedWindow; //this must be a pointer
+
+        std::stringstream ss;
+        ss<<SEED_NAME<<" GUI";
         
         window->resize(500, 500);
-        window->setWindowTitle("SEED GUI");
+        window->setWindowTitle(ss.str().c_str());
         window->show();
         
         
