@@ -66,7 +66,7 @@ includeEffect(Schema,X):-
 schema(alive,[
 	[inputStream,0,["TRUE"]],
 	[rosStream,0,["TRUE"]],
-	[show(alive),0,["TRUE"]],
+	%[show(alive),0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
 	[] ).
 	

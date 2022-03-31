@@ -505,7 +505,7 @@ private:
         hbox->addWidget( tree );
         
         groupBox->setLayout(hbox);
-        groupBox->setMinimumSize(200, 300);
+        //groupBox->setMinimumSize(200, 300); //min dimensiono the whole panel
         
         
         return groupBox;
@@ -788,7 +788,7 @@ private:
         
         behaviorChartView = new QChartView(behaviorChart);
         behaviorChartView->setRenderHint(QPainter::Antialiasing);
-        behaviorChartView->setMinimumSize(300,150);
+        behaviorChartView->setMinimumSize(150,70); //behaviorChartView->setMinimumSize(300,150);
         behaviorChartView->setMaximumHeight(200);
 
         
@@ -811,7 +811,7 @@ private:
         //behaviorOut->setGeometry(0,0,200,300);
         behaviorText->append("a line");
         behaviorText->append("a new line");
-        behaviorText->setMinimumSize(300,150);
+        behaviorText->setMinimumSize(150,70); //behaviorText->setMinimumSize(300,150);
         behaviorText->setMaximumWidth(500);
         
 //        grid->addWidget(behaviorRel, 0, 0);
@@ -873,7 +873,7 @@ private:
         
         egChartView = new QChartView(egChart);
         egChartView->setRenderHint(QPainter::Antialiasing);
-        egChartView->setMinimumSize(500,300);
+        egChartView->setMinimumSize(250,150); //egChartView->setMinimumSize(500,300);
         //egChartView->setMaximumHeight(200);
         
         
