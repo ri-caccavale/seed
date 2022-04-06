@@ -98,6 +98,7 @@ public:
         setRtm(QUIESCENCE);
 
         sb_local_stream=nh.subscribe(SEED_NAME + "/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
+        sb_local_state=nh.subscribe(SEED_NAME + "/state", 0, &RosStreamBehaviour::ros_state_callback, this);
 
         sb_global_stream=nh.subscribe("seed/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
         sb_global_state=nh.subscribe("seed/state", 0, &RosStreamBehaviour::ros_state_callback, this);
@@ -225,8 +226,9 @@ protected:
     int importance;
     ros::NodeHandle nh;
     ros::Subscriber sb_local_stream;
-    ros::Subscriber sb_global_stream;
+    ros::Subscriber sb_local_state;
 
+    ros::Subscriber sb_global_stream;
     ros::Subscriber sb_global_state;
 
     ros::ServiceServer ss_wmv;

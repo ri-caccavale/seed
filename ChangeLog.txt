@@ -27,6 +27,8 @@
 
 8- Function ston from "utils" updated in order to use std::locale::classic()
 
+WARNING: the "." operator into a schema name DOES NOT WORK!!
+
 
 
 

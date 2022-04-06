@@ -68,6 +68,8 @@ bool LongTermMemory_swipl::loadNodeSemantics(WM_node *new_node){
         //PlTermv inputs(2);
         PlTermv inputs(3);
         inputs[0] = PlCompound(cstr);
+
+        //std::cout<<"QUERY: "<<cstr<<std::endl;
         
         PlQuery pq("schema", inputs);
 
@@ -95,6 +97,8 @@ bool LongTermMemory_swipl::loadNodeSemantics(WM_node *new_node){
             
             //new GOAL procedure (added 02/12/2020 in SEED 4.0)
             goal_from_prolog = (char*) inputs[2];
+
+            //std::cout<<"GOAL: "<<goal_from_prolog<<std::endl;
                 
             //adjust the string and replace the \ operator with a space (added 01/12/2020 in SEED 4.0)
             replaceAll(goal_from_prolog,"(is)","is");

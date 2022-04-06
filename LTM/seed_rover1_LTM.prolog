@@ -67,6 +67,8 @@ schema(alive,[
 	[inputStream,0,["TRUE"]],
 	[rosStream,0,["TRUE"]],
 	%[show(alive),0,["TRUE"]],
+	[rover\stream,0,["TRUE"]],
+	[memory,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
 	[] ).
 	
@@ -77,27 +79,47 @@ schema(q,[[forget(alive),0,["TRUE"]]], []).
 
 %%-- LunarAnts Domain
 schema(rover\stream,[
-	[solve(rover.command,string,seed_rover1/command,1),0,["TRUE"]],
-	[semaphore\task,0,["TRUE"]] ],
+	[solve(rover.command,string,rover1/command,1),0,["TRUE"]],
+	[solve(rover.sensor,string,rover1/s1,1),0,["TRUE"]],
+	[solve(rover.drill,string,rover1/d1,1),0,["TRUE"]] ],
 	[] ).
 	
-schema(scan(Sensor,Point),[
-	[compete(rover.command,string,goto_pose(Point),0.1),0,["TRUE"]],
-	[state(Point.Sensor.ready,seed/state),0,[Point.reached]],
-	[compete(rover.command,string,exe_scan(Sensor,Point),0.1),0,[Point.reached, -S.destructive]],
-	[destructive_scan(Sensor,Point),0.1),0,[S.destructive]] ],
-	[scan(Sensor,Point).done] ).
+schema(scan(Sensor,Drill,Point),[
+	[compete(rover.command,string,exe_goto\Point\scan,0.1),0,["TRUE"]],
+	[wait_drill_and_scan(Sensor,Drill,Point),0,[Point.reached]] ],
+	[scan(Sensor,Drill,Point).done] ).
 	
-schema(destructive_scan(Sensor,Point),[
-	[compete(rover.command,string,wait,0.1),0,[-Point.drill.ready]],
-	[compete(rover.command,string,exe_scan(Sensor,Point),0.1),0,[Point.drill.ready]] ],
-	[scan(Sensor,Point).done] ).
+schema(wait_drill_and_scan(Sensor,Drill,Point),[
+	[state(Point.Sensor.ready,seed/state),0,["TRUE"]],
+	[compete(rover.command,string,wait,0.1),0,[-Point.Drill.ready]],
+	[compete(rover.sensor,string,exe_scan\Sensor\Point,0.1),0,[Point.Drill.ready]],
+	[remember( state(scan(Sensor,Drill,Point).done, seed/state), memory ),0,[scan(Sensor,Point).done]] ],
+	[scan(Sensor,Drill,Point).done] ).
+	
+	
+
+schema(drill(Sensor,Drill,Point),[
+	[compete(rover.command,string,exe_goto\Point\drill,0.1),0,["TRUE"]],
+	[wait_scan_and_drill(Sensor,Drill,Point),0,[Point.reached]] ],
+	[scan(Sensor,Drill,Point).done] ).
+	
+schema(wait_scan_and_drill(Sensor,Drill,Point),[
+	[compete(rover.command,string,wait,0.1),0,[-Point.Sensor.ready]],
+	[state(Point.Drill.ready,seed/state),0,[Point.Sensor.ready]],
+	[compete(rover.drill,string,exe_drill\Drill\Point,0.1),0,[Point.Sensor.ready]] ],
+	[scan(Sensor,Drill,Point).done] ).
+
 
 % CONCRETE:
 
-schema(compete(rover.command,string,goto_pose(Point),_), [], [Point.reached]).
+%schema(compete(rover.command,string,goto_pose(Point),_),[],[Point.reached]). %THIS IS NOT WORKING, THE "." OPERATOR MUST BE AVOIDED
+schema(compete(_,string,exe_goto\Point\_,_),[],[Point.reached]).
 
-schema(compete(rover.command,string,exe_scan(Sensor,Point),_), [], [scan(Sensor,Point).done]).
+schema(compete(_,string,exe_scan\Sensor\Point,_),[],[scan(Sensor,Point).done]).
+%TEST:  compete(rover.sensor,string,exe_scan s1 p1,0.1)
+
+schema(compete(_,string,exe_drill\Drill\Point,_),[],[drill(Drill,Point).done]).
+%TEST:  compete(rover.drill,string,exe_drill d1 p1,0.1)
 
 %%--
 
@@ -108,8 +130,10 @@ schema(compete(rover.command,string,exe_scan(Sensor,Point),_), [], [scan(Sensor,
 %forget(X): remove the node X from the WM
 schema(forget(_),[],[]).
 
-%remember(X): add the node X to the WM
-schema(remember(_),[],[]).
+%remember(X,Y): add the node X to the Y node in WM
+schema(remember(X,Y),[],[Y.remember.X]).
+%remember(X): add the node X to the "alive" node in WM (default)
+schema(remember(X),[],[alive.remember.X]).
 
 %inputStream: enable commands from keyboard
 schema(inputStream,[],[]).
@@ -130,6 +154,9 @@ schema(gui,[],[]).
 
 %requestStream: standard anchestor for the requested nodes
 schema(requestStream,[],[]).
+
+%memory: standard anchestor for the nodes to be remembered (ABSTRACT FOR NOW)
+schema(memory,[],[]).
 
 %test: behavior used for node-testing
 schema(test,[],[]).
@@ -155,6 +182,9 @@ schema(compete(_,_,_),[],[]).
 
 %solve(X,T,R,P): solve the competition every P seconds for a variable X of type T and publish the value on the ROStopic R 
 schema(solve(_,_,_,_),[],[]).
+
+%state(X,T): assume publish the variable X on the topic T  
+schema(state(_,_),[],[]).
 
 %schema(freeze(_),[],[]).
 

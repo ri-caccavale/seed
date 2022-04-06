@@ -67,6 +67,7 @@ schema(alive,[
 	[inputStream,0,["TRUE"]],
 	[rosStream,0,["TRUE"]],
 	%[show(alive),0,["TRUE"]],
+	[memory,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
 	[] ).
 	
@@ -95,7 +96,9 @@ schema(semaphore\task,[
 %forget(X): remove the node X from the WM
 schema(forget(_),[],[]).
 
-%remember(X): add the node X to the WM
+%remember(X,Y): add the node X to the Y node in WM
+schema(remember(_,_),[],[]).
+%remember(X): add the node X to the "alive" node in WM (default)
 schema(remember(_),[],[]).
 
 %inputStream: enable commands from keyboard
