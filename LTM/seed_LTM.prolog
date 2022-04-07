@@ -79,48 +79,48 @@ includeEffect(Schema,X):-
 %	schema( name(Param), [[subschema1(Param),emph,[releaserList]], [subschema2...]...], goal ).
 
 %schemi ASTRATTI
-%schema(wanderUntil(X),[[wander,1,[X.asd]], [avoid,1,[t]]]).
+%schema(wanderUntil(X),[[wander,0,[X.asd]], [avoid,0,[t]]]).
 
 schema(gui, [], []).
 schema(map, [], []).
 
 %LEARNING AVOIDANCE
 schema(alive,[
-	[sonarStreamLearn,1,["TRUE"]],
-	[engineStream,1,["TRUE"]],
-	[blobStream,1,["TRUE"]],
-	[inputStream,1,["TRUE"]],
-	[rosStream,1,["TRUE"]],
-	%[show(alive),1,["TRUE"]],
-	%[show(alive,less),1,["TRUE"]],
-	[show(requestStream),1,["TRUE"]],
-	%[gui,1,["TRUE"]],
-	%[avoidLearn,1,["TRUE"]],
-	[laserStream,1,["TRUE"]],
-	[joyStream,1,["TRUE"]],
-	[requestStream,1,["TRUE"]] ],
+	[sonarStreamLearn,0,["TRUE"]],
+	[engineStream,0,["TRUE"]],
+	[blobStream,0,["TRUE"]],
+	[inputStream,0,["TRUE"]],
+	[rosStream,0,["TRUE"]],
+	%[show(alive),0,["TRUE"]],
+	%[show(alive,less),0,["TRUE"]],
+	[show(requestStream),0,["TRUE"]],
+	%[gui,0,["TRUE"]],
+	%[avoidLearn,0,["TRUE"]],
+	[laserStream,0,["TRUE"]],
+	[joyStream,0,["TRUE"]],
+	[requestStream,0,["TRUE"]] ],
 	[] ).
 
-schema(q,[[forget(alive),1,["TRUE"]]], []).
+schema(q,[[forget(alive),0,["TRUE"]]], []).
 
 schema(avoidLearn,[
-	[avoidObstacle,1,[sonar.obstacle]],
-	[gotoxy(-6,6,asd),1,["TRUE"]] ],
+	[avoidObstacle,0,[sonar.obstacle]],
+	[gotoxy(-6,6,asd),0,["TRUE"]] ],
 	[] ).
 
 schema(avoidObstacle,[
-	[goRun,1,["TRUE"]],
-	[goFast,1,["TRUE"]],
-	[goSlow,1,["TRUE"]],
-	[goNot,1,["TRUE"]],
-	[goBack,1,["TRUE"]],
-	[turnLeftAll,1,["TRUE"]],
-	[turnLeft,1,["TRUE"]],
-	[turnLeftFore,1,["TRUE"]],
-	[turnNot,1,["TRUE"]],
-	[turnRightAll,1,["TRUE"]],
-	[turnRight,1,["TRUE"]],
-	[turnRightFore,1,["TRUE"]] ],
+	[goRun,0,["TRUE"]],
+	[goFast,0,["TRUE"]],
+	[goSlow,0,["TRUE"]],
+	[goNot,0,["TRUE"]],
+	[goBack,0,["TRUE"]],
+	[turnLeftAll,0,["TRUE"]],
+	[turnLeft,0,["TRUE"]],
+	[turnLeftFore,0,["TRUE"]],
+	[turnNot,0,["TRUE"]],
+	[turnRightAll,0,["TRUE"]],
+	[turnRight,0,["TRUE"]],
+	[turnRightFore,0,["TRUE"]] ],
 	[] ).
 
 schema(goRun,[], []).
@@ -137,146 +137,146 @@ schema(turnRight,[], []).
 schema(turnRightFore,[], []).
 
 schema(learn2cross,[
-	[crossRoad,1,["TRUE"]],
-	[semaphore,1,["TRUE"]] ],
+	[crossRoad,0,["TRUE"]],
+	[semaphore,0,["TRUE"]] ],
 	[] ).
 
 schema(crossRoad,[
-	[waitSemaphore,1,["TRUE"]],
-	[cross,1,["TRUE"]] ],
+	[waitSemaphore,0,["TRUE"]],
+	[cross,0,["TRUE"]] ],
 	[] ).
 
 schema(waitSemaphore,[
-	[stop,1,["TRUE"]] ],
+	[stop,0,["TRUE"]] ],
 	[] ).
 
 schema(stop,[
-	[turnNot,1,["TRUE"]],
-	[goNot,1,["TRUE"]] ],
+	[turnNot,0,["TRUE"]],
+	[goNot,0,["TRUE"]] ],
 	[] ).
 
 schema(cross,[
-	[gotoxy(0,5,crossRoad),1,[sempahore1.arrived]],
-	[gotoxy(0,-5,crossRoad),1,[sempahore2.arrived]],
-	[avoid,1,["TRUE"]] ],
+	[gotoxy(0,5,crossRoad),0,[sempahore1.arrived]],
+	[gotoxy(0,-5,crossRoad),0,[sempahore2.arrived]],
+	[avoid,0,["TRUE"]] ],
 	[] ).
 
 schema(semaphore,[], []).
 
 schema(wanderUntilCollide,[
-	[wander,1,["TRUE"]],
-	[forget(wanderUntilCollide),1,[engine.collide]] ],
+	[wander,0,["TRUE"]],
+	[forget(wanderUntilCollide),0,[engine.collide]] ],
 	[] ).
 
 schema(avoidWalk,[
-	[wander,1,["TRUE"]],
-	[avoid,1,["TRUE"]] ],
+	[wander,0,["TRUE"]],
+	[avoid,0,["TRUE"]] ],
 	[] ).
 
 schema(goto(X,Y,ID),[
-	[avoid,1,["TRUE"]],
-	[gotoxy(X,Y,ID),1,["TRUE"]] ],
+	[avoid,0,["TRUE"]],
+	[gotoxy(X,Y,ID),0,["TRUE"]] ],
 	[gotoxy(X,Y,ID).arrived] ).
 
 schema(followColor(Color),[
 	[avoid,2,["TRUE"]],
-	[reachColor(Color),1,["TRUE"]] ],
+	[reachColor(Color),0,["TRUE"]] ],
 	[Color.reached] ).
 
 schema(searchColorRandomly(Color),[
-	[avoid,1,[-Color.near]],
-	[wander,1,[-Color.present]],
-	[reachColor(Color),1,[Color.present]] ],
+	[avoid,0,[-Color.near]],
+	[wander,0,[-Color.present]],
+	[reachColor(Color),0,[Color.present]] ],
 	[] ).
 
 schema(explorexy(X,Y,ID),[
-	[avoid,1,["TRUE"]],
-	[gotoxy(X,Y,ID),1,["TRUE"]],
-	[wander,1,[gotoxy(X,Y,ID).arrived]] ],
+	[avoid,0,["TRUE"]],
+	[gotoxy(X,Y,ID),0,["TRUE"]],
+	[wander,0,[gotoxy(X,Y,ID).arrived]] ],
 	[] ).
 
 schema(gotoColor(X,Y,Color),[
-	[explorexy(X,Y,gotoColor(X,Y,Color)),1,[-Color.present]],
-	[followColor(Color),1,[Color.present]] ],
+	[explorexy(X,Y,gotoColor(X,Y,Color)),0,[-Color.present]],
+	[followColor(Color),0,[Color.present]] ],
 	[Color.reached] ).
 
 schema(pickup(Obj),[
-	[place(Obj,C,knapsack),1,[-knapsack.full,C.reached]] ],
+	[place(Obj,C,knapsack),0,[-knapsack.full,C.reached]] ],
 	[knapsack.Obj] ):-color(Obj,C).
 
 schema(putdown(Obj),[
-	[place(Obj,C,ground),1,[knapsack.Obj]] ],
+	[place(Obj,C,ground),0,[knapsack.Obj]] ],
 	[place(Obj,C,ground).done] ):-color(Obj,C).
 
 schema(take(Obj,X,Y),[
-	[gotoColor(X,Y,Color),1,[-knapsack.full,-knapsack.Obj,-Color.reached]],
-	[pickup(Obj),1,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
+	[gotoColor(X,Y,Color),0,[-knapsack.full,-knapsack.Obj,-Color.reached]],
+	[pickup(Obj),0,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
 	[place(Obj,Color,knapsack).done] ):-color(Obj,Color).
 	
 schema(takeToMe(Obj),[
-	[takeObject(Obj),1,["TRUE"]],
-	[return(Obj),1,["TRUE"]] ],
+	[takeObject(Obj),0,["TRUE"]],
+	[return(Obj),0,["TRUE"]] ],
 	[place(Obj,Color,ground).done] ):-color(Obj,Color).
 
 schema(takeObject(Obj),[
-	[gotoObject(Obj),1,[-knapsack.full,-knapsack.Obj,-Color.reached]],
-	[pickup(Obj),1,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
+	[gotoObject(Obj),0,[-knapsack.full,-knapsack.Obj,-Color.reached]],
+	[pickup(Obj),0,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
 	[knapsack.Obj] ):-color(Obj,Color).
 
 schema(gotoObject(Obj),[
-	[explorexy(X,Y,Obj),1,[-Color.present]],
-	[followColor(Color),1,[Color.present]] ],
+	[explorexy(X,Y,Obj),0,[-Color.present]],
+	[followColor(Color),0,[Color.present]] ],
 	[Color.reached] ):-color(Obj,Color),position(Obj,Land),landmark(Land,X,Y).
 
 schema(return(Obj),[
-	[gotoObject(worker),1,[knapsack.Obj]],
-	[putdown(Obj),1,[blue.reached]] ],
+	[gotoObject(worker),0,[knapsack.Obj]],
+	[putdown(Obj),0,[blue.reached]] ],
 	[place(Obj,Color,ground).done] ):-color(Obj,Color).
 
 %questi schemi sono per ICSR
 schema(take4,[
-	[takeToMe(objRed),1,["TRUE"]],
-	[takeToMe(objGreen),1,["TRUE"]],
-	[takeToMe(objBrown),1,["TRUE"]],
-	[takeToMe(objYellow),1,["TRUE"]] ],
+	[takeToMe(objRed),0,["TRUE"]],
+	[takeToMe(objGreen),0,["TRUE"]],
+	[takeToMe(objBrown),0,["TRUE"]],
+	[takeToMe(objYellow),0,["TRUE"]] ],
 	[] ).
 
 schema(take3,[
-	[takeToMe(objRed),1,["TRUE"]],
-	[takeToMe(objGreen),1,["TRUE"]],
-	[takeToMe(objYellow),1,["TRUE"]] ],
+	[takeToMe(objRed),0,["TRUE"]],
+	[takeToMe(objGreen),0,["TRUE"]],
+	[takeToMe(objYellow),0,["TRUE"]] ],
 	[] ).
 
 schema(take2,[
-	[takeToMe(objRed),1,["TRUE"]],
-	[takeToMe(objGreen),1,["TRUE"]] ],
+	[takeToMe(objRed),0,["TRUE"]],
+	[takeToMe(objGreen),0,["TRUE"]] ],
 	[] ).
 
 %sequential veresion
 schema(takeNseq,$[
-	[takeToMe(objRed),1,["TRUE"]],
-	[takeToMe(objYellow),1,["TRUE"]],
-	[takeToMe(objBrown),1,["TRUE"]],
-	[takeToMe(objGreen),1,["TRUE"]] ],
+	[takeToMe(objRed),0,["TRUE"]],
+	[takeToMe(objYellow),0,["TRUE"]],
+	[takeToMe(objBrown),0,["TRUE"]],
+	[takeToMe(objGreen),0,["TRUE"]] ],
 	[] ).
 
 schema(takeN,[
-	[takeToMe(objRed),1,["TRUE"]],
-	[takeToMe(objYellow),1,["TRUE"]],
-	[takeToMe(objOrange),1,["TRUE"]],
-	[takeToMe(objBrown),1,["TRUE"]],
-	[takeToMe(objPink),1,["TRUE"]],
-	[takeToMe(objGreen),1,["TRUE"]] ],
+	[takeToMe(objRed),0,["TRUE"]],
+	[takeToMe(objYellow),0,["TRUE"]],
+	[takeToMe(objOrange),0,["TRUE"]],
+	[takeToMe(objBrown),0,["TRUE"]],
+	[takeToMe(objPink),0,["TRUE"]],
+	[takeToMe(objGreen),0,["TRUE"]] ],
 	[] ).
 
 schema(take1(X),[
-	[taketo(X,worker),1,["TRUE"]] ],
+	[taketo(X,worker),0,["TRUE"]] ],
 	[] ).
 
 schema(taketo(Obj,Pos),[
-	[take(Obj,Xobj,Yobj),1,[-knapsack.Obj]],
-	[gotoColor(Xpos,Ypos,PosColor),1,[knapsack.Obj]],
-	[putdown(Obj),1,[knapsack.Obj,PosColor.reached]] ],
+	[take(Obj,Xobj,Yobj),0,[-knapsack.Obj]],
+	[gotoColor(Xpos,Ypos,PosColor),0,[knapsack.Obj]],
+	[putdown(Obj),0,[knapsack.Obj,PosColor.reached]] ],
 	[place(Obj,ObjColor,ground).done] ):-
 		color(Obj,ObjColor),
 		color(Pos,PosColor),
@@ -284,36 +284,36 @@ schema(taketo(Obj,Pos),[
 		position(Pos,Xpos,Ypos).
 
 schema(routetoColor(Subject),[
-	[routeto(Subject),1,[-Color.present]],
-	[followColor(Color),1,[Color.present]] ],
+	[routeto(Subject),0,[-Color.present]],
+	[followColor(Color),0,[Color.present]] ],
 	[Color.reached] ):-color(Subject,Color).
 
 schema(plantake(Obj,Pos),[
-	[routetoColor(Obj),1,[-ObjColor.reached,-knapsack.full,-knapsack.Obj]],
-	[pickup(Obj),1,[ObjColor.reached,-knapsack.full,-knapsack.Obj]],
-	[routetoColor(Pos),1,[-PosColor.reached,knapsack.Obj]],
-	[putdown(Obj),1,[knapsack.Obj,PosColor.reached]] ],
+	[routetoColor(Obj),0,[-ObjColor.reached,-knapsack.full,-knapsack.Obj]],
+	[pickup(Obj),0,[ObjColor.reached,-knapsack.full,-knapsack.Obj]],
+	[routetoColor(Pos),0,[-PosColor.reached,knapsack.Obj]],
+	[putdown(Obj),0,[knapsack.Obj,PosColor.reached]] ],
 	[place(Obj,ObjColor,ground).done,PosColor.present] ):-
 		color(Pos,PosColor),
 		color(Obj,ObjColor).
 
 schema(gotopoi(X,Y),[
-	[poi(X,Y),1,["TRUE"]],
-	[avoid,1,["TRUE"]] ],
+	[poi(X,Y),0,["TRUE"]],
+	[avoid,0,["TRUE"]] ],
 	[poi(X,Y).arrived] ).
 
 
 %-- tests for speech recognition
 schema(go\to\position\Px\Py,[
-	[reachpos(Px,Py,0),1,["TRUE"]] ],
+	[reachpos(Px,Py,0),0,["TRUE"]] ],
 	[] ).
 
 schema(hello,[
-	[say("hello"),1,["TRUE"]] ],
+	[say("hello"),0,["TRUE"]] ],
 	[] ).
 
 schema(go\to\position\Px\Py\Pw,[
-	[reachpos(Px,Py,Pw),1,["TRUE"]] ],
+	[reachpos(Px,Py,Pw),0,["TRUE"]] ],
 	[] ).
 %--
 
@@ -341,100 +341,100 @@ schema(go\to\position\Px\Py\Pw,[
 %	pose\of\S\is\known
 
 schema(deliver\Object\from\Shelf,$[
-	[take\Object\from\Shelf,1,["TRUE"]],
-	[leave\Object\on\poor\from\poor_left,1,[Object\is\placed\on\self]] ],
+	[take\Object\from\Shelf,0,["TRUE"]],
+	[leave\Object\on\poor\from\poor_left,0,[Object\is\placed\on\self]] ],
 	[Object\is\placed\on\poor] ).
 
 %schema(prepare\kit\in\sequence,$[
 schema(prepare\kit,$[
-	[collect\components\in\sequence,1,["TRUE"]],
-	[deliver\components\in\sequence,1,["TRUE"]] ],
+	[collect\components\in\sequence,0,["TRUE"]],
+	[deliver\components\in\sequence,0,["TRUE"]] ],
 	[tube\is\placed\on\poor] ).
 
 %kit k1
 schema(collect\components\for\_,[
-	[take\gear\from\shelf1,1,["TRUE"]],
-	[take\tube\from\shelf2,1,["TRUE"]],
-	[take\bar\from\shelf2,1,["TRUE"]],
-	[take\screw\from\shelf3,1,["TRUE"]] ],
+	[take\gear\from\shelf1,0,["TRUE"]],
+	[take\tube\from\shelf2,0,["TRUE"]],
+	[take\bar\from\shelf2,0,["TRUE"]],
+	[take\screw\from\shelf3,0,["TRUE"]] ],
 	[gear\is\placed\on\self,
 	 tube\is\placed\on\self,
 	 bar\is\placed\on\self,
 	 screw\is\placed\on\self] ).
 
 schema(collect\components\in\sequence,$[
-	[take\gear\from\shelf1,1,["TRUE"]],
-	[take\tube\from\shelf2,1,["TRUE"]],
-	[take\bar\from\shelf2,1,["TRUE"]],
-	[take\screw\from\shelf3,1,["TRUE"]] ],
+	[take\gear\from\shelf1,0,["TRUE"]],
+	[take\tube\from\shelf2,0,["TRUE"]],
+	[take\bar\from\shelf2,0,["TRUE"]],
+	[take\screw\from\shelf3,0,["TRUE"]] ],
 	[screw\is\placed\on\self] ).
 
 schema(deliver\components\in\sequence,$[
-	[leave\gear\on\poor\from\poor_left,1,["TRUE"]],
-	[leave\bar\on\poor\from\poor_left,1,["TRUE"]],
-	[leave\screw\on\poor\from\poor_left2,1,["TRUE"]],
-	[leave\tube\on\poor\from\poor_right,1,["TRUE"]] ],
+	[leave\gear\on\poor\from\poor_left,0,["TRUE"]],
+	[leave\bar\on\poor\from\poor_left,0,["TRUE"]],
+	[leave\screw\on\poor\from\poor_left2,0,["TRUE"]],
+	[leave\tube\on\poor\from\poor_right,0,["TRUE"]] ],
 	[tube\is\placed\on\poor] ).
 
 %kit k2
 
 schema(take\Component\from\Shelf,[
-	[reach\Component\to\Shelf,1,["TRUE"]],
-	[pick\Component\from\Shelf,1,[Component\is\reached]] ],
+	[reach\Component\to\Shelf,0,["TRUE"]],
+	[pick\Component\from\Shelf,0,[Component\is\reached]] ],
 	[Component\is\placed\on\self]).
 
 schema(leave\Component\on\poor\from\Side,[
-	[reach\Side,1,["TRUE"]],
-	[place\Component\to\poor,1,[Side\is\reached]] ],
+	[reach\Side,0,["TRUE"]],
+	[place\Component\to\poor,0,[Side\is\reached]] ],
 	[Component\is\placed\on\poor]).
 
 % NOTE: how to convert an object into a pose so that the component will
 %	be reached instead of the pose?
 schema(reach\Component\to\Shelf,[
-	[go\to\Shelf,1,["TRUE"]],
-	%[go\to\Component\precisely,1,[pose\of\Component\is\known]] ],
-	[go\to\Component\precisely,1,[Shelf\is\close]] ],
+	[go\to\Shelf,0,["TRUE"]],
+	%[go\to\Component\precisely,0,[pose\of\Component\is\known]] ],
+	[go\to\Component\precisely,0,[Shelf\is\close]] ],
 	[Component\is\reached] ).
 
 %% ...to avoid impact with the poor robot
 schema(reach\poor_right,$[
-	[go\to\poor_right2,1,["TRUE"]],
-	[go\to\poor_right2\precisely,1,["TRUE"]],
-	[go\to\poor_right\precisely,1,["TRUE"]] ],
+	[go\to\poor_right2,0,["TRUE"]],
+	[go\to\poor_right2\precisely,0,["TRUE"]],
+	[go\to\poor_right\precisely,0,["TRUE"]] ],
 	[poor_right\is\reached] ).
 
 schema(reach\Location,[
-	[go\to\Location,1,["TRUE"]],
-	%[go\to\Component\precisely,1,[pose\of\Component\is\known]] ],
-	[go\to\Location\precisely,1,[Location\is\close]] ],
+	[go\to\Location,0,["TRUE"]],
+	%[go\to\Component\precisely,0,[pose\of\Component\is\known]] ],
+	[go\to\Location\precisely,0,[Location\is\close]] ],
 	[Location\is\reached] ).
 
 schema(go\to\Target\precisely,[
-	%[avoid,1,["TRUE"]],
-	[goinpos(Target),1,["TRUE"]] ],
+	%[avoid,0,["TRUE"]],
+	[goinpos(Target),0,["TRUE"]] ],
 	[Target\is\reached] ).
 
 schema(go\to\Target,[
-	[avoid,1,["TRUE"]],
-	[gotoxy(Target),1,["TRUE"]] ],
+	[avoid,0,["TRUE"]],
+	[gotoxy(Target),0,["TRUE"]] ],
 	[Target\is\close] ).
 
 %schema(move\to\landmark\L,[
-%	[avoid,1,["TRUE"]],
-%	[goto(L),1,["TRUE"]] ],
+%	[avoid,0,["TRUE"]],
+%	[goto(L),0,["TRUE"]] ],
 %	[L\is\reached] ):-pose(_,L).
 
 schema(pick\Component\from\Shelf,[
-	[arm(move,Component,Shelf,self),1,["TRUE"]] ],
+	[arm(move,Component,Shelf,self),0,["TRUE"]] ],
 	[Component\is\placed\on\self] ).
 
 schema(place\Component\to\poor,[
-	[arm(move,Component,self,poor),1,["TRUE"]] ],
+	[arm(move,Component,self,poor),0,["TRUE"]] ],
 	[Component\is\placed\on\poor] ).
 
 %not used, for general purpose
 schema(move\Object\from\Pose1\to\Pose2,[
-	[arm(move,Object,Pose1,Pose2),1,["TRUE"]] ],
+	[arm(move,Object,Pose1,Pose2),0,["TRUE"]] ],
 	[Object\is\placed\on\Pose2] ).
 
 %move the arm to a pose
@@ -452,44 +452,44 @@ schema(gotoxy(Pose), [], [Pose\is\close]).
 
 
 schema(reachpos(Px,Py,Pw),[
-	[laserStream,1,["TRUE"]],
-	[avoid,1,["TRUE"]],	
-	[goinpos(Px,Py,Pw),1,["TRUE"]] ],
+	[laserStream,0,["TRUE"]],
+	[avoid,0,["TRUE"]],	
+	[goinpos(Px,Py,Pw),0,["TRUE"]] ],
 	[] ).
 
 schema(conflict,[
-	[take(objRed,-2,0),1,[-place(objRed,red,ground).done]],
-	[take(objGreen,2,0),1,[-place(objGreen,green,ground).done]] ],
+	[take(objRed,-2,0),0,[-place(objRed,red,ground).done]],
+	[take(objGreen,2,0),0,[-place(objGreen,green,ground).done]] ],
 	[] ).
 
 schema(conflict2,[
-	[take(objRed,-2,0),1,[-place(objRed,red,ground).done]],
-	[gotoColor(6,6,blue),1,[knapsack.objRed]],
-	[putdown(objRed),1,[knapsack.objRed,blue.reached]],
-	[take(objGreen,2,0),1,[-place(objGreen,green,ground).done]],
-	[gotoColor(6,6,blue),1,[knapsack.objGreen]],
-	[putdown(objGreen),1,[knapsack.objGreen,blue.reached]] ],
+	[take(objRed,-2,0),0,[-place(objRed,red,ground).done]],
+	[gotoColor(6,6,blue),0,[knapsack.objRed]],
+	[putdown(objRed),0,[knapsack.objRed,blue.reached]],
+	[take(objGreen,2,0),0,[-place(objGreen,green,ground).done]],
+	[gotoColor(6,6,blue),0,[knapsack.objGreen]],
+	[putdown(objGreen),0,[knapsack.objGreen,blue.reached]] ],
 	[] ).
 
-schema(request,[[takeObject(objGreen),1,["TRUE"]],
+schema(request,[[takeObject(objGreen),0,["TRUE"]],
 	[takeObject(objRed),3,["TRUE"]] ],
 	[] ).
 
 
 %sequential speak test
 schema(sayseq,$[
-	[say("this is"),1,["TRUE"]],
-	[say("a test"),1,["TRUE"]],
-	[say("of sequential"),1,["TRUE"]],
-	[say("speech."),1,["TRUE"]] ],
+	[say("this is"),0,["TRUE"]],
+	[say("a test"),0,["TRUE"]],
+	[say("of sequential"),0,["TRUE"]],
+	[say("speech."),0,["TRUE"]] ],
 	[] ).
 
 %longer sequence
 schema(ahab,$[
-	[say("God help thee, old man, thy thoughts have created a creature in thee."),1,["TRUE"]],
-	[say("and he, whose intense thinking thus makes him a Prometheus,"),1,["TRUE"]],
-	[say("a vulture feeds upon that heart forever."),1,["TRUE"]],
-	[say("the vulture, the very creature he creates."),1,["TRUE"]] ],
+	[say("God help thee, old man, thy thoughts have created a creature in thee."),0,["TRUE"]],
+	[say("and he, whose intense thinking thus makes him a Prometheus,"),0,["TRUE"]],
+	[say("a vulture feeds upon that heart forever."),0,["TRUE"]],
+	[say("the vulture, the very creature he creates."),0,["TRUE"]] ],
 	[] ).
 
 %schemi CONCRETI (ie. behaviour)
@@ -529,9 +529,9 @@ schema(compete(_,_,_),[],[]). %means only once
 
 schema(decide(_,_),[],[]).
 schema(freeze(_),[],[]).
-schema(audioStream,[[juliusAudioRecognizer,1,["TRUE"]] ],
+schema(audioStream,[[juliusAudioRecognizer,0,["TRUE"]] ],
 	[] ).
-%schema(audioStream,[[googleAudioRecognizer,1,["TRUE"]]]).
+%schema(audioStream,[[googleAudioRecognizer,0,["TRUE"]]]).
 schema(googleAudioRecognizer,[],[]).
 schema(juliusAudioRecognizer,[],[]).
 schema(vocalStream,[],[]).
@@ -556,64 +556,64 @@ schema(tmPlanner,[],[]).
 
 %SAPHARI Airbus Plan-Exe (ape)
 schema(ape,[
-	[exePlan([search(bracket1),take(bracket1),give(bracket1,worker)]),1,["TRUE"]],
-	[installBracket(bracket1,location1),1,["TRUE"]],
-	[show(installBracket(bracket1,location1)),1,["TRUE"]] ],
+	[exePlan([search(bracket1),take(bracket1),give(bracket1,worker)]),0,["TRUE"]],
+	[installBracket(bracket1,location1),0,["TRUE"]],
+	[show(installBracket(bracket1,location1)),0,["TRUE"]] ],
 	[] ).
 
 schema(installBracket(Obj,Pos),[
-	%[receive(Obj,C),1,[worker.Obj]],
-	[get(Obj),1,[-worker.Obj,-knapsack.full]],
-	[give(Obj,worker),1,[knapsack.Obj]],
-	[attachBracket(Obj,Pos),1,[knapsack.Obj]] ],
+	%[receive(Obj,C),0,[worker.Obj]],
+	[get(Obj),0,[-worker.Obj,-knapsack.full]],
+	[give(Obj,worker),0,[knapsack.Obj]],
+	[attachBracket(Obj,Pos),0,[knapsack.Obj]] ],
 	[Pos.Obj] ).%:-color(Obj,C).
 
 schema(get(Obj),[
-	[take(Obj),1,[-knapsack.full]],
-	[searchColor(Color),1,[-knapsack.full,-Color.present]] ],
+	[take(Obj),0,[-knapsack.full]],
+	[searchColor(Color),0,[-knapsack.full,-Color.present]] ],
 	[place(Obj,Color,knapsack).done] ):-color(Obj,Color).
 
 schema(searchColor(C), [], [C.present]).
 
 schema(search(Obj),[
-	[searchColor(Color),1,["TRUE"]] ],
+	[searchColor(Color),0,["TRUE"]] ],
 	[Color.present] ):-color(Obj,Color).
 
 %schema(search(Obj),[
-%	[goto(X1,Y1,search(Obj)),1,["TRUE"]],
-%	[goto(X2,Y2,search(Obj)),1,["TRUE"]]
+%	[goto(X1,Y1,search(Obj)),0,["TRUE"]],
+%	[goto(X2,Y2,search(Obj)),0,["TRUE"]]
 %	]):-landmark(worker,X1,Y1),landmark(yellow,X2,Y2).
 
 schema(take(Obj),[
-	[followColor(Color),1,[-knapsack.full,-knapsack.Obj,-Color.reached]],
-	[pickup(Obj),1,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
+	[followColor(Color),0,[-knapsack.full,-knapsack.Obj,-Color.reached]],
+	[pickup(Obj),0,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
 	[place(Obj,Color,knapsack).done] ):-color(Obj,Color).
 
 schema(give(Obj,worker),[
-	[goto(0,0,give(Obj,worker)),1,[-blue.present,knapsack.Obj,-gotoxy(0,0,give(Obj,worker)).near]],
-	[handover(Obj,worker),1,["TRUE"]]
-	%[bring(Obj,location1),1,["TRUE"]],
-	%[bring(Obj,location2),1,["TRUE"]],
-	%[bring(Obj,location3),1,["TRUE"]]
+	[goto(0,0,give(Obj,worker)),0,[-blue.present,knapsack.Obj,-gotoxy(0,0,give(Obj,worker)).near]],
+	[handover(Obj,worker),0,["TRUE"]]
+	%[bring(Obj,location1),0,["TRUE"]],
+	%[bring(Obj,location2),0,["TRUE"]],
+	%[bring(Obj,location3),0,["TRUE"]]
 	],
 	[worker.Obj] ).%:-landmark(center,X,Y).
 
 schema(attachBracket(Obj,Pos),[
-	[bring(Obj,Pos),1,["TRUE"]] ],
+	[bring(Obj,Pos),0,["TRUE"]] ],
 	[Pos.Obj] ).
 
 schema(bring(Obj,Pos),[
-	[gotoObject(Pos),1,[knapsack.Obj]],
-	[putdown(Obj,Pos),1,[C.reached]] ],
+	[gotoObject(Pos),0,[knapsack.Obj]],
+	[putdown(Obj,Pos),0,[C.reached]] ],
 	[Pos.Obj] ):-color(Pos,C).
 
 schema(handover(Obj,worker),[
-	[followColor(blue),1,[knapsack.Obj]],
-	[putdown(Obj,worker),1,[blue.reached]] ],
+	[followColor(blue),0,[knapsack.Obj]],
+	[putdown(Obj,worker),0,[blue.reached]] ],
 	[worker.Obj] ).
 
 schema(putdown(Obj,Pos),[
-	[place(Obj,C,Pos),1,[knapsack.Obj]] ],
+	[place(Obj,C,Pos),0,[knapsack.Obj]] ],
 	[place(Obj,C,Pos).done] ):-color(Pos,C).
 
 schema(receive(_,_),[],[]).
@@ -622,34 +622,34 @@ schema(receive(_,_),[],[]).
 %RO-MAN
 schema(simuarm,[],[]).
 schema(simutake(X), [], [X.taked]).
-schema(makeCoffee,[[simutake(coffee),1,["TRUE"]],
-	[simutake(cup),1,["TRUE"]],
-	[simutake(sugar),1,["TRUE"]],
-	[simutake(spoon),1,["TRUE"]] ],
+schema(makeCoffee,[[simutake(coffee),0,["TRUE"]],
+	[simutake(cup),0,["TRUE"]],
+	[simutake(sugar),0,["TRUE"]],
+	[simutake(spoon),0,["TRUE"]] ],
 	[]).
 
-schema(makeTea,[[simutake(tea),1,["TRUE"]],
-	[simutake(cup),1,["TRUE"]],
-	[simutake(sugar),1,["TRUE"]],
-	[simutake(spoon),1,["TRUE"]] ],
+schema(makeTea,[[simutake(tea),0,["TRUE"]],
+	[simutake(cup),0,["TRUE"]],
+	[simutake(sugar),0,["TRUE"]],
+	[simutake(spoon),0,["TRUE"]] ],
 	[] ).
 
-schema(roman,[[simuarm,1,["TRUE"]],
-        [makeCoffee,1,[-tea.taked]],
-        [makeTea,1,[-coffee.taked]],%]).
-	[say(en("done, have a good coffee!")),1,[coffee.taked,cup.taked,spoon.taked,sugar.taked]],
-	[say(en("done, have a good tea!")),1,[tea.taked,cup.taked,spoon.taked,sugar.taked]] ],
+schema(roman,[[simuarm,0,["TRUE"]],
+        [makeCoffee,0,[-tea.taked]],
+        [makeTea,0,[-coffee.taked]],%]).
+	[say(en("done, have a good coffee!")),0,[coffee.taked,cup.taked,spoon.taked,sugar.taked]],
+	[say(en("done, have a good tea!")),0,[tea.taked,cup.taked,spoon.taked,sugar.taked]] ],
 	[] ).
 
 
 %elaborazione del linguaggio IT
 
 
-schema(it("chiudi"),[[forget(alive),1,["TRUE"]]], []).
-schema(it("lista"),[[listing,1,["TRUE"]]], []).
+schema(it("chiudi"),[[forget(alive),0,["TRUE"]]], []).
+schema(it("lista"),[[listing,0,["TRUE"]]], []).
 
-schema(note,[[amplify(simutake(coffee),-1),1,["TRUE"]]], []).
-schema(nocaffe,[[amplify(simutake(tea),-1),1,["TRUE"]]], []).
+schema(note,[[amplify(simutake(coffee),-1),0,["TRUE"]]], []).
+schema(nocaffe,[[amplify(simutake(tea),-1),0,["TRUE"]]], []).
 
 
 schema(it(Sentence),[],[]):-
@@ -657,19 +657,19 @@ schema(it(Sentence),[],[]):-
 	split_string(Sentence," ","",[_|[]]).
 
 schema(it(Sentence),[
-	[it(Word),1,["TRUE"]],
-	[it(SubSentence),1,["TRUE"]]], []):-
+	[it(Word),0,["TRUE"]],
+	[it(SubSentence),0,["TRUE"]]], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[Word|Rest]),
 		join_string(Rest," ",SubSentence).
 
-schema(saySequence(it(Sentence)),[[say(it(Sentence)),1,["TRUE"]]], []):-
+schema(saySequence(it(Sentence)),[[say(it(Sentence)),0,["TRUE"]]], []):-
 	string(Sentence),
 	split_string(Sentence," ","",[_|[]]).
 
 schema(saySequence(it(Sentence)),[
-	[say(it(Word)),1,["TRUE"]],
-	[saySequence(it(SubSentence)),1,["TRUE"]]], []):-
+	[say(it(Word)),0,["TRUE"]],
+	[saySequence(it(SubSentence)),0,["TRUE"]]], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[Word|Rest]),
 		join_string(Rest," ",SubSentence).
@@ -677,19 +677,19 @@ schema(saySequence(it(Sentence)),[
 %schema(segment(Seg),[]):-!,is_list(Seg).
 
 schema(saySegment,[
-	[segment([say(it("sopra")),say(it("la")),say(it("panca")),say(it("la")),say(it("capra")),say(it("campa"))]),1,["TRUE"]] ], 
+	[segment([say(it("sopra")),say(it("la")),say(it("panca")),say(it("la")),say(it("capra")),say(it("campa"))]),0,["TRUE"]] ], 
 	[] ).
 
-schema(segment([Head|[]]),[[Head,1,["TRUE"]]], []).
+schema(segment([Head|[]]),[[Head,0,["TRUE"]]], []).
 
 schema(segment([Head|Rest]),[
-	[Head,1,["TRUE"]],
-	[segment(Rest),1,HeadGoal] ], []):-
+	[Head,0,["TRUE"]],
+	[segment(Rest),0,HeadGoal] ], []):-
 		goal(Head,HeadGoal).
 
 schema(segment([Head|Rest]),[
-	[Head,1,["TRUE"]],
-	[segment(Rest),1,["TRUE"]] ],
+	[Head,0,["TRUE"]],
+	[segment(Rest),0,["TRUE"]] ],
 	[] ).
 
 schema(amplify(S,_),[],[]):-
@@ -702,10 +702,10 @@ schema(hai,[],[]).
 %schemi SAPHARI
 
 schema(saphari,[
-	[gestureRecognition,1,["TRUE"]],
-	[objectRecognition,1,["TRUE"]],
-	%[audioStream,1,["TRUE"]],
-	[fusionEngine,1,["TRUE"]] ],
+	[gestureRecognition,0,["TRUE"]],
+	[objectRecognition,0,["TRUE"]],
+	%[audioStream,0,["TRUE"]],
+	[fusionEngine,0,["TRUE"]] ],
 	[] ).
 
 schema(gesture(take),[],[]).
@@ -826,13 +826,13 @@ schema(en(Sentence),[
 
 %blockworld
 schema(bwMoveOn(X,gnd),[
-	[bwPick(X),1,[X.free]],
-	[bwPut(X,gnd),1,[hand.X]] ],
+	[bwPick(X),0,[X.free]],
+	[bwPut(X,gnd),0,[hand.X]] ],
 	[X.on.gnd] ).
 
 schema(bwMoveOn(X,Y),[
-	[bwPick(X),1,[X.free]],
-	[bwPut(X,Y),1,[Y.free,hand.X]] ],
+	[bwPick(X),0,[X.free]],
+	[bwPut(X,Y),0,[Y.free,hand.X]] ],
 	[X.on.Y] ).
 
 schema(bwPick(X), [], [hand.X]).
@@ -843,8 +843,8 @@ schema(bwPlan(_), [], [a.on.b,b.on.c]).
 schema(bwFree(X), [], [X.free]).
 schema(bwLeaves, [], [freehand]).
 schema(blockWorld,[
-	[bwStream,1,["TRUE"]],
-	[bwArm,1,["TRUE"]] ],
+	[bwStream,0,["TRUE"]],
+	[bwArm,0,["TRUE"]] ],
 	[] ).
 
 % NB tutto il caricamento del sottoschema è gestito lato C 
@@ -856,14 +856,14 @@ schema(sat(_), [], X):-ground(X).
 %	(pr2) are concrete commands for PR2 robot
 %	(ab) are abstract air-bus actions
 schema(airbus,[
-	[airbusStream,1,["TRUE"]],
-	[pr2Stream,1,["TRUE"]]
-	%[pr2Stop,1,["TRUE"]]
+	[airbusStream,0,["TRUE"]],
+	[pr2Stream,0,["TRUE"]]
+	%[pr2Stop,0,["TRUE"]]
 	],
 	[] ).
 
 schema(foresee(_,S,G),[
-	[emp(S),1,[reach(S,G)]] ],
+	[emp(S),0,[reach(S,G)]] ],
 	[] ).
 
 schema(foresight,[],[]).
@@ -881,67 +881,67 @@ schema(intention(_,_),[],[]).
 schema(abInstall(_,_),[],[]).
 
 schema(airbusStream,[
-	[abInstall(slot160,[abClean(slot160),abGlue(slot160),abPlaceBracket(slot160)]),1,["TRUE"]]
-	%[abInstall(slot480,[abClean(slot480),abGlue(slot480),abPlaceBracket(slot480)]),1,["TRUE"]]
+	[abInstall(slot160,[abClean(slot160),abGlue(slot160),abPlaceBracket(slot160)]),0,["TRUE"]]
+	%[abInstall(slot480,[abClean(slot480),abGlue(slot480),abPlaceBracket(slot480)]),0,["TRUE"]]
 	],
 	[] ).
 
 schema(airbusStreamOld,[
-	[abInstall(slot160,[abClean(slot160),abApply(slot160),pr2WaitTime(slot160,30),abGlue(slot160),abPlaceBracket(slot160)]),1,["TRUE"]],
-	[abInstall(slot480,[abClean(slot480),abApply(slot480),pr2WaitTime(slot480,30),abGlue(slot480),abPlaceBracket(slot480)]),1,["TRUE"]]
+	[abInstall(slot160,[abClean(slot160),abApply(slot160),pr2WaitTime(slot160,30),abGlue(slot160),abPlaceBracket(slot160)]),0,["TRUE"]],
+	[abInstall(slot480,[abClean(slot480),abApply(slot480),pr2WaitTime(slot480,30),abGlue(slot480),abPlaceBracket(slot480)]),0,["TRUE"]]
 	],
 	[] ).
 
-schema(waitApply(_),[[pr2Stop,1,["TRUE"]]], []).
+schema(waitApply(_),[[pr2Stop,0,["TRUE"]]], []).
 
-schema(pointApply(Slot),[[pr2Point(Slot,apply),1,["TRUE"]] ],
+schema(pointApply(Slot),[[pr2Point(Slot,apply),0,["TRUE"]] ],
 	[intention(receive(cleanbottle),Slot)] ).
-schema(pointGlue(Slot),[[pr2Point(Slot,glue),1,["TRUE"]] ],
+schema(pointGlue(Slot),[[pr2Point(Slot,glue),0,["TRUE"]] ],
 	[intention(receive(glue),Slot)] ).
 
 schema(abClean(Slot),[
-	[pr2Point(Slot,clean),1,["TRUE"]] ],
+	[pr2Point(Slot,clean),0,["TRUE"]] ],
 	[intention(give(glue),Slot)]).
 
 schema(abApply(Slot),[
-	[pr2Give(Slot,cleanbottle),1,[intention(give(cleanbottle),Slot)]],
-	[pointApply(Slot),1,[cleanbottle.onHuman]],
-	[pr2Receive(Slot,cleanbottle),1,[intention(receive(cleanbottle),Slot),cleanbottle.onHuman]] ],
+	[pr2Give(Slot,cleanbottle),0,[intention(give(cleanbottle),Slot)]],
+	[pointApply(Slot),0,[cleanbottle.onHuman]],
+	[pr2Receive(Slot,cleanbottle),0,[intention(receive(cleanbottle),Slot),cleanbottle.onHuman]] ],
 	[intention(receive(cleanbottle),Slot),cleanbottle.onKit] ).
 
 schema(abGlue(Slot),[
-	[pr2Give(Slot,glue),1,[glue.onKit]],
-	[pointGlue(Slot),1,[glue.onHuman]],
-	[pr2Receive(Slot,glue),1,[intention(receive(glue),Slot),glue.onHuman]] ],
+	[pr2Give(Slot,glue),0,[glue.onKit]],
+	[pointGlue(Slot),0,[glue.onHuman]],
+	[pr2Receive(Slot,glue),0,[intention(receive(glue),Slot),glue.onHuman]] ],
 	[intention(receive(glue),Slot),glue.onKit] ).
 
 schema(abPlaceBracket(Slot),[
-	[pr2Give(Slot,plate),1,["TRUE"]],
-	[pr2Point(Slot,bracket),1,[plate.onHuman]] ],
+	[pr2Give(Slot,plate),0,["TRUE"]],
+	[pr2Point(Slot,bracket),0,[plate.onHuman]] ],
 	[intention(next,Slot)] ).
 
 %SHERPA INTERFACE
 schema(drone(_),[],[]).
 schema(sherpa,[
-	[drone(redDrone),1,["TRUE"]],
-	[drone(blueDrone),1,["TRUE"]],
-	[drone(whiteDrone),1,["TRUE"]],
-	[drone(yellowDrone),1,["TRUE"]],
-	[drone(cianoDrone),1,["TRUE"]],
-	%[drone(violetDrone),1,["TRUE"]],
-	[drone(orangeDrone),1,["TRUE"]],
-	[drone(brownDrone),1,["TRUE"]],
-	%[drone(pinkDrone),1,["TRUE"]],
-	[drone(greenDrone),1,["TRUE"]]],
+	[drone(redDrone),0,["TRUE"]],
+	[drone(blueDrone),0,["TRUE"]],
+	[drone(whiteDrone),0,["TRUE"]],
+	[drone(yellowDrone),0,["TRUE"]],
+	[drone(cianoDrone),0,["TRUE"]],
+	%[drone(violetDrone),0,["TRUE"]],
+	[drone(orangeDrone),0,["TRUE"]],
+	[drone(brownDrone),0,["TRUE"]],
+	%[drone(pinkDrone),0,["TRUE"]],
+	[drone(greenDrone),0,["TRUE"]]],
 	[] ).
 schema(sf,[],[]).
 
 schema(resque(X),[
-	[takeoff(X),1,[X.takeoff]],
-	[reaching(X),1,[X.reaching]],
-	[searching(X),1,[X.searching]],
+	[takeoff(X),0,[X.takeoff]],
+	[reaching(X),0,[X.reaching]],
+	[searching(X),0,[X.searching]],
 	[inspecting(X),2,[X.inspecting]],
-	[landing(X),1,[X.landing]]],
+	[landing(X),0,[X.landing]]],
 	[] ).
 
 schema(takeoff(_),[],[]).
@@ -969,27 +969,27 @@ schema(dmp(_,_),[],[]).
 
 %-- prepare tea and prepare coffee scenario
 schema(preparecoffee,[
-	%[add(milk),1,["TRUE"]],
-	[add(water),1,["TRUE"]],
-	[add(coffee),1,["TRUE"]],
-	[use(spoon),1,[water.used,coffee.used]] ],
+	%[add(milk),0,["TRUE"]],
+	[add(water),0,["TRUE"]],
+	[add(coffee),0,["TRUE"]],
+	[use(spoon),0,[water.used,coffee.used]] ],
 	[spoon.used] ).
 
 schema(preparetea,[
-	%[add(milk),1,["TRUE"]],
-	[add(water),1,["TRUE"]],
-	%[add(coffee),1,["TRUE"]],
-	[add(tea),1,[water.used]] ],
+	%[add(milk),0,["TRUE"]],
+	[add(water),0,["TRUE"]],
+	%[add(coffee),0,["TRUE"]],
+	[add(tea),0,[water.used]] ],
 	[tea.used] ).
 
 schema(add(OBJ),[
-	[subtask(take,OBJ),1,[hand.free]],
-	[subtask(poor,OBJ),1,[OBJ.taken]] ],
+	[subtask(take,OBJ),0,[hand.free]],
+	[subtask(poor,OBJ),0,[OBJ.taken]] ],
 	[OBJ.used] ).
 
 schema(use(OBJ),[
-	[subtask(take,OBJ),1,[hand.free]],
-	[subtask(mix,OBJ),1,[OBJ.taken]] ],
+	[subtask(take,OBJ),0,[hand.free]],
+	[subtask(mix,OBJ),0,[OBJ.taken]] ],
 	[OBJ.used] ).
 
 schema(subtask(take,Obj),[],[Obj.taken]).
@@ -1033,19 +1033,19 @@ constraint(place(Obj,_,ground),[knapsack.Obj]).
 
 updateSchema(Instance,NewSon,Releaser,null):-
 		retract(schema(Instance,[H|Rest],Goal)),!,
-		append([H|Rest],[[NewSon,1,[Releaser]]],NewList),
+		append([H|Rest],[[NewSon,0,[Releaser]]],NewList),
 		asserta(schema(Instance,NewList,Goal)).
 		%listing(schema/2).
 
 updateSchema(Instance,NewSon,Releaser,Goal):-
 		retract(schema(Instance,[H|Rest],OldGoal)),!,
-		append([H|Rest],[[NewSon,1,[Releaser]]],NewList),
+		append([H|Rest],[[NewSon,0,[Releaser]]],NewList),
 		asserta(schema(Instance,NewList,OldGoal)),
 		assertz(goal(NewSon,[Goal])). %%[TODO] what does this mean?
 		%listing(schema/2).
 
 updateSchema(Instance,NewSon,Releaser,Goal):-!,
-		asserta(schema(Instance,[[NewSon,1,[Releaser]]])),
+		asserta(schema(Instance,[[NewSon,0,[Releaser]]])),
 		assertz(goal(NewSon,[Goal])).
 
 %saveLTM:-tell('LTM_autosave.prolog'), listing(schema/2), told.

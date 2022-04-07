@@ -707,6 +707,10 @@ void GraphWidget::showContributions(Node *n, WM_node *node) {
         ss << it->first << ": " << roundec( *(it->second), 3 ) << "x" << roundec( *w, 3 );
         
     }
+
+    //if all contributions have not been set, skip this node
+    if(ss.str() == "")
+        return;
     
     Node *cont_node = NULL;
     int cont_i = 0;

@@ -248,6 +248,11 @@ double WM_node::emphasis(bool check) {
     //std::cout<<this->instance<<" got weights"<<std::endl;
     //per ogni contributo dato al nodo
     for (std::unordered_map<std::string, double *>::iterator it = this->contribution.begin(); it != this->contribution.end(); ++it) {
+
+        //controlla se l'elemento esista (ad es. è stato cercato nella hashmap) ma il contributo no
+        if(it->second == NULL)
+            continue;
+
         //prendi il peso associato allo schema che contribuisce
         double *w = weights[instance2vector(it->first)[0]];
         //se il peso non esiste (ie. è la prima volta che questo schema contribuisce)
@@ -398,6 +403,22 @@ bool WM_node::isReleased(std::string toFind) {
                 return true;
     //altrimenti il nodo non c'è
     return false;
+}
+
+/**
+ * aggiorna uno specifico contributo per tutto il sottoalbero
+ *  NOTE: il contributo deve essere presente nella lista dei contributi dei nodi
+ *
+ */
+void WM_node::updateContribution(std::string contribution_name, double contribution_value) {
+    if(this->contribution[contribution_name] != NULL){
+        *(this->contribution[contribution_name]) = contribution_value;
+
+        //std::cout<< "update "<< contribution_name << " -> " << this->instance << " by " << contribution_value << "(" << *(this->contribution[contribution_name]) << std::endl;;
+    }
+
+    for (int i = 0; i < (this->son).size(); i++)
+        (this->son[i])->updateContribution(contribution_name, contribution_value);
 }
 
 /**

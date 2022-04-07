@@ -622,6 +622,13 @@ public:
      */
     bool isReleased(std::string toFind);
 
+    /** function that updates (set emphasis) the contribution of a subtree to a certain value
+     *
+     * @param contribution_name instance of the schema that is contributing or generic id of a contribution
+     * @param contribution_value value of the additional emphasis
+     */
+    void updateContribution(std::string contribution_name, double contribution_value);
+
     /** function that amplifies (add emphasis) a subtree of a certain factor
      *
      * @param contributingSchema instance of the schema that is contributing

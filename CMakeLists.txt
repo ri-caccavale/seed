@@ -68,9 +68,10 @@ find_package( OpenCV REQUIRED )
  add_service_files(
    FILES
    set_wmv.srv
-   set_reg.srv
    add_node.srv
    del_node.srv
+   add_reg.srv
+   set_reg.srv
  )
 
 ## Generate actions in the 'action' folder
@@ -166,7 +167,7 @@ SET( SEED_SRC
 	src/WM.cpp
     	src/behaviour.cpp
 	src/seed_wakeUp.cpp
-	src/LTM_eclipseclp.cpp
+	#src/LTM_eclipseclp.cpp
 	src/LTM_swipl.cpp
 	#gui:
 	src/behaviour/GUI/gui_src/gui_tree.cpp
@@ -192,8 +193,8 @@ target_link_libraries(seed ${catkin_LIBRARIES}
 	opencv_features2d
 	#opencv_xfeatures2d #sift
     	#$ENV{HOME}/devel/src/eclipseclp/lib/x86_64_linux/libeclipse.so
-    	${PROJECT_SOURCE_DIR}/eclipseclp/lib/x86_64_linux/libeclipse.so
-    	gmp
+    	#${PROJECT_SOURCE_DIR}/eclipseclp/lib/x86_64_linux/libeclipse.so
+    	#gmp
 	/usr/lib/swi-prolog/lib/x86_64-linux/libswipl.so
 	#/usr/lib/x86_64-linux-gnu/libespeak-ng.so #espeak-ng #espeak-based behaviors #NEVER USED
 	espeak #simple espeak-api

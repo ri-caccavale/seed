@@ -1,5 +1,4 @@
 string source
-string instance 
 float32 value 
 --- 
 bool result
