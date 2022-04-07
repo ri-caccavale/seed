@@ -67,7 +67,7 @@ schema(alive,[
 	[inputStream,0,["TRUE"]],
 	[rosStream,0,["TRUE"]],
 	%[show(alive),0,["TRUE"]],
-	[rover\stream,0,["TRUE"]],
+	[manage\rover2\devices,0,["TRUE"]],
 	[memory,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
 	[] ).
@@ -78,10 +78,10 @@ schema(alive,[
 schema(q,[[forget(alive),0,["TRUE"]]], []).
 
 %%-- LunarAnts Domain
-schema(rover\stream,[
-	[solve(rover.command,string,rover1/command,1),0,["TRUE"]],
-	[solve(rover.sensor,string,rover1/s1,1),0,["TRUE"]],
-	[solve(rover.drill,string,rover1/d1,1),0,["TRUE"]] ],
+schema(manage\Agent\devices,[
+	[solve(rover.command,string,Agent/command,1),0,["TRUE"]],
+	[solve(rover.sensor,string,Agent/s1,1),0,["TRUE"]],
+	[solve(rover.drill,string,Agent/d1,1),0,["TRUE"]] ],
 	[] ).
 	
 schema(scan(Sensor,Drill,Point),[
