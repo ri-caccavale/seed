@@ -55,7 +55,7 @@ bool LongTermMemory_swipl::loadNodeSemantics(WM_node *new_node){
     
     PL_thread_attach_engine(NULL);
     
-    std::string semantic_from_prolog, goal_from_prolog;
+    std::string semantic_from_prolog, goal_from_prolog, regulations_from_prolog;
     
     //adjust the string and replace the \ operator with a space (replaced 01/12/2020 in SEED 4.0)
     //const char *cstr = new_node->instance.c_str();
@@ -66,7 +66,8 @@ bool LongTermMemory_swipl::loadNodeSemantics(WM_node *new_node){
     try {
         
         //PlTermv inputs(2);
-        PlTermv inputs(3);
+        //PlTermv inputs(3);
+        PlTermv inputs(4);
         inputs[0] = PlCompound(cstr);
 
         //std::cout<<"QUERY: "<<cstr<<std::endl;
@@ -97,7 +98,6 @@ bool LongTermMemory_swipl::loadNodeSemantics(WM_node *new_node){
             
             //new GOAL procedure (added 02/12/2020 in SEED 4.0)
             goal_from_prolog = (char*) inputs[2];
-
             //std::cout<<"GOAL: "<<goal_from_prolog<<std::endl;
                 
             //adjust the string and replace the \ operator with a space (added 01/12/2020 in SEED 4.0)
@@ -116,34 +116,25 @@ bool LongTermMemory_swipl::loadNodeSemantics(WM_node *new_node){
                 new_node->goal.push_back(goal_vec[i]);
             }
             
-            //old GOAL procedure (removed 02/12/2020 in SEED 4.0)
-//            PlTermv inputs2(2);
-//            inputs2[0] = PlCompound(cstr);
-//            
-//            PlQuery pq2("goal", inputs2);
-//            
-//            if( pq2.next_solution() ){
-//                new_node->teleological = true;
-//                
-//                goal_from_prolog = (char*) inputs2[1];
-//                
-//                //adjust the string and replace the \ operator with a space (added 01/12/2020 in SEED 4.0)
-//                replaceAll(goal_from_prolog,"(is)","is");
-//                replaceAll(goal_from_prolog," -","-");
-//                replaceAll(goal_from_prolog,"\\"," ");
-//                
-//                replace_point(goal_from_prolog);
-//                
-//                std::vector<std::string> goal_vec = read_list(goal_from_prolog);
-//                
-//                for(auto i=0; i<goal_vec.size(); i++ ){
-//                    new_node->goal.push_back(goal_vec[i]);
-//                }
-//                
-//            }
-//            else
-//                new_node->teleological = false;
-            
+            //new REGULATIONS procedure (added 08/04/2022 in SEED 5.0)
+            regulations_from_prolog = (char*) inputs[3];
+            //std::cout<<"REGS: "<<regulations_from_prolog<<std::endl;
+
+            //adjust the string and replace the \ operator with a space (added 01/12/2020 in SEED 4.0)
+            replaceAll(regulations_from_prolog,"(is)","is");
+            replaceAll(regulations_from_prolog," -","-");
+            replaceAll(regulations_from_prolog,"\\"," ");
+
+            replace_point(regulations_from_prolog);
+
+            std::vector<std::string> reg_vec = read_list(regulations_from_prolog);
+
+            for(auto i=0; i<reg_vec.size(); i++ ){
+                //std::cout<<"\t "<<reg_vec[i]<<std::endl;
+                new_node->contribution[reg_vec[i]] = new double(0.0); //add 0 as default value
+            }
+
+
             have_semantics = true;
             
         }

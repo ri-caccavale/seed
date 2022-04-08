@@ -694,7 +694,7 @@ void GraphWidget::showContributions(Node *n, WM_node *node) {
         if (it->second == NULL)
             continue;
         //get the associated weight
-        double *w = WMV.get< std::unordered_map<std::string, double*> >(node->name + ".weights")[it->first];
+        double *w = WMV.get< std::unordered_map<std::string, double*> >(node->name + ".weights")[ instance2vector(it->first)[0] ];
         //check if the weight exist
         if (w == NULL)
             continue;

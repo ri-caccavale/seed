@@ -203,6 +203,16 @@ void Behaviour::setContribution(std::string source, std::string target, double c
     }
 }
 
+void Behaviour::delContribution(std::string source, std::string target){
+    std::vector<WM_node *> nodes = WM->getNodesByInstance(target);
+    for (int i = 0; i < nodes.size(); i++) {
+        if(nodes[i]->contribution[source] != NULL){
+            delete(nodes[i]->contribution[source]);
+            nodes[i]->contribution[source] = NULL;
+        }
+    }
+}
+
 //ritorna il nuovo contributo calcolato
 double Behaviour::addContribution(std::string source, std::string target, double c){
     double newContribute = c;

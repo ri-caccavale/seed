@@ -70,8 +70,9 @@ find_package( OpenCV REQUIRED )
    set_wmv.srv
    add_node.srv
    del_node.srv
-   add_reg.srv
-   set_reg.srv
+   set_regulation_value.srv
+   add_regulated_nodes.srv
+   del_regulated_nodes.srv
  )
 
 ## Generate actions in the 'action' folder

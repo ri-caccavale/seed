@@ -22,32 +22,23 @@ getSemantics(X):-
 %added 02/12/2020 in SEED 4.0
 getGoal(X):-
 	yield([],_),
-	schema(X,_,[]),!,false.
+	schema(X,_,[],_),!,false.
 
 getGoal(X):-
 	yield([],_),
-	schema(X,_,Goal),
+	schema(X,_,Goal,_),
 	yield(Goal,_),!.
-
-getConstraint(X):-
-	yield([],_),
-	constraint(X,Constraint),
-	yield(Constraint,_),!.
-
-getEffect(X):-
-	yield([],_),
-	effect(X,Effect),
-	yield(Effect,_),!.
 	
-getSchemaFromEffect(X):-
+%added 08/04/2022 in SEED 5.0
+getRegulations(X):-
 	yield([],_),
-	findall(Schema,includeEffect(Schema,X),SchemaList),
-	yield(SchemaList,_),!.
+	schema(X,_,_,[]),!,false.
+	
+getRegulations(X):-
+	yield([],_),
+	schema(X,_,_,Regulations),
+	yield(Regulations,_),!.
 
-includeEffect(Schema,X):-
-	result(Schema,Result),
-	subset(X,Result),
-	ground(Schema).
 
 
 % Structure of a Schema:
@@ -57,36 +48,42 @@ includeEffect(Schema,X):-
 %	and a list of enabling variables (releaer). If the goal is not present, the schema
 %	is not teleological.
 %		NOTE: the goal within the schema predicate was added 02/12/2020 in SEED 4.0.
+%		NOTE: the regulations within the schema predicate was added 08/04/2022 in SEED 5.0.
 % eg:
-%	schema( name(Param), [[subschema1(Param),emph,[releaserList]], [subschema2...]...], goal ).
+%	schema( name(Param), [[subschema1(Param),emph,[releaserList]], [subschema2...]...], goal, regulations ).
 
 %% ALIVE SCHEMA
 
 %alive: this is the actual SEED loaded by default in the WM. The subnodes of alive are loaded on start 
-schema(alive,[
+schema(alive, [
 	[inputStream,0,["TRUE"]],
 	[rosStream,0,["TRUE"]],
 	%[show(alive),0,["TRUE"]],
 	[memory,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
+	[],
 	[] ).
 	
 %% ABSTRACT SCHEMATA
 
 %add q to kill SEED
-schema(q,[[forget(alive),0,["TRUE"]]], []).
+schema( q, [[forget(alive),0, ["TRUE"]]], [], [] ).
 
 % test for ROS interface
-schema(seed\semaphore,[
+schema(seed\semaphore, [
 	[solve(seed.winner,string,seed_test/winner,1),0,["TRUE"]],
 	[semaphore\task,0,["TRUE"]] ],
+	[],
 	[] ).
 	
-schema(semaphore\task,[
+schema(semaphore\task, [
 	[compete(seed.winner,string,yellow,0.1),0,["TRUE"]],
 	[compete(seed.winner,string,green,0.1),0.1,[semaphore.green]],
 	[compete(seed.winner,string,red,0.1),0.1,[semaphore.red]] ],
-	[] ).
+	[],
+	[semaphore] ).
+	
+schema(compete(_,string,X,_), [], [], [color(X)] ).
 % --
 
 
@@ -94,59 +91,59 @@ schema(semaphore\task,[
 %% CONCRETE SCHEMATA
 
 %forget(X): remove the node X from the WM
-schema(forget(_),[],[]).
+schema(forget(_), [], [], [] ).
 
 %remember(X,Y): add the node X to the Y node in WM
-schema(remember(_,_),[],[]).
+schema(remember(_,_), [], [], [] ).
 %remember(X): add the node X to the "alive" node in WM (default)
-schema(remember(_),[],[]).
+schema(remember(_), [], [], [] ).
 
 %inputStream: enable commands from keyboard
-schema(inputStream,[],[]).
+schema(inputStream, [], [], [] ).
 
 %listing: plot all nodes of the WM
-schema(listing,[],[]).
+schema(listing, [], [], [] ).
 
 %NOT USED
-schema(emp(_),[],[]).
+schema(emp(_), [], [], [] ).
 
 %show(X): publish on the topic /seed_SEEDNAME/show the image of the WM (graphviz based)
-schema(show(_),[],[]).
+schema(show(_), [], [], [] ).
 %show(X,less): publish a compact version of the WM (only enabled nodes are plot)
-schema(show(_,less),[],[]).
+schema(show(_,less), [], [], [] ).
 
 %gui: open the Graphical User Interface of the SEED (QT based)
-schema(gui,[],[]).
+schema(gui, [], [], [] ).
 
 %requestStream: standard anchestor for the requested nodes
-schema(requestStream,[],[]).
+schema(requestStream, [], [], [] ).
 
 %test: behavior used for node-testing
-schema(test,[],[]).
+schema(test, [], [], [] ).
 
 %rosStream: interface with the ROS environment (enables topics and services)
-schema(rosStream,[],[]).
+schema(rosStream, [], [], [] ).
 
 %joyStream: interface with the Joypad
-schema(joyStream,[],[]).
+schema(joyStream, [], [], [] ).
 
 %ltm(X): post a SwiProlog Query on this file
-schema(ltm(_),[],[]).
+schema(ltm(_), [], [], [] ).
 
 %set(X,V,P): set the WM variable X to a value V with a specific period P
-schema(set(_,_,_),[],[]).
+schema(set(_,_,_), [], [], [] ).
 %set(X,V): set the WM variable X to a value V only once
-schema(set(_,_),[],[]).
+schema(set(_,_), [], [], [] ).
 
 %compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
-schema(compete(_,_,_,_),[],[]).
+schema(compete(_,_,_,_), [], [], [] ).
 %compete(X,T,V): compete to write on a variable X of type T the value V only once
-schema(compete(_,_,_),[],[]).
+schema(compete(_,_,_), [], [], [] ).
 
 %solve(X,T,R,P): solve the competition every P seconds for a variable X of type T and publish the value on the ROStopic R 
-schema(solve(_,_,_,_),[],[]).
+schema(solve(_,_,_,_), [], [], [] ).
 
-%schema(freeze(_),[],[]).
+%schema(freeze(_), [], [], [] ).
 
 
 

@@ -237,7 +237,7 @@ double WM_node::getInstanceEmphasis(std::string instanceToFind) {
     //ritorna il totale
     return totalEmphasis;
 }
-//funzione che calocla l'enfasi del singolo nodo (somma pesata di tutti i contributi)
+//funzione che calcola l'enfasi del singolo nodo (somma pesata di tutti i contributi)
 double WM_node::emphasis(bool check) {
     double finalEmph = 0.0;
 

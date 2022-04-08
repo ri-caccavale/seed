@@ -70,55 +70,61 @@ schema(alive,[
 	[manage\rover2\devices,0,["TRUE"]],
 	[memory,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
+	[],
 	[] ).
 	
 %% ABSTRACT SCHEMATA
 
 %add q to kill SEED
-schema(q,[[forget(alive),0,["TRUE"]]], []).
+schema(q, [[forget(alive),0,["TRUE"]]], [], [] ).
 
 %%-- LunarAnts Domain
 schema(manage\Agent\devices,[
 	[solve(rover.command,string,Agent/command,1),0,["TRUE"]],
 	[solve(rover.sensor,string,Agent/s1,1),0,["TRUE"]],
 	[solve(rover.drill,string,Agent/d1,1),0,["TRUE"]] ],
+	[],
 	[] ).
 	
 schema(scan(Sensor,Drill,Point),[
 	[compete(rover.command,string,exe_goto\Point\scan,0.1),0,["TRUE"]],
 	[wait_drill_and_scan(Sensor,Drill,Point),0,[Point.reached]] ],
-	[scan(Sensor,Drill,Point).done] ).
+	[scan(Sensor,Drill,Point).done],
+	[] ).
 	
 schema(wait_drill_and_scan(Sensor,Drill,Point),[
 	[state(Point.Sensor.ready,seed/state),0,["TRUE"]],
 	[compete(rover.command,string,wait,0.1),0,[-Point.Drill.ready]],
 	[compete(rover.sensor,string,exe_scan\Sensor\Point,0.1),0,[Point.Drill.ready]],
 	[remember( state(scan(Sensor,Drill,Point).done, seed/state), memory ),0,[scan(Sensor,Point).done]] ],
-	[scan(Sensor,Drill,Point).done] ).
+	[scan(Sensor,Drill,Point).done],
+	[] ).
 	
 	
 
 schema(drill(Sensor,Drill,Point),[
 	[compete(rover.command,string,exe_goto\Point\drill,0.1),0,["TRUE"]],
 	[wait_scan_and_drill(Sensor,Drill,Point),0,[Point.reached]] ],
-	[scan(Sensor,Drill,Point).done] ).
+	[scan(Sensor,Drill,Point).done],
+	[] ).
 	
 schema(wait_scan_and_drill(Sensor,Drill,Point),[
 	[compete(rover.command,string,wait,0.1),0,[-Point.Sensor.ready]],
 	[state(Point.Drill.ready,seed/state),0,[Point.Sensor.ready]],
 	[compete(rover.drill,string,exe_drill\Drill\Point,0.1),0,[Point.Sensor.ready]] ],
-	[scan(Sensor,Drill,Point).done] ).
+	[scan(Sensor,Drill,Point).done],
+	[] ).
 
 
 % CONCRETE:
 
 %schema(compete(rover.command,string,goto_pose(Point),_),[],[Point.reached]). %THIS IS NOT WORKING, THE "." OPERATOR MUST BE AVOIDED
-schema(compete(_,string,exe_goto\Point\_,_),[],[Point.reached]).
+schema(compete(_,string,exe_goto\Point\_,_), [], [Point.reached], [] ).
 
-schema(compete(_,string,exe_scan\Sensor\Point,_),[],[scan(Sensor,Point).done]).
-%TEST:  compete(rover.scan,string,exe_scan s1 p1,0.1)
+schema(compete(_,string,exe_scan\Sensor\Point,_), [], [scan(Sensor,Point).done], [] ).
+%TEST:  compete(rover.sensor,string,exe_scan s1 p1,0.1)
 
-schema(compete(_,string,exe_drill\Drill\Point,_),[],[drill(Drill,Point).done]).
+schema(compete(_,string,exe_drill\Drill\Point,_), [], [drill(Drill,Point).done], [] ).
 %TEST:  compete(rover.drill,string,exe_drill d1 p1,0.1)
 
 %%--
@@ -128,65 +134,65 @@ schema(compete(_,string,exe_drill\Drill\Point,_),[],[drill(Drill,Point).done]).
 %% CONCRETE SCHEMATA
 
 %forget(X): remove the node X from the WM
-schema(forget(_),[],[]).
+schema(forget(_), [], [], [] ).
 
 %remember(X,Y): add the node X to the Y node in WM
-schema(remember(X,Y),[],[Y.remember.X]).
+schema(remember(X,Y), [], [Y.remember.X], [] ).
 %remember(X): add the node X to the "alive" node in WM (default)
-schema(remember(X),[],[alive.remember.X]).
+schema(remember(X), [], [alive.remember.X], [] ).
 
 %inputStream: enable commands from keyboard
-schema(inputStream,[],[]).
+schema(inputStream, [], [], [] ).
 
 %listing: plot all nodes of the WM
-schema(listing,[],[]).
+schema(listing, [], [], [] ).
 
 %NOT USED
-schema(emp(_),[],[]).
+schema(emp(_), [], [], [] ).
 
 %show(X): publish on the topic /seed_SEEDNAME/show the image of the WM (graphviz based)
-schema(show(_),[],[]).
+schema(show(_), [], [], [] ).
 %show(X,less): publish a compact version of the WM (only enabled nodes are plot)
-schema(show(_,less),[],[]).
+schema(show(_,less), [], [], [] ).
 
 %gui: open the Graphical User Interface of the SEED (QT based)
-schema(gui,[],[]).
+schema(gui, [], [], [] ).
 
 %requestStream: standard anchestor for the requested nodes
-schema(requestStream,[],[]).
+schema(requestStream, [], [], [] ).
 
 %memory: standard anchestor for the nodes to be remembered (ABSTRACT FOR NOW)
-schema(memory,[],[]).
+schema(memory, [], [], [] ).
 
 %test: behavior used for node-testing
-schema(test,[],[]).
+schema(test, [], [], [] ).
 
 %rosStream: interface with the ROS environment (enables topics and services)
-schema(rosStream,[],[]).
+schema(rosStream, [], [], [] ).
 
 %joyStream: interface with the Joypad
-schema(joyStream,[],[]).
+schema(joyStream, [], [], [] ).
 
 %ltm(X): post a SwiProlog Query on this file
-schema(ltm(_),[],[]).
+schema(ltm(_), [], [], [] ).
 
 %set(X,V,P): set the WM variable X to a value V with a specific period P
-schema(set(_,_,_),[],[]).
+schema(set(_,_,_), [], [], [] ).
 %set(X,V): set the WM variable X to a value V only once
-schema(set(_,_),[],[]).
+schema(set(_,_), [], [], [] ).
 
 %compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
-schema(compete(_,_,_,_),[],[]).
+schema(compete(_,_,_,_), [], [], [] ).
 %compete(X,T,V): compete to write on a variable X of type T the value V only once
-schema(compete(_,_,_),[],[]).
+schema(compete(_,_,_), [], [], [] ).
 
 %solve(X,T,R,P): solve the competition every P seconds for a variable X of type T and publish the value on the ROStopic R 
-schema(solve(_,_,_,_),[],[]).
+schema(solve(_,_,_,_), [], [], [] ).
 
 %state(X,T): assume publish the variable X on the topic T  
-schema(state(_,_),[],[]).
+schema(state(_,_), [], [], [] ).
 
-%schema(freeze(_),[],[]).
+%schema(freeze(_), [], [], [] ).
 
 
 

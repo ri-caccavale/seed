@@ -29,6 +29,9 @@
 
 WARNING: the "." operator into a schema name DOES NOT WORK!!
 
+9- Regulations lists added as the 4th element of the schema in LTM
+	NOTE: the seed_LTM.prolog file has been modified but not tested (TODO)
+
 
 
 

@@ -3,8 +3,10 @@
 #include "seed/set_wmv.h"
 #include "seed/add_node.h"
 #include "seed/del_node.h"
-#include "seed/set_reg.h"
-#include "seed/add_reg.h"
+
+#include "seed/set_regulation_value.h"
+#include "seed/add_regulated_nodes.h"
+#include "seed/del_regulated_nodes.h"
 
 
 #ifndef INPUT_STREAM_X_H
@@ -108,8 +110,9 @@ public:
         ss_add=nh.advertiseService(SEED_NAME + "/add_node", &RosStreamBehaviour::service_add_node, this);
         ss_del=nh.advertiseService(SEED_NAME + "/del_node", &RosStreamBehaviour::service_del_node, this);
 
-        ss_wm_reg=nh.advertiseService(SEED_NAME + "/set_reg", &RosStreamBehaviour::service_set_wm_regulation, this);
-        ss_node_reg=nh.advertiseService(SEED_NAME + "/add_reg", &RosStreamBehaviour::service_set_node_regulation, this);
+        ss_set_reg=nh.advertiseService(SEED_NAME + "/set_regualtion_value", &RosStreamBehaviour::service_set_regulation_value, this);
+        ss_add_reg=nh.advertiseService(SEED_NAME + "/add_regulated_nodes", &RosStreamBehaviour::service_add_regulated_nodes, this);
+        ss_del_reg=nh.advertiseService(SEED_NAME + "/del_regulated_nodes", &RosStreamBehaviour::service_del_regulated_nodes, this);
     }
     bool perceptualSchema(){
         //std::cin>>input;
@@ -187,18 +190,6 @@ public:
         return true;
     }
 
-    bool service_set_wm_regulation(seed::set_reg::Request  &req, seed::set_reg::Response &res){
-        WM->updateContribution(req.source,req.value);
-        res.result = true;
-        return true;
-    }
-
-    bool service_set_node_regulation(seed::add_reg::Request  &req, seed::add_reg::Response &res){
-        setContribution(req.source,req.instance,req.value);
-        res.result = true;
-        return true;
-    }
-
     bool service_add_node(seed::add_node::Request  &req, seed::add_node::Response &res){
         std::vector<WM_node *> reqs;
 
@@ -231,6 +222,28 @@ public:
         return res.result;
     }
 
+
+
+    bool service_set_regulation_value(seed::set_regulation_value::Request  &req, seed::set_regulation_value::Response &res){
+        WM->updateContribution(req.source,req.value);
+        res.result = true;
+        return true;
+    }
+
+    bool service_add_regulated_nodes(seed::add_regulated_nodes::Request  &req, seed::add_regulated_nodes::Response &res){
+        for(auto i=0; i<req.nodes.size(); i++)
+            setContribution(req.source,req.nodes[i],req.value);
+        res.result = true;
+        return true;
+    }
+
+    bool service_del_regulated_nodes(seed::del_regulated_nodes::Request  &req, seed::del_regulated_nodes::Response &res){
+        for(auto i=0; i<req.nodes.size(); i++)
+            delContribution(req.source,req.nodes[i]);
+        res.result = true;
+        return true;
+    }
+
 protected:
     int importance;
     ros::NodeHandle nh;
@@ -244,8 +257,9 @@ protected:
     ros::ServiceServer ss_add;
     ros::ServiceServer ss_del;
 
-    ros::ServiceServer ss_wm_reg;
-    ros::ServiceServer ss_node_reg;
+    ros::ServiceServer ss_set_reg;
+    ros::ServiceServer ss_add_reg;
+    ros::ServiceServer ss_del_reg;
 
     std::string ros_input;
     std::string ros_state;

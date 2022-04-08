@@ -833,6 +833,9 @@ public:
 
     void setContribution(std::string source, std::string target, double c);
 
+    //remove contribution (reset value to NULL)
+    void delContribution(std::string source, std::string target);
+
     //ritorna il nuovo contributo calcolato
     double addContribution(std::string source, std::string target, double c);
 

@@ -1,5 +1,5 @@
 string source
-string instance 
+string[] nodes
 float32 value 
 --- 
 bool result
