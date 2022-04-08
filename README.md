@@ -1,13 +1,20 @@
 # seed
 version 4.0
 
+#^ github commands
+
 Clone the "seed" folder:
 ```
 git clone https://github.com/ri-caccavale/seed.git
 git commit -m "descriptive message"
 ```
 
-Check the project:
+Pull the project, merging possible changes from the remote:
+```
+git pull
+```
+
+Check the project (only local changes):
 ```
 git status
 ```
