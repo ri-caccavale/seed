@@ -1,7 +1,10 @@
-# seed
-version 4.0
+# SEED
+version 5.0
 
-#^ github commands
+## SEED instructions
+empty
+
+## Github commands
 
 Clone the "seed" folder:
 ```
