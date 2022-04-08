@@ -102,6 +102,7 @@ public:
 
         sb_local_stream=nh.subscribe(SEED_NAME + "/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
         sb_local_state=nh.subscribe(SEED_NAME + "/state", 0, &RosStreamBehaviour::ros_state_callback, this);
+        sb_local_reg=nh.subscribe(SEED_NAME + "/regulation", 0, &RosStreamBehaviour::ros_regulation_callback, this);
 
         sb_global_stream=nh.subscribe("seed/stream", 0, &RosStreamBehaviour::ros_input_callback, this);
         sb_global_state=nh.subscribe("seed/state", 0, &RosStreamBehaviour::ros_state_callback, this);
@@ -182,6 +183,17 @@ public:
             wmv_set<double>(ros_state,1.0);
     }
 
+    void ros_regulation_callback(const std_msgs::String::ConstPtr& msg){
+        std::stringstream ss(msg->data);
+        std::string source;
+        double value;
+
+        while(ss>>source>>value){
+            //std::cout<<"source: "<<source<<", value: "<<value<<std::endl;
+            WM->updateContribution(source,value);
+        }
+    }
+
 //service:
 
     bool service_set_variable(seed::set_wmv::Request  &req, seed::set_wmv::Response &res){
@@ -249,6 +261,7 @@ protected:
     ros::NodeHandle nh;
     ros::Subscriber sb_local_stream;
     ros::Subscriber sb_local_state;
+    ros::Subscriber sb_local_reg;
 
     ros::Subscriber sb_global_stream;
     ros::Subscriber sb_global_state;

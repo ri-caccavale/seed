@@ -90,7 +90,7 @@ schema(scan(Sensor,Drill,Point),[
 	[compete(rover.command,string,exe_goto\Point\scan,0.1),0,["TRUE"]],
 	[wait_drill_and_scan(Sensor,Drill,Point),0,[Point.reached]] ],
 	[scan(Sensor,Drill,Point).done],
-	[] ).
+	[distance(Point)] ).
 	
 schema(wait_drill_and_scan(Sensor,Drill,Point),[
 	[state(Point.Sensor.ready,seed/state),0,["TRUE"]],
@@ -106,7 +106,7 @@ schema(drill(Sensor,Drill,Point),[
 	[compete(rover.command,string,exe_goto\Point\drill,0.1),0,["TRUE"]],
 	[wait_scan_and_drill(Sensor,Drill,Point),0,[Point.reached]] ],
 	[scan(Sensor,Drill,Point).done],
-	[] ).
+	[distance(Point)] ).
 	
 schema(wait_scan_and_drill(Sensor,Drill,Point),[
 	[compete(rover.command,string,wait,0.1),0,[-Point.Sensor.ready]],

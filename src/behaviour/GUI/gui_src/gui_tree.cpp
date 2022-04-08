@@ -1024,13 +1024,15 @@ void GraphWidget::timerEvent(QTimerEvent *event)
     if(!dead())
         updateFromWM(scene(), WM, centerNode);
     
-    pthread_mutex_unlock(&memMutex);
+    //pthread_mutex_unlock(&memMutex);
     
     setPositionWMN(centerNode, -150, 0);
     
     setPositionCON();
      
-    scene()->update();
+    scene()->update(); //crashed on forget
+
+    pthread_mutex_unlock(&memMutex);
     
 
 //    QVector<Node *> nodes;
