@@ -966,16 +966,22 @@ public:
      */
     template<class T>
     T wmv_solve(std::string var, bool persistence = true) {
-        
+
         std::vector<WM_value> cand = WMV.candidates(var);
         int best_index = -1;
         double best_emph = -1;
         double app_emph;
         int ex_aequo_winners = 0;
+
+        T final_value = T();
+        std::stringstream log;
         
+        log<<var<<", ";
         for(auto i=0; i<cand.size(); i++){
+            log<<"("<<cand[i].instance<<",";
             if( WM->isReleased(cand[i].instance) ){
                 app_emph = WM->getInstanceEmphasis(cand[i].instance);
+                log<<"true,"<<app_emph<<"), ";
                 if( app_emph > best_emph ){
                     best_index = i;
                     best_emph = app_emph;
@@ -986,7 +992,10 @@ public:
                     ex_aequo_winners++;
                 }
             }
+            else
+                log<<"false,0), ";
         }
+
         
         if(persistence) {
             //check the old winner
@@ -999,7 +1008,10 @@ public:
                 for(auto i=0; i<winVec.size(); i++){
                     if( winVec[i]->internalReleaser && winVec[i]->isBranchReleased() ){
                     //if( winVec[i]->isBranchReleased() ){
-                        return WMV.get<T>(var); //return the value of the old winner
+                        final_value = WMV.get<T>(var); //return the value of the old winner
+                        best_index = -1; //to skip the following if
+                        log<<"OLD_WINNER("<<old_winner<<","<<WM->getInstanceEmphasis(old_winner)<<")";
+                        break;
                     }
                 }
             }
@@ -1009,11 +1021,21 @@ public:
         if(best_index != -1 && ex_aequo_winners == 0){
             //select it!
             WMV.select<T>(var,best_index);
-            return WMV.get<T>(var);
+            final_value = WMV.get<T>(var);
+            log<<"WINNER("<<cand[best_index].instance<<","<<best_emph<<")";
         }
-        //oth. there is no winner so far
         else
-            return T();
+            log<<"NO-WINNER";
+        //oth. there is no winner so far
+
+        //WRITE LOG COMPETITION
+        std::ofstream f;
+        f.open(SEED_HOME_PATH + "/log/" + SEED_NAME + "_log.txt",std::ios::app);
+        //f << log.str()<<", "<<ros::Time::now()<<"\n";
+        f << log.str()<<"\n";
+        f.close();
+
+        return final_value;
         
     }
     

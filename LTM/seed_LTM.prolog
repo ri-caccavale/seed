@@ -217,36 +217,43 @@ schema(gotoColor(X,Y,Color),[
 
 schema(pickup(Obj),[
 	[place(Obj,C,knapsack),0,[-knapsack.full,C.reached]] ],
-	[knapsack.Obj] ):-color(Obj,C).
+	[knapsack.Obj],
+	[] ):-color(Obj,C).
 
 schema(putdown(Obj),[
 	[place(Obj,C,ground),0,[knapsack.Obj]] ],
-	[place(Obj,C,ground).done] ):-color(Obj,C).
+	[place(Obj,C,ground).done],
+	[] ):-color(Obj,C).
 
 schema(take(Obj,X,Y),[
 	[gotoColor(X,Y,Color),0,[-knapsack.full,-knapsack.Obj,-Color.reached]],
 	[pickup(Obj),0,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
-	[place(Obj,Color,knapsack).done] ):-color(Obj,Color).
+	[place(Obj,Color,knapsack).done],
+	[] ):-color(Obj,Color).
 	
 schema(takeToMe(Obj),[
 	[takeObject(Obj),0,["TRUE"]],
 	[return(Obj),0,["TRUE"]] ],
-	[place(Obj,Color,ground).done] ):-color(Obj,Color).
+	[place(Obj,Color,ground).done],
+	[] ):-color(Obj,Color).
 
 schema(takeObject(Obj),[
 	[gotoObject(Obj),0,[-knapsack.full,-knapsack.Obj,-Color.reached]],
 	[pickup(Obj),0,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
-	[knapsack.Obj] ):-color(Obj,Color).
+	[knapsack.Obj],
+	[] ):-color(Obj,Color).
 
 schema(gotoObject(Obj),[
 	[explorexy(X,Y,Obj),0,[-Color.present]],
 	[followColor(Color),0,[Color.present]] ],
-	[Color.reached] ):-color(Obj,Color),position(Obj,Land),landmark(Land,X,Y).
+	[Color.reached],
+	[] ):-color(Obj,Color),position(Obj,Land),landmark(Land,X,Y).
 
 schema(return(Obj),[
 	[gotoObject(worker),0,[knapsack.Obj]],
 	[putdown(Obj),0,[blue.reached]] ],
-	[place(Obj,Color,ground).done] ):-color(Obj,Color).
+	[place(Obj,Color,ground).done],
+	[] ):-color(Obj,Color).
 
 %questi schemi sono per ICSR
 schema(take4,[
@@ -298,7 +305,8 @@ schema(taketo(Obj,Pos),[
 	[take(Obj,Xobj,Yobj),0,[-knapsack.Obj]],
 	[gotoColor(Xpos,Ypos,PosColor),0,[knapsack.Obj]],
 	[putdown(Obj),0,[knapsack.Obj,PosColor.reached]] ],
-	[place(Obj,ObjColor,ground).done] ):-
+	[place(Obj,ObjColor,ground).done],
+	[] ):-
 		color(Obj,ObjColor),
 		color(Pos,PosColor),
 		position(Obj,Xobj,Yobj),
@@ -307,14 +315,16 @@ schema(taketo(Obj,Pos),[
 schema(routetoColor(Subject),[
 	[routeto(Subject),0,[-Color.present]],
 	[followColor(Color),0,[Color.present]] ],
-	[Color.reached] ):-color(Subject,Color).
+	[Color.reached],
+	[] ):-color(Subject,Color).
 
 schema(plantake(Obj,Pos),[
 	[routetoColor(Obj),0,[-ObjColor.reached,-knapsack.full,-knapsack.Obj]],
 	[pickup(Obj),0,[ObjColor.reached,-knapsack.full,-knapsack.Obj]],
 	[routetoColor(Pos),0,[-PosColor.reached,knapsack.Obj]],
 	[putdown(Obj),0,[knapsack.Obj,PosColor.reached]] ],
-	[place(Obj,ObjColor,ground).done,PosColor.present] ):-
+	[place(Obj,ObjColor,ground).done,PosColor.present],
+	[] ):-
 		color(Pos,PosColor),
 		color(Obj,ObjColor).
 
@@ -550,7 +560,7 @@ schema(avoid,[],[],[]).
 schema(gotoxy(X,Y,ID), [], [gotoxy(X,Y,ID).arrived],[]).
 schema(goinpos(_,_,_),[],[],[]).
 %schema(reachColor(_),[],[]).
-schema(reachColor(C), [], [C.reached]):-color(_,C).
+schema(reachColor(C), [], [C.reached], []):-color(_,C).
 %schema(place(Obj,_,knapsack), [], [knapsack.Obj],[]).
 schema(place(Obj,Col,Pos), [], [place(Obj,Col,Pos).done],[]).
 schema(fg(_),[],[],[]).
@@ -618,13 +628,15 @@ schema(installBracket(Obj,Pos),[
 schema(get(Obj),[
 	[take(Obj),0,[-knapsack.full]],
 	[searchColor(Color),0,[-knapsack.full,-Color.present]] ],
-	[place(Obj,Color,knapsack).done] ):-color(Obj,Color).
+	[place(Obj,Color,knapsack).done],
+	[] ):-color(Obj,Color).
 
 schema(searchColor(C), [], [C.present],[]).
 
 schema(search(Obj),[
 	[searchColor(Color),0,["TRUE"]] ],
-	[Color.present] ):-color(Obj,Color).
+	[Color.present],
+	[] ):-color(Obj,Color).
 
 %schema(search(Obj),[
 %	[goto(X1,Y1,search(Obj)),0,["TRUE"]],
@@ -634,7 +646,8 @@ schema(search(Obj),[
 schema(take(Obj),[
 	[followColor(Color),0,[-knapsack.full,-knapsack.Obj,-Color.reached]],
 	[pickup(Obj),0,[Color.reached,-knapsack.full,-knapsack.Obj]] ],
-	[place(Obj,Color,knapsack).done] ):-color(Obj,Color).
+	[place(Obj,Color,knapsack).done],
+	[] ):-color(Obj,Color).
 
 schema(give(Obj,worker),[
 	[goto(0,0,give(Obj,worker)),0,[-blue.present,knapsack.Obj,-gotoxy(0,0,give(Obj,worker)).near]],
@@ -654,7 +667,8 @@ schema(attachBracket(Obj,Pos),[
 schema(bring(Obj,Pos),[
 	[gotoObject(Pos),0,[knapsack.Obj]],
 	[putdown(Obj,Pos),0,[C.reached]] ],
-	[Pos.Obj] ):-color(Pos,C).
+	[Pos.Obj],
+	[] ):-color(Pos,C).
 
 schema(handover(Obj,worker),[
 	[followColor(blue),0,[knapsack.Obj]],
@@ -664,7 +678,8 @@ schema(handover(Obj,worker),[
 
 schema(putdown(Obj,Pos),[
 	[place(Obj,C,Pos),0,[knapsack.Obj]] ],
-	[place(Obj,C,Pos).done] ):-color(Pos,C).
+	[place(Obj,C,Pos).done],
+	[] ):-color(Pos,C).
 
 schema(receive(_,_),[],[],[]).
 
@@ -704,24 +719,24 @@ schema(note,[[amplify(simutake(coffee),-1),0,["TRUE"]]], [],[]).
 schema(nocaffe,[[amplify(simutake(tea),-1),0,["TRUE"]]], [],[]).
 
 
-schema(it(Sentence),[],[]):-
+schema(it(Sentence),[],[],[]):-
 	string(Sentence),
 	split_string(Sentence," ","",[_|[]]).
 
 schema(it(Sentence),[
 	[it(Word),0,["TRUE"]],
-	[it(SubSentence),0,["TRUE"]]], []):-
+	[it(SubSentence),0,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[Word|Rest]),
 		join_string(Rest," ",SubSentence).
 
-schema(saySequence(it(Sentence)),[[say(it(Sentence)),0,["TRUE"]]], []):-
+schema(saySequence(it(Sentence)),[[say(it(Sentence)),0,["TRUE"]]], [], []):-
 	string(Sentence),
 	split_string(Sentence," ","",[_|[]]).
 
 schema(saySequence(it(Sentence)),[
 	[say(it(Word)),0,["TRUE"]],
-	[saySequence(it(SubSentence)),0,["TRUE"]]], []):-
+	[saySequence(it(SubSentence)),0,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[Word|Rest]),
 		join_string(Rest," ",SubSentence).
@@ -737,7 +752,7 @@ schema(segment([Head|[]]),[[Head,0,["TRUE"]]], [],[]).
 
 schema(segment([Head|Rest]),[
 	[Head,0,["TRUE"]],
-	[segment(Rest),0,HeadGoal] ], []):-
+	[segment(Rest),0,HeadGoal] ], [], []):-
 		goal(Head,HeadGoal).
 
 schema(segment([Head|Rest]),[
@@ -746,7 +761,7 @@ schema(segment([Head|Rest]),[
 	[],
 	[] ).
 
-schema(amplify(S,_),[],[]):-
+schema(amplify(S,_),[],[],[]):-
 		schema(S,_).
 
 schema(adm,[],[],[]).
@@ -825,7 +840,7 @@ schema(objectRecognition,[
 %elaborazione del linguaggio per SAPHARI
 schema(en(Sentence),[
 	[speech(TermAction),2,["TRUE"]],
-	[object(TermObject),2,["TRUE"]]], []):-
+	[object(TermObject),2,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[_,Action,Noun,Object]),
 		term_string(TermAction,Action),
@@ -835,7 +850,7 @@ schema(en(Sentence),[
 	%oggetti composti (eg. screwdriver)
 schema(en(Sentence),[
 	[speech(TermAction),2,["TRUE"]],
-	[object(TermObject),2,["TRUE"]]], []):-
+	[object(TermObject),2,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[_,Action,"me",Ob_pt1,Ob_pt2]),
 		term_string(TermAction,Action),
@@ -844,7 +859,7 @@ schema(en(Sentence),[
 
 schema(en(Sentence),[
 	[speech(TermAction),2,["TRUE"]],
-	[object(TermObject),2,["TRUE"]]], []):-
+	[object(TermObject),2,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[_,Action,Ob_pt1,Ob_pt2]),
 		term_string(TermAction,Action),
@@ -853,14 +868,14 @@ schema(en(Sentence),[
 
 schema(en(Sentence),[
 	[speech(TermAction),2,["TRUE"]],
-	[object(TermObject),2,["TRUE"]]], []):-
+	[object(TermObject),2,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[_,Action,Object]),
 		term_string(TermAction,Action),
 		term_string(TermObject,Object).
 
 schema(en(Sentence),[
-	[speech(TermAction),2,["TRUE"]]], []):-
+	[speech(TermAction),2,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[_,Action]),
 		term_string(TermAction,Action),
@@ -868,14 +883,14 @@ schema(en(Sentence),[
 
 % i prossimi 2 sono aggiunti prima di tolosa
 schema(en(Sentence),[
-	[object(TermObject),2,["TRUE"]]], []):-
+	[object(TermObject),2,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[_,Ob_pt1,Ob_pt2]),
 		concat_string([Ob_pt1,Ob_pt2],Object),
 		term_string(TermObject,Object).
 
 schema(en(Sentence),[
-	[object(TermObject),2,["TRUE"]]], []):-
+	[object(TermObject),2,["TRUE"]]], [], []):-
 		string(Sentence),
 		split_string(Sentence," ","",[_,Object]),
 		term_string(TermObject,Object).
@@ -908,7 +923,7 @@ schema(blockWorld,[
 
 % NB tutto il caricamento del sottoschema è gestito lato C 
 %	anche se si potrebbe fare il PROLOG
-schema(sat(_), [], X):-ground(X).
+schema(sat(_), [], X, []):-ground(X).
 
 
 %laas-unina integration 

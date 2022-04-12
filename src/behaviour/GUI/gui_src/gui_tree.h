@@ -118,6 +118,7 @@ public:
     
     QString search_node(QString toFind);
     
+    std::string wm_instance;
     QString instance;
     //std::vector<QString> releaser;
     QTextDocument releaser,goal; //qdoc has HTML tags! //QString releaser,goal;

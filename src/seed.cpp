@@ -546,7 +546,11 @@ int main(int argc, char** argv) {
     seed::SYS_HOME_PATH = getenv("HOME");
     std::cout << seed::SYS_HOME_PATH << std::endl;
 
-    
+    //CLEAR LOG COMPETITION
+    std::ofstream f;
+    f.open(seed::SEED_HOME_PATH + "/log/" + seed::SEED_NAME + "_log.txt",std::ios::trunc);
+    f <<"Start log\n";
+    f.close();
     
     //seed::LTM = new seed::LongTermMemory_eclipseclp(argc,argv);
     seed::LTM = new seed::LongTermMemory_swipl(argc,argv);

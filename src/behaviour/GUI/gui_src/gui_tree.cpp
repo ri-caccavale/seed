@@ -110,8 +110,24 @@ bool Node::goal2qstring(WM_node *node, QString *qs){
 
 
 void Node::loadWMN(WM_node *node){
-    
-    instance = QString::fromStdString( node->instance );
+
+    wm_instance = node->instance;
+
+    //adjust the instance of some nodes to be better visualized
+    //instance = QString::fromStdString( node->instance );
+    std::vector<std::string> iv = instance2vector(node->instance);
+    if(iv[0] == "compete"){
+        instance = QString::fromStdString( "EXE(" + iv[3] + ")" );
+    } 
+    else if(iv[0] == "state"){
+        instance = QString::fromStdString( "COM(" + iv[1] + ")" );
+    }
+    else if(iv[0] == "remember" && instance2vector(iv[1])[0] == "state"){
+        instance = QString::fromStdString( "MEM(" + instance2vector(iv[1])[1] + ")" );
+    }
+    else
+        instance = QString::fromStdString( node->instance );
+
     
     brenchReleaserStatus = node->isBranchReleased();
     

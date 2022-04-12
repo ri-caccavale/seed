@@ -1,0 +1,376 @@
+Start log
+rover.command, NO-WINNER
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.68515), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.68515)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.58041), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.58041)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.50731), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.50731)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.48339), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.48339)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.50614), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.50614)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.56442), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.56442)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.65634), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.65634)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.77258), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.77258)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,3.90553), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),3.90553)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,4.05483), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),4.05483)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,4.2165), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),4.2165)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,4.39258), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),4.39258)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,4.56942), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),4.56942)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,4.75384), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),4.75384)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,4.94003), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),4.94003)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,5.12611), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),5.12611)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,5.31471), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),5.31471)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,5.50529), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),5.50529)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,5.69854), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),5.69854)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,5.89151), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),5.89151)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,6.08686), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),6.08686)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,6.28298), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),6.28298)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,6.47984), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),6.47984)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,6.67715), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),6.67715)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,6.87518), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),6.87518)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,7.07356), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),7.07356)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,7.27711), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),7.27711)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,7.47599), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),7.47599)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,7.6743), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),7.6743)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,7.8739), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),7.8739)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,8.07699), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),8.07699)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,8.27345), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),8.27345)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,8.46979), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),8.46979)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,8.66664), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),8.66664)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,8.86311), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),8.86311)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.05735), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.05735)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.22507), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.22507)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.36), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.36)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.47511), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.47511)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.56502), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.56502)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.63505), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.63505)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.69728), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.69728)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.75405), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.75405)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.79855), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.79855)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.83276), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.83276)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.86241), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.86241)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.88684), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.88684)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.90796), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.90796)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.92467), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.92467)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.93947), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.93947)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.94998), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.94998)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.95716), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.95716)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.9624), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.9624)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.96792), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.96792)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.97111), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.97111)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.9755), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.9755)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.97873), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.97873)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.98346), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.98346)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.98673), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.98673)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.98922), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.98922)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.98626), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.98626)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.97103), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.97103)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.95246), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.95246)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.93566), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.93566)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.92122), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.92122)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.91041), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.91041)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.90035), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.90035)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.89242), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.89242)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.88649), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.88649)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.88211), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.88211)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87881), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87881)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.8764), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.8764)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.8746), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.8746)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87338), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87338)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87259), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87259)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87205), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87205)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87174), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87174)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87162), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87162)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87164), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87164)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),true,9.87184), WINNER(compete(rover.command,string,exe_goto p1 drill,0.1),9.87184)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),false,0), NO-WINNER
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,exe_goto p1 drill,0.1),false,0), (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8721), WINNER(compete(rover.command,string,wait,0.1),10.8721)
+rover.sensor, NO-WINNER
+rover.drill, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.872), WINNER(compete(rover.command,string,wait,0.1),10.872)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.872), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.872)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8722), WINNER(compete(rover.command,string,wait,0.1),10.8722)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8722), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8722)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8725), WINNER(compete(rover.command,string,wait,0.1),10.8725)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8725), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8725)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8727), WINNER(compete(rover.command,string,wait,0.1),10.8727)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8727), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8727)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
+rover.sensor, NO-WINNER
+rover.command, (compete(rover.command,string,wait,0.1),true,10.8729), WINNER(compete(rover.command,string,wait,0.1),10.8729)
+rover.drill, (compete(rover.drill,string,exe_drill d1 p1,0.1),true,10.8729), WINNER(compete(rover.drill,string,exe_drill d1 p1,0.1),10.8729)
