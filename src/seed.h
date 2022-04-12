@@ -34,9 +34,11 @@
 //#include "utils/seed_cv.h" //for now it needs xfeatures2d
 #include "utils/seed_ros.h"
 
-
+//QUIESCENCE and DEFALT_RTM are dangerous: if those are too high the competition can be affected by noise
+//  on the transintion between not-released and released state of competitors
 #define QUIESCENCE 0.1
-#define SEED_DEFAULT_RTM 1
+#define SEED_DEFAULT_RTM 0.1
+
 #define MSECOND 1000000
 #define PRECISION 10000
 
