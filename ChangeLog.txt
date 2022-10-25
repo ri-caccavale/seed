@@ -32,7 +32,10 @@ WARNING: the "." operator into a schema name DOES NOT WORK!!
 9- Regulations lists added as the 4th element of the schema in LTM
 	NOTE: the seed_LTM.prolog file has been modified but not tested (TODO)
 
-
+10- Comments are added in the wmv_stream.h node to discuss the "sneaking in" problem, i.e., when
+	a loosing behavior wins (sneaks in) the competition due to the slowness of the winning one.
+	NOTE: this proble is mainly discussed, and a procedure to avoid it is proposed but it
+		  is not yet solved [TODO]
 
 
 #####     #####     SEED version 4.0     #####     #####

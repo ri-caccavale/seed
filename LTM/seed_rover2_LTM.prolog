@@ -129,7 +129,8 @@ schema(compete(_,string,exe_scan\Sensor\Point,_), [], [scan(Sensor,Point).done],
 schema(compete(_,string,exe_drill\Drill\Point,_), [], [drill(Drill,Point).done], [] ).
 %TEST:  compete(rover.drill,string,exe_drill d1 p1,0.1)
 
-schema(requestStream, [[drill(s1,d1,p1),0,["TRUE"]], [gui,0,["TRUE"]] ], [], [] ).
+%schema(requestStream, [[drill(s1,d1,p1),0,["TRUE"]], [drill(s1,d1,p3),0,["TRUE"]], [gui,0,["TRUE"]] ], [], [] ).
+schema(requestStream, [[drill(s1,d1,p1),0,[p1.inspected]],[drill(s1,d1,p2),0,[p2.inspected]],[drill(s1,d1,p3),0,[p3.inspected]], [gui,0,["TRUE"]] ], [], [] ).
 %%--
 
 

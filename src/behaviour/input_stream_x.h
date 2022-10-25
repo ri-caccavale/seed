@@ -173,6 +173,11 @@ public:
 
     void ros_state_callback(const std_msgs::String::ConstPtr& msg){
         ros_state = msg->data;
+        if(ros_state == ""){
+            std::cout<<ansi::cyan<<SEED_NAME<<", skipped empty msg"<<ansi::end<<std::endl;
+            return; //skip empty messages
+        } 
+        std::cout<<ansi::cyan<<SEED_NAME<<", received: "<<ros_state<<ansi::end<<std::endl;
         if(ros_state[0] == '-'){
             char c;
             std::stringstream ss(ros_state);

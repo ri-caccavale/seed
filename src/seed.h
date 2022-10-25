@@ -67,6 +67,7 @@ extern int seed_wm_id;
 
 extern std::vector<pthread_t> seed_thread_list;
 
+extern time::Clock seed_global_clk;
 
 // **** **** **** **** WMV **** **** **** **** //
 

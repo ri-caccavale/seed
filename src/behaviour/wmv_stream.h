@@ -5,8 +5,8 @@ class WMVBehaviour : public Behaviour{
 public:
     // void exit(){
     // }
-    void start(){
-    }
+    //void start(){
+    //}
     std::string getStringType(std::string strVal)
     {
         if(isdigit(strVal[0]) && strVal.find(".") != std::string::npos){
@@ -77,6 +77,8 @@ class SetBehaviour : public WMVBehaviour{
         cond_loop();
         pthread_mutex_unlock(&memMutex);
     }
+    void start(){
+    }
     void exit(){
         //clean the variable
         pthread_mutex_lock(&memMutex);
@@ -123,10 +125,14 @@ class CompeteBehaviour : public WMVBehaviour{
     }
 
     bool perceptualSchema(){
-      return true;
-      }
-    void motorSchema(){
+
+        //NOTE: competition MUST be made in the perceptualSchema, this allows the behavior to subscribe
+        //      to the shared variables even if it cannot win. When an event occurs and the behavior is
+        //      released it is already subscribed to the competition, avoiding other competeing behaviors
+        //      (already released but less emphasized) to "sneak in" before the subscription.
+
         pthread_mutex_lock(&memMutex);
+
         if(vartype == "double"){
             wmv_compete<double>(varowner, varname, ston(varvalue) );
         } else if(vartype == "int"){
@@ -137,11 +143,18 @@ class CompeteBehaviour : public WMVBehaviour{
             wmv_compete<std::string>(varowner, varname, varvalue );
         }
 
-        
+        //if(varname == "rover.command")
+        //    std::cout<<ansi::magenta<<varvalue<<" competing: "<<seed_global_clk.toc()<<" with emph: "<<WM->getInstanceEmphasis(this->getInstance())<<ansi::end<<std::endl;
 
         cond_loop();
         //updateRtm(1,2,1); //fixed at maximum
         pthread_mutex_unlock(&memMutex);
+
+        return true;
+      }
+    void motorSchema(){
+    }
+    void start(){
     }
     void exit(){
         pthread_mutex_lock(&memMutex);
@@ -161,6 +174,14 @@ protected:
 *           varType: type of the contended WMV (string, bool, int, double)
 *           topic: name of the toipic to publish with the retreived value
 *           period: rtm of the behavior, i.e. duration of the competition (time to compete to that variable)
+*
+*       WARNING: less emphasized behaviors may "sneak in" if the behavior (which is supposed to win) subscribes
+*                late to the competition (e.g, if it is just been allocated)
+*
+*       NOTE: since the emphasis check is made by the solving behavior, to avoid the sneaking in problem a possible 
+*             solution could be for competing behaviors to subscribe themselves to the competition ON-START and to
+*             unsubscribe themselves from the competition ON-EXIT. In fact, if competing behaviors are not released
+*             or not sufficiently emphasized they are ignored by the solving behavior anyway.
 */
 class SolveBehaviour : public WMVBehaviour{
     public:
@@ -213,11 +234,16 @@ class SolveBehaviour : public WMVBehaviour{
             std_msgs::String msg;
             msg.data = wmv_solve<std::string>(varname);
             pb.publish(msg);
+
+            //if(varname == "rover.command")
+            //    std::cout<<ansi::magenta<<"rover.command solved at "<<seed_global_clk.toc()<<", winner is "<<msg.data<<ansi::end<<std::endl;
         }
 
         cond_loop();
         ros::spinOnce();
         pthread_mutex_unlock(&memMutex);
+    }
+    void start(){
     }
     void exit(){
         pthread_mutex_lock(&memMutex);
@@ -253,7 +279,7 @@ class StateBehaviour : public WMVBehaviour{
       varname = instance2vector(instance)[1];
       topic = instance2vector(instance)[2];
       
-      pb = nh.advertise<std_msgs::String>(topic, 1);
+      pb = nh.advertise<std_msgs::String>(topic, 1, true); //this is latched!!
 
       releaser_status = false;
     }
@@ -262,7 +288,9 @@ class StateBehaviour : public WMVBehaviour{
 
         if(getReleaser() != releaser_status){
             std_msgs::String msg;
+
             releaser_status = getReleaser();
+            
             if(releaser_status)
                 msg.data = varname;
             else
@@ -271,13 +299,22 @@ class StateBehaviour : public WMVBehaviour{
             pb.publish(msg);
         }
 
-        ros::spinOnce();
         pthread_mutex_unlock(&memMutex);
+
+        ros::spinOnce();
 
         return true;
       }
     void motorSchema(){
         //do nothing
+    }
+    void start(){
+        //NOTE: this empty message is sent because the first message is somethimes skipped by ROS
+        std_msgs::String msg;
+        msg.data = "";
+        pb.publish(msg);
+        ros::spinOnce();
+        usleep(100000);
     }
     void exit(){
     }

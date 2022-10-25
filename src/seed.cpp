@@ -29,6 +29,8 @@ std::string SEED_HOME_PATH;
 
 std::string SEED_NAME;
 
+time::Clock seed_global_clk;
+
 std::string winner("none");
 
 int seed_wm_id = 0;
@@ -551,6 +553,8 @@ int main(int argc, char** argv) {
     f.open(seed::SEED_HOME_PATH + "/log/" + seed::SEED_NAME + "_log.txt",std::ios::trunc);
     f <<"Start log\n";
     f.close();
+
+    seed::seed_global_clk.tic();
     
     //seed::LTM = new seed::LongTermMemory_eclipseclp(argc,argv);
     seed::LTM = new seed::LongTermMemory_swipl(argc,argv);
