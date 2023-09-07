@@ -69,9 +69,9 @@ schema(alive, [
 %add q to kill SEED
 schema( q, [[forget(alive),0, ["TRUE"]]], [], [] ).
 
-% test for ROS interface
+% test for SEED competition
 schema(seed\semaphore, [
-	[solve(seed.winner,string,seed_test/winner,1),0,["TRUE"]],
+	[solve(seed.winner,string,1),0,["TRUE"]],
 	[semaphore\task,0,["TRUE"]] ],
 	[],
 	[] ).
@@ -85,6 +85,24 @@ schema(semaphore\task, [
 	
 schema(compete(_,string,X,_), [], [], [color(X)] ).
 % --
+
+
+% test for SEED competition and ROS2 interface with act (self-solving) behaviors
+schema(seed\semaphore\ros2, [
+	[semaphore\ros2\task,0,["TRUE"]] ],
+	[],
+	[] ).
+	
+schema(semaphore\ros2\task, [
+	[rosAct(yellow,seed.semaphore,seed_test/winner,0.1),0,["TRUE"]],
+	[rosAct(green,seed.semaphore,seed_test/winner,0.1),0.1,[semaphore.green]],
+	[rosAct(red,seed.semaphore,seed_test/winner,0.1),0.1,[semaphore.red]] ],
+	[],
+	[semaphore] ).
+	
+schema(rosAct(X,_,_,_), [], [], [color(X)] ).
+% --
+
 
 
 
@@ -103,9 +121,6 @@ schema(inputStream, [], [], [] ).
 
 %listing: plot all nodes of the WM
 schema(listing, [], [], [] ).
-
-%NOT USED
-schema(emp(_), [], [], [] ).
 
 %show(X): publish on the topic /seed_SEEDNAME/show the image of the WM (graphviz based)
 schema(show(_), [], [], [] ).
@@ -135,17 +150,42 @@ schema(set(_,_,_), [], [], [] ).
 %set(X,V): set the WM variable X to a value V only once
 schema(set(_,_), [], [], [] ).
 
+%get(X,T,P): get the WM variable X of type T with a specific period P
+schema(get(_,_,_), [], [], [] ).
+%get(X,T): get the WM variable X of type T only once
+schema(get(_,_), [], [], [] ).
+
 %compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
 schema(compete(_,_,_,_), [], [], [] ).
 %compete(X,T,V): compete to write on a variable X of type T the value V only once
 schema(compete(_,_,_), [], [], [] ).
 
-%solve(X,T,R,P): solve the competition every P seconds for a variable X of type T and publish the value on the ROStopic R 
-schema(solve(_,_,_,_), [], [], [] ).
+%solve(X,T,P): solve the competition every P seconds for a variable X of type T (result is plotted in blue)
+schema(solve(_,_,_), [], [], [] ).
+%solve(X,T): solve the competition only once for a variable X of type T (result is plotted in blue)
+schema(solve(_,_), [], [], [] ).
 
-%schema(freeze(_), [], [], [] ).
+% Added in SEED 6.0
+%solve(X,T,R,P): solve the competition every P seconds for a variable X of type T, publish the result on topic R
+schema(rosSolve(_,_,_,_), [], [], [] ).
+%solve(X,T,R): solve the competition only once for a variable X of type T, publish the result on topic R
+schema(rosSolve(_,_,_), [], [], [] ).
 
+%rosAct(ACTION_ID, ACTOR, TOPIC, RATE)
+schema(rosAct(_,_,_,_), [], [], [] ).
+%rosAct(ACTION_ID, ACTOR, TOPIC)
+schema(rosAct(_,_,_), [], [], [] ).
 
+%state(V,R): set to TRUE the value of a variable V and communicate it through the topic R
+schema(rosState(_,_), [], [], [] ).
+
+%rosObs(N,Op,Fun,T1,T2,Var): set Var = N Op Fun(T1,T2), where: 
+%	N is a numerical param
+%	Op is a operator in {">","<","*","/"}
+%	Fun is a function in {xdiff,ydiff,zdiff,eudist,xydist}
+%	T1,T2 are names of Tf frames
+%	Var is the WMV to be set
+schema(rosObs(_,_,_,_,_,_), [], [], [] ).
 
 
 %%% %%% %%% LTM utils %%% %%% %%%

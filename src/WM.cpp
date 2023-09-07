@@ -33,7 +33,8 @@ WM_node::WM_node(std::string newInstance, WM_node* instanceFather) {
 
 void WM_node::loadWeights(){
     //std::ifstream file("/home/phoenix/catkin_ws/src/seed_learn/src/behaviour/learn/learning/weights");
-    std::string file_path(SEED_HOME_PATH + "/src/behaviour/learn/learning/weights");
+    //std::string file_path(SEED_HOME_PATH + "/src/behaviour/learn/learning/weights");
+    std::string file_path(SEED_HOME_PATH + "/learning/weights");
     std::ifstream file(file_path.c_str());
     std::string line;
     bool found = false;
@@ -62,8 +63,10 @@ void WM_node::loadWeights(){
 }
 
 void WM_node::saveWeights(){
-    std::string infile_path(SEED_HOME_PATH + "/src/behaviour/learn/learning/weights");
-    std::string outfile_path(SEED_HOME_PATH + "/src/behaviour/learn/learning/_weights");
+    //std::string infile_path(SEED_HOME_PATH + "/src/behaviour/learn/learning/weights");
+    //std::string outfile_path(SEED_HOME_PATH + "/src/behaviour/learn/learning/_weights");
+    std::string infile_path(SEED_HOME_PATH + "/learning/weights");
+    std::string outfile_path(SEED_HOME_PATH + "/learning/_weights");
     std::ifstream infile;
     std::ofstream outfile;
     std::string line;
@@ -305,11 +308,13 @@ bool WM_node::goalStatus() {
     char c;
     bool isTrue = true;
     std::string app;
+    //std::cout<<this->instance<<" GOAL:"<<std::endl;
     //se il nodo non è teleologico il goal è sempre falso
     if (!this->teleological) return false;
     //mentre il vettore non è finito ed il goal è vero
     while (i < goal.size() && isTrue) {
         var = WMV.get<double>(goal[i]);
+        //std::cout<<"\t"<<goal[i];
         //se l'iesimo elemento non è negato
         if (goal[i][0] != '-' &&
                 //ed e falso nella memoria allora il goal è falso
@@ -325,7 +330,9 @@ bool WM_node::goalStatus() {
             if (var == 1) isTrue = false;
         }
         i++;
+        //std::cout<<": "<<isTrue<<std::endl;
     }
+    //std::cout<<"\t\t RESULT: "<<isTrue<<std::endl;
     //ritorna lo stato del goal
     return isTrue;
 };

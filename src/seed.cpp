@@ -31,6 +31,8 @@ std::string SEED_NAME;
 
 time::Clock seed_global_clk;
 
+rclcpp::Node::SharedPtr nh;
+
 std::string winner("none");
 
 int seed_wm_id = 0;
@@ -60,7 +62,8 @@ void faultHandler(int sig){
         printf("[bt] #%d %s\n", i, messages[i]);
         char syscom[256];
         //sprintf(syscom, "addr2line %p -e /home/phoenix/catkin_ws/devel/lib/seed_learn/seed_learn", trace[i]); //last parameter is the name of this app
-        std::string address2line("addr2line %p -e " + SEED_HOME_PATH + "/../../devel/lib/seed/seed");
+        std::string address2line("addr2line %p -e " + SEED_HOME_PATH + "/../../install/seed/lib/seed/seed");
+        //std::string address2line("addr2line %p -e " + SEED_HOME_PATH + "/../../build/seed/seed");
         sprintf(syscom, address2line.c_str(), trace[i]);
         system(syscom);
     }
@@ -523,8 +526,14 @@ void *execution(void *arg){
     return NULL;
 }
 
-} //seed namespace
+//spinning thread
+void *ros2_th(void *arg){
+    // Run the executor.
+    rclcpp::spin(nh);
+    std::cout<<"ROS2 closed"<<std::endl;
+}
 
+} //seed namespace
 
 /*
  *
@@ -539,10 +548,11 @@ int main(int argc, char** argv) {
     seed::SEED_NAME = argc>1 ? "seed_" + std::string(argv[1]) : "seed";
     std::cout<<"SEED, starting node "<<seed::SEED_NAME<<std::endl;
 
-    ros::init(argc,argv,seed::SEED_NAME);
-    //ros::init(argc,argv,"seed");
+    rclcpp::init(argc,argv);
+    seed::nh = rclcpp::Node::make_shared("seed");
 
-    seed::SEED_HOME_PATH = ros::package::getPath("seed");
+    //seed::SEED_HOME_PATH = ament_index_cpp::get_package_share_directory("seed"); // this returns: ".../ros2_ws/install/seed/share/seed"
+    seed::SEED_HOME_PATH = ament_index_cpp::get_package_share_directory("seed") + "/../../../../src/seed";
     std::cout << seed::SEED_HOME_PATH << std::endl;
 
     seed::SYS_HOME_PATH = getenv("HOME");
@@ -577,12 +587,19 @@ int main(int argc, char** argv) {
     pthread_t thread_alive;
     //start the alive thread
     int memoryStream = pthread_create(&thread_alive, NULL,seed::execution, (void *)Alive);
+
+    //start spinning thread
+    pthread_t thread_ros2;
+    pthread_detach(pthread_create(&thread_ros2, NULL, seed::ros2_th, NULL));
+
     //join the alive thread
     pthread_join(thread_alive, NULL);
     
-//    //join all threads
-//    for(auto i=0; i<seed::seed_thread_list.size(); i++)
-//        pthread_join(seed::seed_thread_list[i], NULL);
+    //join all threads
+    for(auto i=0; i<seed::seed_thread_list.size(); i++)
+        pthread_join(seed::seed_thread_list[i], NULL);
+
+    rclcpp::shutdown();
     
     seed::LTM->close();
     delete seed::LTM;

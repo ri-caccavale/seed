@@ -1,5 +1,0 @@
-string source
-string[] nodes
-float32 value 
---- 
-bool result

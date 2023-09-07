@@ -1,3 +1,34 @@
+#####     #####     SEED version 6.0     #####     #####
+
+1- this version now works with ROS2! 
+
+2- Competition updated:
+	2.1 the select function does not reset the competition anymore
+	
+	2.2 the new wmv_withdraw and wmv_solve_once functions are added to allow ONE-SHOT COMPETITION
+	
+	2.2 new ONE-SHOT COMPETITION procedure is designed: ONE-SHOT COMPETITION allows single nodes to 
+		participate to the competition by performing "wmv_compete" only once. The participation holds
+		until a "wmv_solve" is called or when a "wmv_withdraw" is called by the competitor.
+		
+		NOTE: this process also allow single nodes to compete-and-solve directly (there is no need for
+		competitors+solver nodes). Nodes performing this direct compete-and-solve procedure must:
+			a. compete to a variable (wmv_compete function) in perceptual schema,
+			b. solve the competition (wmv_solve_once function) checking if it is winning, in such
+				case the node is allowed to use the resource
+			c. remove itself from competition (wmv_withdraw function) when exiting.
+			
+		NOTE2: in case of ex-aequo no node wins the competition (wmv_solve_once returns false for all
+			competitors) hence noone is allowed to use the resource
+		
+3- There is an ERROR of the GUI which causes a CRASH when a forget(...) is called (TODO -> solved in seed_pdt)
+
+4- Header files have been reorganized. Now standard behaviours are countained by the following headers:
+	- std_behaviours.h
+	- ltm_behaviours.h
+	- wmv_behaviours.h
+	- ros_behaviours.h
+
 #####     #####     SEED version 5.0     #####     #####
 
 1- ROS interface "rosStream" updated to catch ros::ok() and to provide the following servicies:

@@ -12,9 +12,13 @@
 namespace seed {
     
 LongTermMemory_swipl::LongTermMemory_swipl(int &argc, char **argv){
+
+    //int ac = argc + 1;
+    //char *av[] = {argv[0], (char*)"--no-signals"};
+    //swi_engine = new PlEngine(ac,av);
     
     swi_engine = new PlEngine(argv[0]);
-    
+
 }
 
 bool LongTermMemory_swipl::close(){
