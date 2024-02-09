@@ -1,5 +1,5 @@
 # SEED
-version 6.0 (ROS2 version)
+version 7.1 (ROS2 version + Docker)
 
 ## SEED instructions
 empty
