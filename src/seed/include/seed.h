@@ -1359,10 +1359,8 @@ public:
 
     AliveBehavior(std::string name) {
         setInstance(name);
-        setRtm(QUIESCENCE);
-    }
-    std::string getName(){
-        return "alive";
+        //setRtm(QUIESCENCE); //DEPRECATED since SEED 7.1
+        setRate(100);
     }
     bool perceptualSchema() {
         return true;
@@ -1376,7 +1374,7 @@ public:
         if (dead())
             return;
         //per adesso si mette un ritmo di default
-        setRtm(0.01);
+        //setRtm(0.01); //DEPRECATED since SEED 7.1
         //amplifica gli eventuali nodi
         WM->amplifyNodes();
         //update sequences into the WM (added 5/6/2020 in seed 3.0)
