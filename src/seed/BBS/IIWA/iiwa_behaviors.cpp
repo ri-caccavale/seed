@@ -84,6 +84,8 @@ bool IIWAManagerBehavior::perceptualSchema(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
 
+    this->setRate(1000);
+
     //update IIWA STATE
     current_state = iiwa_interface.getFullState();
 
@@ -112,7 +114,8 @@ bool IIWAManagerBehavior::perceptualSchema(){
             //set control_mode and parameters depending on the new_mode
             if(new_mode=="execution_cartesian_impedance"){
                 //THESE PARAMETERS WORK REALLY GOOD FOR EXECUTION (300 is MAX for angles!)
-                std::vector<double> c_stiff_execution = {2800,2800,2800,300,300,300}; 
+                //std::vector<double> c_stiff_execution = {2800,2800,2800,300,300,300}; //good
+                std::vector<double> c_stiff_execution = {3500,3500,3500,300,300,300};
                 std::vector<double> c_dump_execution  = {1,1,1,1,1,1};
                 
                 iiwa_interface.setCartesianStiffness(c_stiff_execution);
@@ -123,7 +126,7 @@ bool IIWAManagerBehavior::perceptualSchema(){
             else if(new_mode=="teaching_joint_impedance"){
                 //THESE PARAMETERS WORK REALLY GOOD FOR TEACHING
                 //std::vector<double> j_stiff_gravity = {0.7,0.7,0.7,0.7,0.7,0.7,0.7}; //THIS WORKED VERY GOOD IN FIRST TESTS
-                std::vector<double> j_stiff_gravity = {30,30,30,30,30,30,30};
+                std::vector<double> j_stiff_gravity = {50,50,50,50,50,50,50};
                 std::vector<double> j_dump  = {1,1,1,1,1,1,1};
                 
                 iiwa_interface.setJointStiffness(j_stiff_gravity);
@@ -143,7 +146,7 @@ bool IIWAManagerBehavior::perceptualSchema(){
         current_motion = wmv_get<std::vector<std::vector<double>>>("iiwa.motion");
         plot_motion();
         //restart the motion
-        iiwa_initialize_motion();
+        iiwa_initialize_motion(50,15);
     }
     wm_unlock();
 
@@ -172,9 +175,15 @@ void IIWAManagerBehavior::motorSchema(){
     }
     // otherwise
     else if(current_mode == "execution_cartesian_impedance" || current_mode == "execution_cartesian_position"){
+
         // execute current motion
-        std::string execution_state = iiwa_execute_cartesian_motion();
-        std::cout<<arg(0)<<": "<<current_action<<" is "<<execution_state<<std::endl;
+        std::string execution_state;
+        if(current_motion.size()>1)
+            execution_state = iiwa_execute_cartesian_motion();
+        else
+            execution_state = iiwa_reach_cartesian_pose();
+
+        //std::cout<<arg(0)<<": "<<current_action<<" is "<<execution_state<<std::endl;
         //update WMV
         if(execution_state != "RUNNING"){
             wm_lock();
@@ -213,6 +222,20 @@ void IIWAManagerBehavior::exit(){
     std::cout<<arg(0)<<": connection CLOSED"<<std::endl;
 }
 
+std::string IIWAManagerBehavior::iiwa_reach_cartesian_pose(){
+    //check if target pose is not reached
+    if(!cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position)){
+        //if so, set target pose again and wait for the robot to reach it
+        iiwa_interface.setCartesianPosition(current_motion[motion_i]);
+        //std::cout<<"running..."<<std::endl;
+        return "RUNNING";
+    }
+    
+    iiwa_interface.setCartesianPosition(current_state.cartesian_position);
+    std::cout<<arg(0)<<": pose is reached"<<std::endl;
+    return "ACCOMPLISHED";
+}
+
 std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
     //std::cout<<"reaching waypoint "<<motion_i+1<<std::endl;
 
@@ -228,7 +251,10 @@ std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
     if(!cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position) && motion_n_loops < motion_n_max_loops){
         //if so, set target pose again and wait for the robot to reach it
         iiwa_interface.setCartesianPosition(current_motion[motion_i]);
-        motion_n_loops++;
+        //avoid STUCK-checking on the first pose
+        if(motion_i>0)
+            motion_n_loops++;
+        //std::cout<<"running..."<<std::endl;
         return "RUNNING";
     }
     //otherwise, or the pose has been reached or n_max_loop has been reached!
@@ -254,6 +280,7 @@ std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
     else
         motion_n_jumps = 0;
 
+    //std::cout<<"wp reached..."<<std::endl;
     motion_i++;
 
     return "RUNNING";
@@ -352,7 +379,12 @@ bool IIWAGoBehavior::perceptualSchema(){
 
         IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
 
-        if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 20.0, 5.0))
+        if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 30.0, 10.0))
+            wmv_set<double>(frame_name+".near", 1.0);
+        else
+            wmv_set<double>(frame_name+".near", 0.0);
+
+        if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position))
             wmv_set<double>(frame_name+".reached", 1.0);
         else
             wmv_set<double>(frame_name+".reached", 0.0);
@@ -389,6 +421,11 @@ void IIWAGoBehavior::motorSchema(){
 void IIWAGoBehavior::exit(){
     // write CUSTOM code here...
     std::cout<<arg(0)<<": exit() executed "<<std::endl;
+
+    wm_lock();
+    wmv_withdraw<std::string>("iiwa");
+    wmv_set<double>(this->getInstance() + ".done", 0.0);
+    wm_unlock();
 }
 
 
@@ -416,9 +453,6 @@ bool IIWATeachBehavior::registered = BehaviorBasedSystem::add(behavior_name,&IIW
 //  a predicate in the form "<behavior_name>(<Arg1>, <Arg2>, ..., <ArgN>)" to the WM
 
 
-bool IIWATeachBehavior::teaching_started = false;
-bool IIWATeachBehavior::teaching_stopped = false;
-
 // DEFINE the code of this behavior.
 //  This is a 6 steps process...
 
@@ -433,9 +467,10 @@ IIWATeachBehavior::IIWATeachBehavior(std::string instance){
     // write CUSTOM construction code here...
     //std::cout<<arg(0)<<": Constructor() executed "<<std::endl;
 
-    signal(SIGQUIT, IIWATeachBehavior::inthand);
-
     motion_name = arg(1);
+
+    teaching_started = false;
+    teaching_stopped = false;
 }
 
 // 2. DEFINE the create function.
@@ -462,14 +497,11 @@ bool IIWATeachBehavior::perceptualSchema(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
 
-    wm_lock();
-    wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
+    this->setRate(50);
 
-    std::vector<double> current_pose = wmv_get<IIWA_state>("iiwa.state").cartesian_position;
-    if(teaching_started && !teaching_stopped && !cartesian_pose_reached(initial_pose, current_pose)){
-        cartesian_goals.push_back(current_pose);
-        std::cout<<arg(0)<<": recorded pose "<<cartesian_goals.size()-1<<std::endl;
-    }
+    wm_lock();
+    //if(!teaching_stopped)
+    wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
     wm_unlock();
 
     return true;
@@ -487,36 +519,68 @@ void IIWATeachBehavior::motorSchema(){
     //std::cout<<arg(0)<<": motorSchema() executed "<<std::endl;
     wm_lock();
     // SELF-SOLVING CONTENTION
-    if(wmv_solve_once<std::string>("iiwa") == this->getInstance() && !teaching_started){
-        // if here, I'm in control of IIWA
-        wmv_set<std::string>("iiwa.action", this->getInstance());
-        wmv_set<std::string>("iiwa.mode", "teaching_joint_impedance");
-        teaching_started = true;
+    if(wmv_solve_once<std::string>("iiwa") == this->getInstance()){
+        // I'm in control of the IIWA
+        if(!teaching_started){
+            // if here, I'm in control of IIWA
+            wmv_set<std::string>("iiwa.action", this->getInstance());
+            wmv_set<std::string>("iiwa.mode", "teaching_joint_impedance");
+            teaching_started = true;
 
-        initial_pose = wmv_get<IIWA_state>("iiwa.state").cartesian_position;
-        //wmv_set<std::vector<std::vector<double>>>("iiwa.motion", cartesian_goals);
-    }
-    else if(teaching_started && teaching_stopped){
-        wmv_set<double>(this->getInstance() + ".done", 1.0);
-        wmv_set<double>(motion_name + ".known", 1.0);
-
-        std::ofstream outfile(SEED_HOME_PATH + "/BBS/IIWA/DB/motions/"+motion_name+".txt");
-        if (outfile) {
-            for(size_t i=0; i<cartesian_goals.size(); i++){
-                std::stringstream ss;
-                outfile<<cartesian_goals[i][0]<<" ";
-                outfile<<cartesian_goals[i][1]<<" ";
-                outfile<<cartesian_goals[i][2]<<" ";
-                outfile<<cartesian_goals[i][3]<<" ";
-                outfile<<cartesian_goals[i][4]<<" ";
-                outfile<<cartesian_goals[i][5]<<"\n";
-            }
-            outfile.close();
+            initial_pose = wmv_get<IIWA_state>("iiwa.state").cartesian_position;
+            //wmv_set<std::vector<std::vector<double>>>("iiwa.motion", cartesian_goals);
+            std::cout<<"IIWA: please TEACH me how to do \""<<motion_name<<"\""<<std::endl;
         }
-        else
-            std::cout<<arg(0)<<": UNABLE to create FILE "<<std::endl;
-        std::cout<<arg(0)<<": motion "<<motion_name<<" SAVED!"<<std::endl;
+        else if(teaching_started && !teaching_stopped ){
+            //here teaching is running...
+            std::vector<double> current_pose = wmv_get<IIWA_state>("iiwa.state").cartesian_position;
+            //if iiwa is away from initial pose (is moving)
+            if(!cartesian_pose_reached(initial_pose, current_pose)){
+                //record the pose
+                cartesian_goals.push_back(current_pose);
+                std::cout<<arg(0)<<": recorded pose "<<cartesian_goals.size()-1<<std::endl;
 
+                //check if teach is over
+                if(wmv_get<double>("teaching.done")){
+                    //here teaching is over!
+                    teaching_stopped = true;
+
+                    //remove the "k" node that advised me teaching is over
+                    std::vector<WM_node *> k_nodes = WM->getNodesByInstance("k");
+                    if(k_nodes.size()>0)
+                        remove(k_nodes[0]);
+                    
+                    //set variables
+                    wmv_set<double>(this->getInstance() + ".done", 1.0);
+                    wmv_set<double>(motion_name + ".known", 1.0);
+
+                    //save motion
+                    std::ofstream outfile(SEED_HOME_PATH + "/BBS/IIWA/DB/motions/"+motion_name+".txt");
+                    if (outfile) {
+                        for(size_t i=0; i<cartesian_goals.size(); i++){
+                            std::stringstream ss;
+                            outfile<<cartesian_goals[i][0]<<" ";
+                            outfile<<cartesian_goals[i][1]<<" ";
+                            outfile<<cartesian_goals[i][2]<<" ";
+                            outfile<<cartesian_goals[i][3]<<" ";
+                            outfile<<cartesian_goals[i][4]<<" ";
+                            outfile<<cartesian_goals[i][5]<<"\n";
+                        }
+                        outfile.close();
+                        std::cout<<arg(0)<<": motion "<<motion_name<<" SAVED!"<<std::endl;
+                    }
+                    else
+                        std::cout<<arg(0)<<": UNABLE to create FILE "<<std::endl;
+
+                    //withdraw competition... this shoudl not be necessary
+                    //wmv_withdraw<std::string>("iiwa");
+
+                    //iiwa go idle
+                    wmv_set<std::string>("iiwa.action", "idle");
+                    wmv_set<std::string>("iiwa.mode", "idle_cartesian_position");
+                }
+            }
+        }
     }
     wm_unlock();
 }
@@ -525,6 +589,10 @@ void IIWATeachBehavior::motorSchema(){
 //  this function executed only once at the end of the execution
 void IIWATeachBehavior::exit(){
     // write CUSTOM code here...
+    wm_lock();
+    wmv_withdraw<std::string>("iiwa");
+    wmv_set<double>(this->getInstance() + ".done", 0.0);
+    wm_unlock();
 }
 
 
@@ -568,9 +636,10 @@ IIWAExeBehavior::IIWAExeBehavior(std::string instance){
     //std::cout<<arg(0)<<": Constructor() executed "<<std::endl;
 
     have_motion = false;
+    motion_delivered = false;
 
     motion_name = arg(1);
-    
+
 }
 
 // 2. DEFINE the create function.
@@ -588,6 +657,82 @@ void IIWAExeBehavior::start(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": start() executed "<<std::endl;
 
+    load_motion();
+
+    wm_lock();
+    if(have_motion)
+        wmv_set<double>(motion_name+".known", 1.0);
+    else
+        wmv_set<double>(motion_name+".known", 0.0);
+    wm_unlock();
+
+}
+
+// 4. DEFINE the perceptualSchema.
+//  this function is executed at the specified frequency.
+//      If TRUE is returned, the motorSchema may be executed
+bool IIWAExeBehavior::perceptualSchema(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
+
+    wm_lock();
+
+    if(!have_motion){
+        //check if motion becomes available
+        if(wmv_get<double>(motion_name+".known")>0){
+            load_motion();
+        }
+    }
+
+
+    if(wmv_get<double>(motion_name+".known")>0){
+        wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
+    }
+    wm_unlock();
+
+    return true;
+}
+
+// 5. DEFINE the motorSchema.
+//  this function is executed at the specified frequency (+ delay of perceptualSchema), 
+//  but only if: 
+//      - the perceptualSchema returns true
+//      - all releasers along the WM branch are true
+//      - all goals along the WM branch are false
+//  if these conditions are not satisfied, only perceptualSchema is executed.
+void IIWAExeBehavior::motorSchema(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": motorSchema() executed "<<std::endl;
+    wm_lock();
+    // SELF-SOLVING CONTENTION
+    if(wmv_solve_once<std::string>("iiwa") == this->getInstance()){
+        // if here, I'm in control of IIWA
+        if(!motion_delivered){
+            //send motion to iiwa
+            wmv_set<std::string>("iiwa.action", this->getInstance());
+            wmv_set<std::string>("iiwa.mode", "execution_cartesian_impedance");
+            //wmv_set<std::string>("iiwa.control_mode", "cartesian_position");
+            wmv_set<std::vector<std::vector<double>>>("iiwa.motion", cartesian_motion);
+        }
+    }
+    else
+        motion_delivered = false;
+    wm_unlock();
+}
+
+// 6. DEFINE the exit function.
+//  this function executed only once at the end of the execution
+void IIWAExeBehavior::exit(){
+    // write CUSTOM code here...
+    std::cout<<arg(0)<<": exit() executed "<<std::endl;
+    wm_lock();
+    wmv_withdraw<std::string>("iiwa");
+    wmv_set<double>(this->getInstance() + ".done", 0.0);
+    wm_unlock();
+}
+
+
+void IIWAExeBehavior::load_motion(){
     std::vector<double> f_teach = get_frame_from_db("teach");
     std::vector<double> f_target = get_frame_from_db(arg(2));
 
@@ -617,29 +762,88 @@ void IIWAExeBehavior::start(){
     }
     else
         std::cout<<arg(0)<<": a FRAME does not exists "<<std::endl;
-    
+}
 
-    wm_lock();
-    if(have_motion)
-        wmv_set<double>(motion_name+".known", 1.0);
-    else
-        wmv_set<double>(motion_name+".known", 0.0);
-    wm_unlock();
+
+
+/* 
+*  *******************************************************************************
+*                                   IIWA WRITE
+*  *******************************************************************************
+*/
+
+
+// REGISTER this behavior into the Behavior-based System (BBS).
+//  This is a 2 steps process...
+
+// 1. PROVIDE a unique name to this behavior
+//  the behavior will be identified by this name
+std::string IIWAWriteBehavior::behavior_name = "iiwaWrite";
+
+// 2. ADD this behavior (identified by the behavior_name) to the BBS for possible activation
+bool IIWAWriteBehavior::registered = BehaviorBasedSystem::add(behavior_name,&IIWAWriteBehavior::create);
+
+// ...now your behavior has been registered, you may recall it by loading
+//  a predicate in the form "<behavior_name>(<Arg1>, <Arg2>, ..., <ArgN>)" to the WM
+
+
+
+
+// DEFINE the code of this behavior.
+//  This is a 6 steps process...
+
+// 1. DEFINE the constructor for this beahvior, it will be executed when this behavior is recalled.
+//
+//      instance: is the string containing the predicate that has been used to invoke ths behavior.
+//                NOTE: if no paramaters (i.e., further args) are given then instance == behavior_name
+IIWAWriteBehavior::IIWAWriteBehavior(std::string instance){
+    // please set the instance before anything else
+    setInstance(instance);
+
+    // write CUSTOM construction code here...
+    //std::cout<<arg(0)<<": Constructor() executed "<<std::endl;
+
+    //get characters
+    std::string word = arg(1);
+
+    for(int i=0; i<word.length(); i++){
+        std::string str(1, word.at(i));
+        std::cout<<arg(0)<<": got char: "<<str<<std::endl;
+        characters.push_back(str);
+    }
+
+    current_c = 0;
+
+    //get frame info
+    std::vector<std::string> iv = instance2vector(arg(2));
+    m_x = ston(iv[1]);
+    m_y = ston(iv[2]);
+
+}
+
+// 2. DEFINE the create function.
+//  this function MUST return the reference to the currente behavior.
+Behavior *IIWAWriteBehavior::create(std::string instance){
+    return new IIWAWriteBehavior(instance);
+}
+
+
+// now let's implement the CUSTOM core of our behavior (virtual functions).
+
+// 3. DEFINE the start function.
+//  this function executed only once at the beginning of the execution
+void IIWAWriteBehavior::start(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": start() executed "<<std::endl;
 
 }
 
 // 4. DEFINE the perceptualSchema.
 //  this function is executed at the specified frequency.
 //      If TRUE is returned, the motorSchema may be executed
-bool IIWAExeBehavior::perceptualSchema(){
+bool IIWAWriteBehavior::perceptualSchema(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
-
-    wm_lock();
-    if(wmv_get<double>(motion_name+".known")>0){
-        wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
-    }
-    wm_unlock();
 
     return true;
 }
@@ -651,27 +855,48 @@ bool IIWAExeBehavior::perceptualSchema(){
 //      - all releasers along the WM branch are true
 //      - all goals along the WM branch are false
 //  if these conditions are not satisfied, only perceptualSchema is executed.
-void IIWAExeBehavior::motorSchema(){
+void IIWAWriteBehavior::motorSchema(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": motorSchema() executed "<<std::endl;
+    
     wm_lock();
-    // SELF-SOLVING CONTENTION
-    if(wmv_solve_once<std::string>("iiwa") == this->getInstance()){
-        // if here, I'm in control of IIWA
-        wmv_set<std::string>("iiwa.action", this->getInstance());
-        wmv_set<std::string>("iiwa.mode", "execution_cartesian_impedance");
-        //wmv_set<std::string>("iiwa.control_mode", "cartesian_position");
-        wmv_set<std::vector<std::vector<double>>>("iiwa.motion", cartesian_motion);
+    WM_node *me = WM->getNodesByInstance(this->getInstance())[0];
+    //if son is already in execution
+    if(me->son.size()>0){
+        //if son is accomplished
+        if(me->son[0]->goalStatus()){
+            remove(me->son[0]);
+            current_c++;
+        }
     }
+    //oth. load a new son
+    else {
+        if(current_c < characters.size()){
+            std::stringstream ss;
+            //ss<<"iiwaExe("<<characters[current_c]<<",m("<<m_x+current_c<<","<<m_y<<"))";
+            //ss<<"iiwaTry("<<characters[current_c]<<",m("<<m_x+current_c<<","<<m_y<<"))";
+            ss<<"iiwa try "<<characters[current_c]<<" m("<<m_x+current_c<<","<<m_y<<")";
+            me->addSon(ss.str());
+            std::cout<<arg(0)<<": new "<<ss.str()<<" action LOADED"<<std::endl;
+        }
+        else
+            wmv_set<double>(this->getInstance()+".done",1.0);
+    }
+
     wm_unlock();
 }
 
 // 6. DEFINE the exit function.
 //  this function executed only once at the end of the execution
-void IIWAExeBehavior::exit(){
+void IIWAWriteBehavior::exit(){
     // write CUSTOM code here...
     std::cout<<arg(0)<<": exit() executed "<<std::endl;
+
+    wm_lock();
+    wmv_set<double>(this->getInstance()+".done",0.0);
+    wm_unlock();
 }
+
 
 
 

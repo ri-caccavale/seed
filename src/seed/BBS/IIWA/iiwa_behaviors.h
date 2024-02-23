@@ -65,6 +65,8 @@ public:
 
     //custom functions
 
+    std::string iiwa_reach_cartesian_pose();
+
     std::string iiwa_execute_cartesian_motion();
 
     // n_max_loop: is the number of loops we can afford to wait the robot in reaching a target pose.
@@ -197,12 +199,6 @@ public:
     
     void exit();
 
-    inline static void inthand(int signum) {
-        std::cout<<"SIGQUIT DETECTED -> STOPPING LEARNING"<<std::endl;
-        teaching_stopped = true;
-    }
-
-
     // Function for conversion
     inline double rad2deg(double radian) {
         double pi = 3.14159;
@@ -222,8 +218,8 @@ protected:
     std::string msg;
 
     std::string motion_name;
-    static bool teaching_started;
-    static bool teaching_stopped;
+    bool teaching_started;
+    bool teaching_stopped;
     std::vector<double> initial_pose;
     std::vector<std::vector<double>> cartesian_goals;
 };
@@ -250,6 +246,8 @@ public:
     void start();
     
     void exit();
+
+    void load_motion();
 
     inline std::vector<double> get_frame_from_db(std::string frame){
         std::ifstream file (SEED_HOME_PATH + "/BBS/IIWA/DB/frames.txt");
@@ -280,7 +278,46 @@ protected:
     std::string motion_name;
     bool have_motion;
     std::vector<std::vector<double>> cartesian_motion;
+    bool motion_delivered;
 };
+
+
+
+
+/* 
+*  *******************************************************************************
+*                                   IIWA WRITE
+*  *******************************************************************************
+*/
+
+
+class IIWAWriteBehavior : public Behavior {
+public:
+    IIWAWriteBehavior(std::string instance);
+    
+    static Behavior *create(std::string instance);
+
+    bool perceptualSchema();
+
+    void motorSchema();
+
+    void start();
+    
+    void exit();
+
+protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+    std::string msg;
+
+    std::vector<std::string> characters;
+    int m_x;
+    int m_y;
+    int current_c;
+};
+
 
 
 

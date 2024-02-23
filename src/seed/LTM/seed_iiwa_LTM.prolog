@@ -71,11 +71,19 @@ schema( q, [[forget(alive),0, ["TRUE"]]], [], [] ).
 
 % IIWA tasks (abstract)
 
-schema( go\teach\Act, [
+schema( iiwa\teach\Act, [
 	[iiwaGo(teach),1,["TRUE"]],
-	[iiwaTeach(Act),0,[teach.reached]] ] , 
+	[iiwaTeach(Act),0,[teach.near]] ] , 
 	[Act.known], 
 	[] ).
+
+schema( iiwa\try\Act\M, [
+	[iiwaExe(Act,M),0,[Act.known]],
+	[iiwa\teach\Act,0,[-Act.known]] ], 
+	[iiwaExe(Act,M).done], 
+	[] ).
+
+schema(k, [[set(teaching.done,1.0),0,["TRUE"]]], [], [] ).
 
 % --
 
@@ -167,6 +175,8 @@ schema(iiwaGo(F), [], [iiwaGo(F).done], [] ).
 schema(iiwaTeach(Motion), [], [iiwaTeach(Motion).done], [] ).
 
 schema(iiwaExe(Motion,MXY), [], [iiwaExe(Motion,MXY).done], [] ).
+
+schema(iiwaWrite(Word,Frame), [], [iiwaWrite(Word,Frame).done], [] ).
 
 % --
 
