@@ -16,7 +16,7 @@ inline bool cartesian_pose_reached(std::vector<double> cp, std::vector<double> t
             return false;
     }
     for(auto i=3; i<6; i++){
-        if(std::abs(cp[i] - tp[i]) > desired_ang_dist)
+        if(std::abs(radpi(cp[i]) - radpi(tp[i])) > desired_ang_dist)
             return false;
     }
     return true;
@@ -28,6 +28,29 @@ inline bool joint_pose_reached(std::vector<double> cp, std::vector<double> tp, d
             return false;
     }
     return true;
+}
+
+
+inline void plot_cartesian_difference(std::vector<double> cp, std::vector<double> tp){
+    std::cout<<"cp: [";
+    for(auto i=0; i<6; i++)
+        std::cout<<cp[i]<<" ";
+    std::cout<<"]"<<std::endl;
+
+    std::cout<<"tp: [";
+    for(auto i=0; i<6; i++)
+        std::cout<<tp[i]<<" ";
+    std::cout<<"]"<<std::endl;
+
+    std::cout<<"diff: [";
+    for(auto i=0; i<6; i++)
+        std::cout<<tp[i]-cp[i]<<" ";
+    std::cout<<"]"<<std::endl;
+
+    std::cout<<"diff (radpi): [";
+    for(auto i=0; i<6; i++)
+        std::cout<<radpi(tp[i])-radpi(cp[i])<<" ";
+    std::cout<<"]"<<std::endl;
 }
 
 

@@ -114,8 +114,7 @@ bool IIWAManagerBehavior::perceptualSchema(){
             //set control_mode and parameters depending on the new_mode
             if(new_mode=="execution_cartesian_impedance"){
                 //THESE PARAMETERS WORK REALLY GOOD FOR EXECUTION (300 is MAX for angles!)
-                //std::vector<double> c_stiff_execution = {2800,2800,2800,300,300,300}; //good
-                std::vector<double> c_stiff_execution = {3500,3500,3500,300,300,300};
+                std::vector<double> c_stiff_execution = {3500,3500,3500,300,300,300}; //this is able to write
                 std::vector<double> c_dump_execution  = {1,1,1,1,1,1};
                 
                 iiwa_interface.setCartesianStiffness(c_stiff_execution);
@@ -144,7 +143,7 @@ bool IIWAManagerBehavior::perceptualSchema(){
         }
 
         current_motion = wmv_get<std::vector<std::vector<double>>>("iiwa.motion");
-        plot_motion();
+        //plot_motion();
         //restart the motion
         iiwa_initialize_motion(50,15);
     }
@@ -223,10 +222,16 @@ void IIWAManagerBehavior::exit(){
 }
 
 std::string IIWAManagerBehavior::iiwa_reach_cartesian_pose(){
+
     //check if target pose is not reached
     if(!cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position)){
         //if so, set target pose again and wait for the robot to reach it
-        iiwa_interface.setCartesianPosition(current_motion[motion_i]);
+
+        // ISSUE: with impedance control the target is often not reached!
+        //      let's try by adding a offset to the target pose -> not working
+        std::vector<double> target_cartesian_position = current_motion[motion_i];
+
+        iiwa_interface.setCartesianPosition(target_cartesian_position);
         //std::cout<<"running..."<<std::endl;
         return "RUNNING";
     }
@@ -250,7 +255,11 @@ std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
     //check if target pose is not reached
     if(!cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position) && motion_n_loops < motion_n_max_loops){
         //if so, set target pose again and wait for the robot to reach it
-        iiwa_interface.setCartesianPosition(current_motion[motion_i]);
+
+        // ISSUE: with impedance control the target is often not reached!
+        std::vector<double> target_cartesian_position = current_motion[motion_i];
+
+        iiwa_interface.setCartesianPosition(target_cartesian_position);
         //avoid STUCK-checking on the first pose
         if(motion_i>0)
             motion_n_loops++;
@@ -267,6 +276,7 @@ std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
         if(motion_n_jumps <= motion_n_max_jumps){
             //we can try to jump to the next waypoint
             std::cout<<"ROBOT is STUCK, jump to next pose!"<<std::endl;
+            plot_cartesian_difference(current_state.cartesian_position, current_motion[motion_i]);
             motion_i++;
             motion_n_jumps++;
             return "RUNNING";
