@@ -66,6 +66,15 @@ schema(alive, [
 	
 %% ABSTRACT SCHEMATA
 
+%Example of a sequential behavior 
+% seq(SEQ_NAME): sequential behavior used to implement soft sequence in SEED
+schema(seq(dummy), [
+	[dummy(1),0,[dummy(1).rel]],
+	[dummy(2),0,[dummy(2).rel]],
+	[dummy(3),0,[dummy(3).rel]] ],
+	[],
+	[] ).
+
 %add q to kill SEED
 schema( q, [[forget(alive),0, ["TRUE"]]], [], [] ).
 
@@ -178,6 +187,12 @@ schema(rosAct(_,_,_), [], [], [] ).
 
 %state(V,R): set to TRUE the value of a variable V and communicate it through the topic R
 schema(rosState(_,_), [], [], [] ).
+
+%seq(TASK_LIST): sequential behavior used to implement soft sequence in SEED
+%schema(seq(_), [], [], [] ).
+
+%dummy(X): dummy behavior, this does nothing, just used for testing
+schema(dummy(X), [], [dummy(X).goal], [] ).
 
 %template(MSG): template behavior used to show how to add behaviors in SEED
 schema(template(_), [], [], [] ).
