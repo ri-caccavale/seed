@@ -1,3 +1,19 @@
+#####     #####     SEED version 7.2    #####     #####
+
+1- SOFT SEQUENCE introduced through the "seq" schema:
+	the soft sequence is based on the principle that the goal of a node i in the
+	sequence is true iff. at least one node j>i of the sequence is released.
+	This is quite different from HARD SEQUENCE that was introduced in SEED 3.0,
+	which is implemented through the $ operator on the subtask sequence, a soft
+	sequence can be restarted or resumed according to the operative context.
+
+	The general idea is that each task of the sequence leads the agent to enable
+	the following tasks (plan continuation), therefor, the goal of each task is to
+	allow the following ones to be executed.
+
+	TODO: further testing is needed.
+
+
 #####     #####     SEED version 7.1    #####     #####
 
 1- RATE introduced:
