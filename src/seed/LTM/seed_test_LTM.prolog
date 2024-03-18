@@ -66,9 +66,18 @@ schema(alive, [
 	
 %% ABSTRACT SCHEMATA
 
-%Example of a sequential behavior 
+%Example of a SOFT sequential behavior
 % seq(SEQ_NAME): sequential behavior used to implement soft sequence in SEED
 schema(seq(dummy), [
+	[dummy(1),0,[dummy(1).rel]],
+	[dummy(2),0,[dummy(2).rel]],
+	[dummy(3),0,[dummy(3).rel]] ],
+	[],
+	[] ).
+
+%Example of a HARD sequential behavior (HERE BACKTRACKING IS IMPOSSIBLE)
+% $ operator is used to implement hard sequence in SEED
+schema(hardSeq, $[
 	[dummy(1),0,[dummy(1).rel]],
 	[dummy(2),0,[dummy(2).rel]],
 	[dummy(3),0,[dummy(3).rel]] ],
