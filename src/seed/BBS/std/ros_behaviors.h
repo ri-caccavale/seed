@@ -147,7 +147,8 @@ public:
 
         while(ss>>source>>value){
             //std::cout<<"source: "<<source<<", value: "<<value<<std::endl;
-            WM->updateContribution(source,value);
+            //WM->updateContribution(source,value);
+            WM->setContribution(source,value);
         }
     }
 
@@ -620,10 +621,12 @@ public:
                     wmv_set<double>(rules[i].target,0.0);
             }
             else if(rules[i].type == "~>" && rules[i].op == "*"){
-                WM->updateContribution(rules[i].target, rules[i].value * results[i].v);
+                //WM->updateContribution(rules[i].target, rules[i].value * results[i].v);
+                WM->setContribution(rules[i].target, rules[i].value * results[i].v);
             }
             else if(rules[i].type == "~>" && rules[i].op == "/"){
-                WM->updateContribution(rules[i].target, rules[i].value / results[i].v);
+                //WM->updateContribution(rules[i].target, rules[i].value / results[i].v);
+                WM->setContribution(rules[i].target, rules[i].value / results[i].v);
             }
             else{
                 std::cout<<ansi::cyan<<"unable to execute rule "<<i<<":"<<ansi::end<<std::endl;

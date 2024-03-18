@@ -675,27 +675,44 @@ public:
      */
     bool isReleased(std::string toFind);
 
-    /** function that updates (set emphasis) the contribution of a subtree to a certain value
+    //ADDED on SEED 7.2
+    /** function that updates (set emphasis) the contribution of a node (the subtree will inherit this value)
      *
      * @param contribution_name instance of the schema that is contributing or generic id of a contribution
      * @param contribution_value value of the additional emphasis
      */
-    void updateContribution(std::string contribution_name, double contribution_value);
+    void setContribution(std::string contribution_name, double contribution_value);
 
-    /** function that amplifies (add emphasis) a subtree of a certain factor
+    //ADDED on SEED 7.2
+    /** function that gets the contribution of a node
      *
-     * @param contributingSchema instance of the schema that is contributing
-     * @param factor value of the additional emphasis
+     * @param contribution_name instance of the schema that is contributing or generic id of a contribution
+     * @return value of the contribution as double* (if contribution is not set, NULL is retruned)
      */
-    void amplify(std::string contributingSchema, double factor);
+    double * getContribution(std::string contribution_name);
 
-    /** function that amplifies a subtree of a certain factor, in this case,
-     *  also the hierarchical contributions of sup-nodes is considered
-     *
-     * @param contributingSchema instance of the schema that is contributing
-     * @param factor value of the additional emphasis
-     */
-    void amplify_hierarchical(std::string schemaInstance, double factor);
+    //REMOVED on SEED 7.2
+    // /** function that updates (set emphasis) the contribution of a subtree to a certain value
+    //  *
+    //  * @param contribution_name instance of the schema that is contributing or generic id of a contribution
+    //  * @param contribution_value value of the additional emphasis
+    //  */
+    // void updateContribution(std::string contribution_name, double contribution_value);
+
+    // /** function that amplifies (add emphasis) a subtree of a certain factor
+    //  *
+    //  * @param contributingSchema instance of the schema that is contributing
+    //  * @param factor value of the additional emphasis
+    //  */
+    // void amplify(std::string contributingSchema, double factor);
+
+    // /** function that amplifies a subtree of a certain factor, in this case,
+    //  *  also the hierarchical contributions of sup-nodes is considered
+    //  *
+    //  * @param contributingSchema instance of the schema that is contributing
+    //  * @param factor value of the additional emphasis
+    //  */
+    // void amplify_hierarchical(std::string schemaInstance, double factor);
 
     /** function that searches and amplifies all nodes of the sub-tree that have 
      *  reached their goal

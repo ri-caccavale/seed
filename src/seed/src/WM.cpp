@@ -412,55 +412,82 @@ bool WM_node::isReleased(std::string toFind) {
     return false;
 }
 
+
 /**
- * aggiorna uno specifico contributo per tutto il sottoalbero
- *  NOTE: il contributo deve essere presente nella lista dei contributi dei nodi
+ * Set contribution for a specific node
+ * 
+ * NOTE: this contribution will be implicitly inherited by the hierarchy
  *
  */
-void WM_node::updateContribution(std::string contribution_name, double contribution_value) {
-    if(this->contribution[contribution_name] != NULL){
+void WM_node::setContribution(std::string contribution_name, double contribution_value) {
+    if(this->contribution[contribution_name] == NULL)
+        this->contribution[contribution_name] = new double(contribution_value);
+    else
         *(this->contribution[contribution_name]) = contribution_value;
-
-        //std::cout<< "update "<< contribution_name << " -> " << this->instance << " by " << contribution_value << "(" << *(this->contribution[contribution_name]) << std::endl;;
-    }
-
-    for (size_t i = 0; i < (this->son).size(); i++)
-        (this->son[i])->updateContribution(contribution_name, contribution_value);
 }
 
 /**
- * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
- * propria magnitudine
+ * Get contribution for a specific node
+ * 
+ * NOTE: if no contribution is available, the function returns NULL
  *
  */
-void WM_node::amplify(std::string contributingSchema, double factor) {
-    if(this->contribution[contributingSchema] == NULL)
-        this->contribution[contributingSchema] = new double(factor);
-    else
-        *(this->contribution[contributingSchema]) += factor;
-
-    std::cout<< "amplify "<< contributingSchema << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[contributingSchema]) << ")\n";
-
-    for (size_t i = 0; i < (this->son).size(); i++)
-        (this->son[i])->amplify(contributingSchema, factor);
+double * WM_node::getContribution(std::string contribution_name) {
+    return this->contribution[contribution_name];
 }
 
-/**
- * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
- * propria magnitudine
- *
- */
-void WM_node::amplify_hierarchical(std::string schemaInstance, double factor) {
-    if(this->contribution[schemaInstance] == NULL)
-        this->contribution[schemaInstance] = new double(factor);
-    else
-        *(this->contribution[schemaInstance]) += factor;
+//REMOVED on SEED 7.2
+// /**
+//  * aggiorna uno specifico contributo per tutto il sottoalbero
+//  *  NOTE: il contributo deve essere presente nella lista dei contributi dei nodi
+//  *
+//  */
+// void WM_node::updateContribution(std::string contribution_name, double contribution_value) {
+//     if(this->contribution[contribution_name] != NULL){
+//         *(this->contribution[contribution_name]) = contribution_value;
 
-    std::cout<< "amplify "<< schemaInstance << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[schemaInstance]) << ")\n";
+//         //std::cout<< "update "<< contribution_name << " -> " << this->instance << " by " << contribution_value << "(" << *(this->contribution[contribution_name]) << std::endl;;
+//     }
 
-    //for (int i = 0; i < (this->son).size(); i++)
-    //    (this->son[i])->amplify_hierarchical( this->instance, 0 );
-}
+//     for (size_t i = 0; i < (this->son).size(); i++)
+//         (this->son[i])->updateContribution(contribution_name, contribution_value);
+// }
+
+// /**
+//  * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
+//  * propria magnitudine
+//  * 
+//  * NOTE (SEED 7.2): this looks very wrong, this is a cascade effect where sub nodes get twice the emphasis 
+//  *      ...it should be checked
+//  */
+// void WM_node::amplify(std::string contributingSchema, double factor) {
+//     if(this->contribution[contributingSchema] == NULL)
+//         this->contribution[contributingSchema] = new double(factor);
+//     else
+//         *(this->contribution[contributingSchema]) += factor;
+
+//     std::cout<< "amplify "<< contributingSchema << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[contributingSchema]) << ")\n";
+
+//     for (size_t i = 0; i < (this->son).size(); i++)
+//         (this->son[i])->amplify(contributingSchema, factor);
+// }
+
+// /**
+//  * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
+//  * propria magnitudine
+//  *
+//  */
+// void WM_node::amplify_hierarchical(std::string schemaInstance, double factor) {
+//     if(this->contribution[schemaInstance] == NULL)
+//         this->contribution[schemaInstance] = new double(factor);
+//     else
+//         *(this->contribution[schemaInstance]) += factor;
+
+//     std::cout<< "amplify "<< schemaInstance << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[schemaInstance]) << ")\n";
+
+//     //for (int i = 0; i < (this->son).size(); i++)
+//     //    (this->son[i])->amplify_hierarchical( this->instance, 0 );
+// }
 
 /**
  * cerca ed amplifica tutti i nodi che hanno appena raggiunto il goal
@@ -484,7 +511,8 @@ void WM_node::amplifyNodes() {
                 this->goalCount++;
                 //amplifica il sottoalbero in esso radicato
                 //(this->father)->amplify("teleology", TELEOLOGY_EMP);
-                (this->father)->amplify_hierarchical("teleology", TELEOLOGY_EMP);
+                //(this->father)->amplify_hierarchical("teleology", TELEOLOGY_EMP);
+                (this->father)->setContribution("teleology", TELEOLOGY_EMP);
             }//altrimenti (ie. è stato amplificato altre volte)
             else {
                 //consideralo amplificato

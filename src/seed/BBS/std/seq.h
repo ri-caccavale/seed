@@ -24,6 +24,7 @@ protected:
     //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
     static std::string behavior_name;
     static bool registered;
+    int sequence_step;
 
     std::vector<std::string> task_list;
     std::vector<std::string> seq_goal_list;
