@@ -106,19 +106,28 @@ schema(compete(_,string,X,_), [], [], [color(X)] ).
 
 
 % test for SEED competition and ROS2 interface with act (self-solving) behaviors
-schema(seed\semaphore\ros2, [
-	[semaphore\ros2\task,0,["TRUE"]] ],
+schema(ros2\semaphore, [
+	[ros2\semaphore\green\for\5,0,["TRUE"]],
+	[ros2\semaphore\yellow\for\3,0.1,[green.done]],
+	[ros2\semaphore\red\for\5,0,[yellow.done]],
+	[ros2\semaphore\restart,0,[red.done]] ],
+	[],
+	[] ).
+
+schema(ros2\semaphore\COLOR\for\SECONDS, [
+	[timer(COLOR.done,1.0,SECONDS),0,["TRUE"]],
+	[rosAct(COLOR,semaphore,semaphore/out,0.1),0,["TRUE"]] ],
+	[COLOR.done],
+	[] ).
+
+schema(ros2\semaphore\restart, [
+	[timer(green.done,0.0,0.1),0,["TRUE"]],
+	[timer(yellow.done,0.0,0.1),0,[-green.done]],
+	[timer(red.done,0.0,0.1),0,[-yellow.done]] ],
 	[],
 	[] ).
 	
-schema(semaphore\ros2\task, [
-	[rosAct(yellow,seed.semaphore,seed_test/winner,0.1),0,["TRUE"]],
-	[rosAct(green,seed.semaphore,seed_test/winner,0.1),0.1,[semaphore.green]],
-	[rosAct(red,seed.semaphore,seed_test/winner,0.1),0.1,[semaphore.red]] ],
-	[],
-	[semaphore] ).
-	
-schema(rosAct(X,_,_,_), [], [], [color(X)] ).
+%schema(rosAct(X,_,_,_), [], [], [color(X)] ).
 % --
 
 
@@ -172,6 +181,9 @@ schema(set(_,_), [], [], [] ).
 schema(get(_,_,_), [], [], [] ).
 %get(X,T): get the WM variable X of type T only once
 schema(get(_,_), [], [], [] ).
+
+%timer(X,V,W): set the WM variable X to a value V after W seconds (waiting time)
+schema(timer(_,_,_), [], [], [] ).
 
 %compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
 schema(compete(_,_,_,_), [], [], [] ).

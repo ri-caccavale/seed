@@ -90,7 +90,9 @@ some default nodes will be loaded and expanded in the SEED working menmory.
 
 To check the list of loaded nodes you can type the `listing` command into the shell.
 
-To start the QT5 GUI you can type `gui` into the shell.
+To start the QT5 GUI you can type `gui` into the shell. 
+
+To start the ROS2 semaphore test type `ros2 semaphore` into the shell (demo output is available in the `/semaphore/out` topic).
 
 
 
@@ -120,6 +122,8 @@ some default nodes will be loaded and expanded in the SEED working menmory.
 To check the list of loaded nodes you can type the `listing` command into the shell.
 
 To start the QT5 GUI you can type `gui` into the shell.
+
+
 
 
 ## Creating your SEED application

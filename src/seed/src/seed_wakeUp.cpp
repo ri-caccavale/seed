@@ -68,6 +68,8 @@ bool wakeUp(std::string behavior, std::string instance){
         obj=new SetBehavior(instance);
     else if(behavior=="get")
         obj=new GetBehavior(instance);
+    else if(behavior=="timer")
+        obj=new TimerBehavior(instance);
     else if(behavior=="compete")
         obj=new CompeteBehavior(instance);
     else if(behavior=="solve")

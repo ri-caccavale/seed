@@ -13,6 +13,9 @@
 
 	REMIND: further testing is needed!
 
+3- timer behavior added to allow setting of variable after a period (used in ros2 
+	semaphore demo).
+
 
 #####     #####     SEED version 7.1    #####     #####
 
