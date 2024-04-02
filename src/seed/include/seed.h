@@ -959,6 +959,72 @@ public:
         pthread_mutex_unlock(&memMutex);
     }
 
+    /** user-friendly WM function used to retrieve all nodes associated to this
+     *   behavior (having the same instance)
+     *
+     * @return: list of pointers to the associate WM nodes.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline std::vector<WM_node *> wm_get_associated_nodes(){
+        return WM->getNodesByInstance(this->getInstance());
+    }
+
+    /** user-friendly WM function used to remove all nodes associated to this
+     *   behavior. Since all nodes are removed, this behavior is also exited
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline void wm_remove_associated_nodes(){
+        std::vector<WM_node *> my_nodes = WM->getNodesByInstance(this->getInstance());
+        for(size_t i=0; i<my_nodes.size(); i++)
+            remove(my_nodes[i]);
+    }
+
+    /** user-friendly WM function used to retrieve children from the associated nodes.
+     *   Since all associated nodes should theoretically have the same list of children, 
+     *   only the list from the first one is returned
+     *
+     * @return: list of pointers to the child WM nodes.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline std::vector<WM_node *> wm_get_child_nodes(){
+        std::vector<WM_node *> my_nodes = WM->getNodesByInstance(this->getInstance());
+        if(my_nodes.size() > 0)
+            return my_nodes[0]->son;
+        return std::vector<WM_node *>();
+    }
+
+    /** user-friendly WM function used to add new children to the associated nodes.
+     *
+     * @param child_instance: instance of the node to add as child of this node.
+     *
+     * @return: list of pointers to the newly created WM nodes.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline std::vector<WM_node *> wm_add_child_node(std::string child_instance){
+        std::vector<WM_node *> new_nodes;
+        std::vector<WM_node *> my_nodes = WM->getNodesByInstance(this->getInstance());
+        for(size_t i=0; i< my_nodes.size(); i++)
+            new_nodes.push_back(my_nodes[i]->addSon(child_instance));
+        return new_nodes;
+    }
+
+    /** user-friendly WM function used to nemove children from the associated nodes.
+     *
+     * @param child_instance: instance of the child node to remove.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline void wm_remove_child_node(std::string child_instance){
+        std::vector<WM_node *> possible_children = WM->getNodesByInstance(child_instance);
+        for(size_t i=0; i< possible_children.size(); i++)
+            if(possible_children[i]->father->instance == this->getInstance())
+                remove(possible_children[i]);
+    }
+
     // safely get the args of this behavior
     //  set warning to false to avoid online warnings for on existing arguments 
     inline std::string arg(int i, bool warning=true){

@@ -16,6 +16,8 @@
 3- timer behavior added to allow setting of variable after a period (used in ros2 
 	semaphore demo).
 
+4- simplified wm_* functions added to Behavior class to facilitate WM access.
+
 
 #####     #####     SEED version 7.1    #####     #####
 
