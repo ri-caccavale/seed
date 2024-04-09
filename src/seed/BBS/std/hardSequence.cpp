@@ -77,9 +77,9 @@ void HardSequenceBehavior::start(){
     wm_lock();
     std::vector<WM_node *> new_child = wm_add_child_node(task_list[sequence_step]);
     std::cout<<ansi::cyan<<arg(0)<<":\n\t new node running: "<<task_list[sequence_step]<<ansi::end<<std::endl;
-    if(new_child[0]->goal.size() == 0){
-        std::cout<<ansi::yellow<<"\t WARNING, node "<<task_list[sequence_step]<<" has no goal, sequence stops on it"<<ansi::end<<std::endl;
-    }
+    //if(new_child[0]->goal.size() == 0){
+    //    std::cout<<ansi::yellow<<"\t WARNING, node "<<task_list[sequence_step]<<" has no goal, sequence stops on it"<<ansi::end<<std::endl;
+    //}
     wm_unlock();
 }
 
@@ -155,9 +155,9 @@ void HardSequenceBehavior::motorSchema(){
             //remember the next node of the sequence
             std::vector<WM_node *> new_child = wm_add_child_node(task_list[sequence_step]);
             std::cout<<ansi::cyan<<"\t new node running: "<<task_list[sequence_step]<<ansi::end<<std::endl;
-            if(new_child[0]->goal.size() == 0){
-                std::cout<<ansi::yellow<<"\t WARNING, node "<<task_list[sequence_step]<<" has no goal, sequence stops on it"<<ansi::end<<std::endl;
-            }
+            //if(new_child[0]->goal.size() == 0){
+            //    std::cout<<ansi::yellow<<"\t WARNING, node "<<task_list[sequence_step]<<" has no goal, sequence stops on it"<<ansi::end<<std::endl;
+            //}
         }
     }
     wm_unlock();
