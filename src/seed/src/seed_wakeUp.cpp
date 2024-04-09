@@ -14,6 +14,9 @@
 #include "std/wmv_behaviors.h"
 #include "std/ros_behaviors.h"
 #include "std/test.h"
+
+#include "std/softSequence.h"
+#include "std/hardSequence.h"
 //---
 
 //---include show behavior

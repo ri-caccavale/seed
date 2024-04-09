@@ -68,21 +68,33 @@ schema(alive, [
 
 %Example of a SOFT sequential behavior
 % seq(SEQ_NAME): sequential behavior used to implement soft sequence in SEED
-schema(seq(dummy), [
-	[dummy(1),0,[dummy(1).rel]],
-	[dummy(2),0,[dummy(2).rel]],
-	[dummy(3),0,[dummy(3).rel]] ],
+schema(soft\sequence, [
+	[softSequence([dummy(1),dummy(2),dummy(3)]),0,["TRUE"]] ],
 	[],
 	[] ).
 
+% DEPRECATED VERSION
+%schema(seq(dummy), [
+%	[dummy(1),0,[dummy(1).rel]],
+%	[dummy(2),0,[dummy(2).rel]],
+%	[dummy(3),0,[dummy(3).rel]] ],
+%	[],
+%	[] ).
+
 %Example of a HARD sequential behavior (HERE BACKTRACKING IS IMPOSSIBLE)
 % $ operator is used to implement hard sequence in SEED
-schema(hardSeq, $[
-	[dummy(1),0,[dummy(1).rel]],
-	[dummy(2),0,[dummy(2).rel]],
-	[dummy(3),0,[dummy(3).rel]] ],
+schema(hard\sequence, [
+	[hardSequence([dummy(1),dummy(2),dummy(3)]),0,["TRUE"]] ],
 	[],
 	[] ).
+
+% DEPRECATED VERSION
+%schema(hardSeq, $[
+%	[dummy(1),0,[dummy(1).rel]],
+%	[dummy(2),0,[dummy(2).rel]],
+%	[dummy(3),0,[dummy(3).rel]] ],
+%	[],
+%	[] ).
 
 %add q to kill SEED
 schema( q, [[forget(alive),0, ["TRUE"]]], [], [] ).
@@ -209,8 +221,11 @@ schema(rosAct(_,_,_), [], [], [] ).
 %state(V,R): set to TRUE the value of a variable V and communicate it through the topic R
 schema(rosState(_,_), [], [], [] ).
 
-%seq(TASK_LIST): sequential behavior used to implement soft sequence in SEED
-%schema(seq(_), [], [], [] ).
+%hardSequence(TASK_LIST): sequential behavior used to implement HARD sequence in SEED
+schema(hardSequence(T), [], [hardSequence(T).done], [] ).
+
+%softSequence(TASK_LIST): sequential behavior used to implement SOFT sequence in SEED
+schema(softSequence(T), [], [softSequence(T).done], [] ).
 
 %dummy(X): dummy behavior, this does nothing, just used for testing
 schema(dummy(X), [], [dummy(X).goal], [] ).

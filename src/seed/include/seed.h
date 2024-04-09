@@ -982,18 +982,20 @@ public:
     }
 
     /** user-friendly WM function used to retrieve children from the associated nodes.
-     *   Since all associated nodes should theoretically have the same list of children, 
-     *   only the list from the first one is returned
+     *   Since multiple associated nodes may be available, this function will return
+     *   a matrix of nodes (associated x children)
      *
      * @return: list of pointers to the child WM nodes.
      *
      * NOTE: this function need WM to be locked!
     */
-    inline std::vector<WM_node *> wm_get_child_nodes(){
+    inline std::vector<std::vector<WM_node *>> wm_get_child_nodes(){
+        std::vector<std::vector<WM_node *>> children;
         std::vector<WM_node *> my_nodes = WM->getNodesByInstance(this->getInstance());
-        if(my_nodes.size() > 0)
-            return my_nodes[0]->son;
-        return std::vector<WM_node *>();
+        for(size_t i=0; i< my_nodes.size(); i++){
+            children.push_back(my_nodes[i]->son);
+        }
+        return children;
     }
 
     /** user-friendly WM function used to add new children to the associated nodes.
