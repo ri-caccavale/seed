@@ -34,7 +34,7 @@ public:
         {
             return "int";
         }
-        else if (strVal == "TRUE" || strVal == "FALSE")
+        else if (strVal == "TRUE" || strVal == "FALSE" || strVal == "true" || strVal == "false")
         {
             return "bool";
         }
@@ -45,7 +45,7 @@ public:
     {
         if (rate == 0){
             //remove(WM->getNodesByInstance(this->getInstance())[0]);
-            wmv_set<double>(this->getInstance() + ".done", 1);
+            wmv_set<bool>(this->getInstance() + ".done", true);
         }
         else
             setRtm(rate);
@@ -104,7 +104,7 @@ public:
         }
         else if (vartype == "bool")
         {
-            wmv_set<bool>(varname, varvalue == "TRUE" ? true : false);
+            wmv_set<bool>(varname, (varvalue == "TRUE" || varvalue == "true") ? true : false);
         }
         else
         {
@@ -137,7 +137,7 @@ public:
         {
             wmv_set<std::string>(varname, varvalue);
         }
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         pthread_mutex_unlock(&memMutex);
     }
 };
@@ -183,7 +183,7 @@ public:
     {
         pthread_mutex_lock(&memMutex);
 
-        if(wmv_get<double>(this->getInstance() + ".done") != 1){
+        if(!wmv_get<bool>(this->getInstance() + ".done")){
 
             std::cout<<ansi::blue<<"GET "<<varname<<":"<<std::endl;
 
@@ -217,7 +217,7 @@ public:
     void exit()
     {
         pthread_mutex_lock(&memMutex);
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         pthread_mutex_unlock(&memMutex);
     }
 
@@ -299,7 +299,7 @@ public:
             }
             else if (vartype == "bool")
             {
-                wmv_set<bool>(varname, varvalue == "TRUE" ? true : false);
+                wmv_set<bool>(varname, (varvalue == "TRUE" || varvalue == "true") ? true : false);
             }
             else
             {
@@ -335,7 +335,7 @@ public:
         {
             wmv_set<std::string>(varname, varvalue);
         }
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         wm_unlock();
     }
 
@@ -396,7 +396,7 @@ public:
         }
         else if (vartype == "bool")
         {
-            wmv_compete<bool>(varowner, varname, varvalue == "TRUE" ? true : false);
+            wmv_compete<bool>(varowner, varname, (varvalue == "TRUE" || varvalue == "true") ? true : false);
         }
         else
         {
@@ -421,7 +421,7 @@ public:
     void exit()
     {
         pthread_mutex_lock(&memMutex);
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         pthread_mutex_unlock(&memMutex);
     }
 
@@ -477,7 +477,7 @@ public:
     {
         pthread_mutex_lock(&memMutex);
 
-        if(wmv_get<double>(this->getInstance() + ".done") != 1){
+        if(!wmv_get<bool>(this->getInstance() + ".done")){
 
             std::cout<<ansi::blue<<"SOLVE "<<varname<<" competition solved:"<<std::endl;
 
@@ -512,7 +512,7 @@ public:
     void exit()
     {
         pthread_mutex_lock(&memMutex);
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         pthread_mutex_unlock(&memMutex);
     }
 

@@ -298,53 +298,98 @@ double WM_node::emphasis(bool check) {
     return finalEmph;
 }
 
+//ADDED on SEED 8.0
+/** function evaluating if a formula is satisfied (for releaser and goal checking).
+    *
+    * @param formula the formula to be evaluated 
+    *
+    * @return TRUE if the formula is satisfied
+    */
+/*
+// DOUBLE VERSION!
+bool WM_node::eval(std::string formula){
+    double var;
+    char neg;
+    bool satisfied = true;
+    std::string app;
+
+    var = WMV.get<double>(formula);
+    //if formula is not a negation but it is false in WM
+    if (formula[0] != '-' && var == 0)
+        //then the formula is not satisfied
+        satisfied = false;
+    //otherwise, if formula is a negation
+    else if (formula[0] == '-') {
+        //discard the negation symbol (-) from it
+        std::stringstream ss(formula);
+        ss >> neg>>app;
+        var = WMV.get<double>(app);
+        //if it is true in the WM
+        if (var == 1)
+            //then the formula is not satisfied
+            satisfied = false;
+    }
+    return satisfied;
+}
+*/
+// BOOL VERSION 
+bool WM_node::eval(std::string formula){
+    bool var;
+    char neg;
+    bool satisfied = true;
+    std::string app;
+
+    var = WMV.get<bool>(formula);
+    //if formula is not a negation but it is false in WM
+    if (formula[0] != '-' && !var)
+        //then the formula is not satisfied
+        satisfied = false;
+    //otherwise, if formula is a negation
+    else if (formula[0] == '-') {
+        //discard the negation symbol (-) from it
+        std::stringstream ss(formula);
+        ss >> neg>>app;
+        var = WMV.get<bool>(app);
+        //if it is true in the WM
+        if (var)
+            //then the formula is not satisfied
+            satisfied = false;
+    }
+    return satisfied;
+}
+
+//MODIFIED on SEED 8.0 to use "eval" function
 /** funzione di controllo del goal
  *
  * @return TRUE se il goal del nodo è vero
  */
 bool WM_node::goalStatus() {
     int i = 0;
-    double var;
-    char c;
     bool isTrue = true;
-    std::string app;
     //std::cout<<this->instance<<" GOAL:"<<std::endl;
-    //se il nodo non è teleologico il goal è sempre falso
+    //if the node is theleological (has no goal), the goal is always false
+    //  (the node is never accomplished)
     if (!this->teleological) return false;
     //mentre il vettore non è finito ed il goal è vero
+    //while the goal is true
     while ( (size_t)i < goal.size() && isTrue ) {
-        var = WMV.get<double>(goal[i]);
-        //std::cout<<"\t"<<goal[i];
-        //se l'iesimo elemento non è negato
-        if (goal[i][0] != '-' &&
-                //ed e falso nella memoria allora il goal è falso
-                var == 0) isTrue = false;
-            //altrimenti se è negato
-        else if (goal[i][0] == '-') {
-            //apri uno stream
-            std::stringstream ss(goal[i]);
-            //scarta il not (ie. il simbolo -)
-            ss >> c>>app;
-            var = WMV.get<double>(app);
-            //se nella memoria è vero allora il goal è falso
-            if (var == 1) isTrue = false;
-        }
+        //check if the element of the goal is true
+        isTrue = eval(goal[i]);
         i++;
         //std::cout<<": "<<isTrue<<std::endl;
     }
     //std::cout<<"\t\t RESULT: "<<isTrue<<std::endl;
-    //ritorna lo stato del goal
+    //return the status of the goal
     return isTrue;
 }
 
+//MODIFIED on SEED 8.0 to use "eval" function
 /** funzione di controllo del releaser per il singolo nodo
  *
  * @return TRUE se il releaser del nodo è vero
  */
 bool WM_node::releaserStatus() {
     int i = 0;
-    double var;
-    char c;
     bool isTrue = true;
     
     //sequence checking (added 5/6/2020 in seed 3.0)
@@ -353,27 +398,13 @@ bool WM_node::releaserStatus() {
         //the node is not released
         return false;
     
-    std::string app;
-    //mentre il vettore non è finito ed il releaser è vero
+    //while the releaser is true
     while ( (size_t)i < releaser.size() && isTrue ) {
-        var = WMV.get<double>(releaser[i]);
-        //se l'iesimo elemento non è negato
-        if (releaser[i][0] != '-' &&
-                //ed e falso nella memoria allora il releaser è falso
-                var == 0) isTrue = false;
-            //altrimenti se è negato
-        else if (releaser[i][0] == '-') {
-            //apri uno stream
-            std::stringstream ss(releaser[i]);
-            //scarta il not (ie. il simbolo -)
-            ss >> c>>app;
-            var = WMV.get<double>(app);
-            //se nella memoria è vero allora il releaser è falso
-            if (var == 1) isTrue = false;
-        }
+        //check the element of the releaser
+        isTrue = eval(releaser[i]);
         i++;
     }
-    //ritorna lo stato del releaser
+    //return the status of the releaser
     return isTrue;
 }
 

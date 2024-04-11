@@ -220,8 +220,8 @@ private slots:
             ti->setText( QString::fromStdString(selected_node->releaser[i]) );
             ti->setToolTip( ti->text() );
             
-            if( (selected_node->releaser[i].at(0) != '-' && WMV.get<double>(selected_node->releaser[i]) != 1) ||
-                (selected_node->releaser[i].at(0) == '-' && WMV.get<double>(selected_node->releaser[i]) == 1) )
+            if( (selected_node->releaser[i].at(0) != '-' && !WMV.get<bool>(selected_node->releaser[i])) ||
+                (selected_node->releaser[i].at(0) == '-' && WMV.get<bool>(selected_node->releaser[i])) )
                 ti->setForeground(QBrush(QColor(255, 0, 0)));
             else
                 ti->setForeground(QBrush(QColor(0, 255, 0)));  
@@ -235,8 +235,8 @@ private slots:
             ti->setText( QString::fromStdString(selected_node->goal[i]) );
             ti->setToolTip( ti->text() );
             
-            if( !(selected_node->goal[i].at(0) != '-' && WMV.get<double>(selected_node->goal[i]) != 1) &&
-                !(selected_node->goal[i].at(0) == '-' && WMV.get<double>(selected_node->goal[i]) == 1) )
+            if( !(selected_node->goal[i].at(0) != '-' && !WMV.get<bool>(selected_node->goal[i])) &&
+                !(selected_node->goal[i].at(0) == '-' && WMV.get<bool>(selected_node->goal[i])) )
                 ti->setForeground(QBrush(QColor(0, 0, 255)));
             
             behaviorTable->setItem(1, i, ti);
@@ -572,8 +572,8 @@ private:
         //for each element of the releaser
         for(size_t i=0; i<node->releaser.size(); i++){
             //if the element is false plot it as red
-            if( (node->releaser[i].at(0) != '-' && WMV.get<double>(node->releaser[i]) != 1) ||
-                (node->releaser[i].at(0) == '-' && WMV.get<double>(node->releaser[i]) == 1) ){
+            if( (node->releaser[i].at(0) != '-' && !WMV.get<bool>(node->releaser[i])) ||
+                (node->releaser[i].at(0) == '-' && WMV.get<bool>(node->releaser[i])) ){
                 nodeReleased = false;
                 //ss<<"<font color=\"red\">"<<node->releaser[i]<<"</font>"; //html not enabled in qtree
                 ss<<"~"<<node->releaser[i];
@@ -624,8 +624,8 @@ private:
             }
 
             //if the element is false plot it as black
-            if( (node->goal[i].at(0) != '-' && WMV.get<double>(goal_str) != 1) ||
-                (node->goal[i].at(0) == '-' && WMV.get<double>(goal_str) == 1) ){
+            if( (node->goal[i].at(0) != '-' && !WMV.get<bool>(goal_str)) ||
+                (node->goal[i].at(0) == '-' && WMV.get<bool>(goal_str)) ){
                 //ss<<"<font color=\"black\">"<<node->releaser[i]<<"</font>"; //html not enabled in qtree
                 ss<<"~"<<node->goal[i];
                 nodeGoal = false;

@@ -145,10 +145,10 @@ void HardSequenceBehavior::motorSchema(){
         //go to the next step of the sequence
         sequence_step++;
         //if no more tasks are available
-        if(sequence_step>=task_list.size()){
+        if(((size_t)sequence_step)>=task_list.size()){
             //the sequence is accomplished
             std::cout<<ansi::cyan<<"\t sequence accomplished!"<<ansi::end<<std::endl;
-            wmv_set<double>(this->getInstance()+".done",1.0);
+            wmv_set<bool>(this->getInstance()+".done",true);
         }
         //otherwise
         else{
@@ -170,7 +170,7 @@ void HardSequenceBehavior::exit(){
     std::cout<<arg(0)<<": exit() executed "<<std::endl;
 
     wm_lock();
-    wmv_set<double>(this->getInstance()+".done",0.0);
+    wmv_set<bool>(this->getInstance()+".done",false);
     wm_unlock();
 }
 

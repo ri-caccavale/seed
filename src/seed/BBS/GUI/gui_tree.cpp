@@ -37,8 +37,8 @@ bool Node::releaser2qstring(WM_node *node, QString *qs){
             qstr.replace(0,1,QChar(0x00AC));
         
         //if the element is false plot it as red
-        if( (node->releaser[i].at(0) != '-' && WMV.get<double>(node->releaser[i]) != 1) ||
-            (node->releaser[i].at(0) == '-' && WMV.get<double>(node->releaser[i]) == 1) ){
+        if( (node->releaser[i].at(0) != '-' && !WMV.get<bool>(node->releaser[i])) ||
+            (node->releaser[i].at(0) == '-' && WMV.get<bool>(node->releaser[i])) ){
             nodeReleased = false;
             //ss<<"<font color=\"red\">"<<node->releaser[i]<<"</font>"; //html not enabled in qtree
             //ss<<"<u>"<<node->releaser[i]<<"</u>"; //html not enabled in qtree
@@ -96,8 +96,8 @@ bool Node::goal2qstring(WM_node *node, QString *qs){
 
 
         //if the element is false plot it as black
-        if( (node->goal[i].at(0) != '-' && WMV.get<double>(goal_str) != 1) ||
-            (node->goal[i].at(0) == '-' && WMV.get<double>(goal_str) == 1) ){
+        if( (node->goal[i].at(0) != '-' && !WMV.get<bool>(goal_str)) ||
+            (node->goal[i].at(0) == '-' && WMV.get<bool>(goal_str)) ){
             //ss<<"<font color=\"black\">"<<node->releaser[i]<<"</font>"; //html not enabled in qtree
             //ss<<"~"<<node->goal[i];
             nodeGoal = false;

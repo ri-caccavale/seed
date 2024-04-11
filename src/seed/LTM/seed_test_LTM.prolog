@@ -3,6 +3,7 @@
 
 %this is to allow natural language commands to be used as tasks!
 :-op(550,xfy,\).
+:-op(550,xfy,...).
 
 %SWI-prolog: in SWI the '.' operator is already used and constrained to take "dict" arguments 
 %		..we have to replace it!
@@ -66,6 +67,11 @@ schema(alive, [
 	
 %% ABSTRACT SCHEMATA
 
+schema(rel...X, [
+	[dummy(X),0,[val1(X)-val2(X)>=1.0,bool1(X)=\=true]] ],
+	[],
+	[] ).
+
 %Example of a SOFT sequential behavior
 % seq(SEQ_NAME): sequential behavior used to implement soft sequence in SEED
 schema(soft\sequence, [
@@ -127,15 +133,15 @@ schema(ros2\semaphore, [
 	[] ).
 
 schema(ros2\semaphore\COLOR\for\SECONDS, [
-	[timer(COLOR.done,1.0,SECONDS),0,["TRUE"]],
+	[timer(COLOR.done,true,SECONDS),0,["TRUE"]],
 	[rosAct(COLOR,semaphore,semaphore/out,0.1),0,["TRUE"]] ],
 	[COLOR.done],
 	[] ).
 
 schema(ros2\semaphore\restart, [
-	[timer(green.done,0.0,0.1),0,["TRUE"]],
-	[timer(yellow.done,0.0,0.1),0,[-green.done]],
-	[timer(red.done,0.0,0.1),0,[-yellow.done]] ],
+	[timer(green.done,false,0.1),0,["TRUE"]],
+	[timer(yellow.done,false,0.1),0,[-green.done]],
+	[timer(red.done,false,0.1),0,[-yellow.done]] ],
 	[],
 	[] ).
 	

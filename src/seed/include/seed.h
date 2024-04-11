@@ -642,6 +642,15 @@ public:
      */
     double emphasis(bool check = true);
 
+    //ADDED on SEED 8.0
+    /** function evaluating if a formula is satisfied (for releaser and goal checking).
+     *
+     * @param formula the formula to be evaluated 
+     *
+     * @return TRUE if the formula is satisfied
+     */
+    bool eval(std::string formula);
+
     /** function controlling the goal for that node
      *
      * @return TRUE if the goal of this node is satisfied

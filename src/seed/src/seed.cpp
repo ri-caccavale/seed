@@ -128,26 +128,26 @@ void printWM (WM_node *node){
                 <<WM->getInstanceEmphasis(node->son[i]->instance);
         //copia esatta della funzione
         size_t j = 0;
-        double var;
+        bool var;
         char c;
         bool isTrue = true;
         std::string app;
         //mentre il vettore non è finito ed il releaser è vero
         while (j < node->son[i]->releaser.size() && isTrue) {
-            var = WMV.get<double>(node->son[i]->releaser[j]);
+            var = WMV.get<bool>(node->son[i]->releaser[j]);
             //se l'iesimo elemento non è negato
             if (node->son[i]->releaser[j][0] != '-' &&
                     //ed e falso nella memoria allora il releaser è falso
-                    var == 0) isTrue = false;
+                    !var) isTrue = false;
                 //altrimenti se è negato
             else if (node->son[i]->releaser[j][0] == '-') {
                 //apri uno stream
                 std::stringstream ss(node->son[i]->releaser[j]);
                 //scarta il not (ie. il simbolo -)
                 ss >> c>>app;
-                var = WMV.get<double>(app);
+                var = WMV.get<bool>(app);
                 //se nella memoria è vero allora il releaser è falso
-                if (var == 1) isTrue = false;
+                if (var) isTrue = false;
             }
 
             if (isTrue)
@@ -490,8 +490,8 @@ int main(int argc, char** argv) {
     signal(SIGSEGV,seed::faultHandler);
     
     pthread_mutex_lock(&seed::memMutex);
-    seed::WMV.set<double>("seed", "TRUE",1);
-    seed::WMV.set<double>("seed", "FALSE",0);
+    seed::WMV.set<bool>("seed", "TRUE",true);
+    seed::WMV.set<bool>("seed", "FALSE",false);
     
     seed::WMV.set<bool>("seed", "joyStream",false); //this disables learning until joy is on
     pthread_mutex_unlock(&seed::memMutex);

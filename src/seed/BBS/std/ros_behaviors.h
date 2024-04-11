@@ -132,12 +132,12 @@ public:
             char c;
             std::stringstream ss(ros_state);
             ss >> c>>ros_state;
-            wmv_set<double>(ros_state,0.0);
+            wmv_set<bool>(ros_state,false);
         }
         else{
-            wmv_set<double>(ros_state,1.0);
+            wmv_set<bool>(ros_state,true);
         }
-        std::cout<<ansi::cyan<<"\t "<<ros_state<<": "<<wmv_get<double>(ros_state)<<ansi::end<<std::endl;
+        std::cout<<ansi::cyan<<"\t "<<ros_state<<": "<<wmv_get<bool>(ros_state)<<ansi::end<<std::endl;
     }
 
     void ros_regulation_callback(const std_msgs::msg::String::SharedPtr msg){
@@ -348,7 +348,7 @@ public:
     void exit()
     {
         pthread_mutex_lock(&memMutex);
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         pthread_mutex_unlock(&memMutex);
     }
 
@@ -503,7 +503,7 @@ public:
     {
         pthread_mutex_lock(&memMutex);
         wmv_withdraw<std::string>(varname);
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         pthread_mutex_unlock(&memMutex);
     }
 
@@ -604,21 +604,21 @@ public:
 
             if(rules[i].type == "->" && rules[i].op == ">"){
                 if(rules[i].value > results[i].v)
-                    wmv_set<double>(rules[i].target,1.0);
+                    wmv_set<bool>(rules[i].target,true);
                 else
-                    wmv_set<double>(rules[i].target,0.0);
+                    wmv_set<bool>(rules[i].target,false);
             }
             else if(rules[i].type == "->" && rules[i].op == "<"){
                 if(rules[i].value < results[i].v)
-                    wmv_set<double>(rules[i].target,1.0);
+                    wmv_set<bool>(rules[i].target,true);
                 else
-                    wmv_set<double>(rules[i].target,0.0);
+                    wmv_set<bool>(rules[i].target,false);
             }
             else if(rules[i].type == "->" && rules[i].function == "exists"){
                 if(rules[i].value > 0.5)
-                    wmv_set<double>(rules[i].target,1.0);
+                    wmv_set<bool>(rules[i].target,true);
                 else
-                    wmv_set<double>(rules[i].target,0.0);
+                    wmv_set<bool>(rules[i].target,false);
             }
             else if(rules[i].type == "~>" && rules[i].op == "*"){
                 //WM->updateContribution(rules[i].target, rules[i].value * results[i].v);
@@ -648,7 +648,7 @@ public:
     void exit()
     {
         pthread_mutex_lock(&memMutex);
-        wmv_set<double>(this->getInstance() + ".done", 0);
+        wmv_set<bool>(this->getInstance() + ".done", false);
         pthread_mutex_unlock(&memMutex);
     }
 protected:

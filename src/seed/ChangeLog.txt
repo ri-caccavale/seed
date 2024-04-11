@@ -10,6 +10,13 @@
 
 	TODO: both sequential mechanisms have to be tested!
 
+2- state variables type changed from DOUBLE to BOOL:
+	now state variables (i.e., variables from releasers and goals) are bool by
+	default.
+	
+	WARNING: This is an important change as double state variables are not 
+	working anymore.
+
 #####     #####     SEED version 7.2    #####     #####
 
 1- SOFT SEQUENCE introduced through the "seq" schema:
