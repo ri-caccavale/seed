@@ -299,7 +299,7 @@ double WM_node::emphasis(bool check) {
 }
 
 //ADDED on SEED 8.0
-/** function evaluating if a formula is satisfied (for releaser and goal checking).
+/** function evaluating if an atomic formula is satisfied (for releaser and goal checking).
     *
     * @param formula the formula to be evaluated 
     *
@@ -332,6 +332,8 @@ bool WM_node::eval(std::string formula){
     return satisfied;
 }
 */
+#if SEED_USE_EVAL_SIMPLE
+#pragma message("SEED: SIMPLE eval function enabled")
 // BOOL VERSION 
 bool WM_node::eval(std::string formula){
     bool var;
@@ -357,6 +359,117 @@ bool WM_node::eval(std::string formula){
     }
     return satisfied;
 }
+#else
+#pragma message("SEED: EXTENDED eval function enabled")
+// BOOL and EXTENDED VERSION 
+//  NOTE: with respect to the BOOL-simple this function allows usage of
+//      mathematical relations (==,>=,<=,<,>) between variables and constants,
+//      on the other hand, it seems 5-10 times slower! 
+bool WM_node::eval(std::string formula){
+    bool negation = false;
+    char n_sym;
+    bool satisfied = true;
+    std::string clear_formula, l_term, r_term;
+    double l_val, r_val;
+    std::stringstream ss;
+    size_t pos = 0;
+
+    //if the first char of the formula is a not (-)
+    if(formula[0] == '-'){
+        //the formula is a negation
+        negation = true;
+        //remove the negation symbol from the formula
+        ss.str(formula);
+        ss >> n_sym >> clear_formula;
+    }
+    //oth.
+    else{
+        //the formula is not changed
+        clear_formula = formula;
+    }
+
+    //check for possible relations
+    //  NOTE: only simple numerical relations are considered!
+    if( (pos = clear_formula.find("==")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+2,clear_formula.length());
+
+        //if( isdigit(l_term[0]) )
+        //    l_val = ston(l_term);
+        //else
+        //    l_val = WMV.get<double>(l_term);
+        //
+        //if( isdigit(r_term[0]) )
+        //    r_val = ston(r_term);
+        //else
+        //    r_val = WMV.get<double>(r_term);
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val == r_val) );
+
+    }
+    else if( (pos = clear_formula.find(">=")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+2,clear_formula.length());
+        //std::cout<<"is a <= between: ["<<l_term<<"] and ["<<r_term<<"]"<<std::endl;
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val >= r_val) );
+        //std::cout<<"values are: ["<<l_val<<"] and ["<<r_val<<"], result is: "<<satisfied<<std::endl;
+    }
+    else if( (pos = clear_formula.find("<=")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+2,clear_formula.length());
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val <= r_val) );
+    }
+    else if( (pos = clear_formula.find(">")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+1,clear_formula.length());
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val > r_val) );
+    }
+    else if( (pos = clear_formula.find("<")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+1,clear_formula.length());
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val < r_val) );
+    }
+    else{
+        //formula is not a relation, return the result (XOR with negation var)
+        satisfied = ( negation != WMV.get<bool>(clear_formula) );
+    }
+
+    return satisfied;
+}
+#endif
 
 //MODIFIED on SEED 8.0 to use "eval" function
 /** funzione di controllo del goal

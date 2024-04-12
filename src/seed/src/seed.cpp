@@ -133,7 +133,9 @@ void printWM (WM_node *node){
         bool isTrue = true;
         std::string app;
         //mentre il vettore non è finito ed il releaser è vero
-        while (j < node->son[i]->releaser.size() && isTrue) {
+        while (j < node->son[i]->releaser.size() ){ //&& isTrue) {
+            isTrue = node->son[i]->eval(node->son[i]->releaser[j]);
+            /*
             var = WMV.get<bool>(node->son[i]->releaser[j]);
             //se l'iesimo elemento non è negato
             if (node->son[i]->releaser[j][0] != '-' &&
@@ -149,6 +151,7 @@ void printWM (WM_node *node){
                 //se nella memoria è vero allora il releaser è falso
                 if (var) isTrue = false;
             }
+            */
 
             if (isTrue)
                 std::cout << "\033[0;32m "<<node->son[i]->releaser[j]<<" \033[0m";

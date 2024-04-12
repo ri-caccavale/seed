@@ -37,6 +37,11 @@
 #include "utils/seed_debug.h"
 #include "utils/seed_time.h"
 
+// added in SEED 8.0 to use simple/extended eval function (exdende used by default)
+#ifndef SEED_USE_EVAL_SIMPLE
+#define SEED_USE_EVAL_SIMPLE 0
+#endif
+
 // THESE ARE OUTDATED SINCE SEED 7.1
 //QUIESCENCE and DEFALT_RTM are dangerous: if those are too high the competition can be affected by noise
 //  on the transintion between not-released and released state of competitors

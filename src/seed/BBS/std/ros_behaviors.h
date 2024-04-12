@@ -1,7 +1,7 @@
 #ifndef ROS_BehaviorS_H
 #define ROS_BehaviorS_H
 
-//by default this variable is true
+//by default this variable is false
 #ifndef SEED_INTERFACES
 #define SEED_INTERFACES 0
 #endif

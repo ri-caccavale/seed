@@ -26,11 +26,11 @@ public:
     //}
     std::string getStringType(std::string strVal)
     {
-        if (isdigit(strVal[0]) && strVal.find(".") != std::string::npos)
+        if ( (isdigit(strVal[0]) || strVal[0] == '-') && strVal.find(".") != std::string::npos)
         {
             return "double";
         }
-        else if (isdigit(strVal[0]))
+        else if (isdigit(strVal[0]) || strVal[0] == '-')
         {
             return "int";
         }

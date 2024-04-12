@@ -3,7 +3,6 @@
 
 %this is to allow natural language commands to be used as tasks!
 :-op(550,xfy,\).
-:-op(550,xfy,...).
 
 %SWI-prolog: in SWI the '.' operator is already used and constrained to take "dict" arguments 
 %		..we have to replace it!
@@ -67,8 +66,9 @@ schema(alive, [
 	
 %% ABSTRACT SCHEMATA
 
-schema(rel...X, [
-	[dummy(X),0,[val1(X)-val2(X)>=1.0,bool1(X)=\=true]] ],
+% test to check if complex formulas are working)
+schema(rel\X, [
+	[dummy(X),0,[val1(X) >= 1.0, val2(X) < -1.0, bool1(X), val3(X) == val4(X)]] ],
 	[],
 	[] ).
 
