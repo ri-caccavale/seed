@@ -14,6 +14,9 @@
 #include "std/wmv_behaviors.h"
 #include "std/ros_behaviors.h"
 #include "std/test.h"
+
+#include "std/softSequence.h"
+#include "std/hardSequence.h"
 //---
 
 //---include show behavior
@@ -68,6 +71,8 @@ bool wakeUp(std::string behavior, std::string instance){
         obj=new SetBehavior(instance);
     else if(behavior=="get")
         obj=new GetBehavior(instance);
+    else if(behavior=="timer")
+        obj=new TimerBehavior(instance);
     else if(behavior=="compete")
         obj=new CompeteBehavior(instance);
     else if(behavior=="solve")

@@ -66,14 +66,41 @@ schema(alive, [
 	
 %% ABSTRACT SCHEMATA
 
-%Example of a sequential behavior 
-% seq(SEQ_NAME): sequential behavior used to implement soft sequence in SEED
-schema(seq(dummy), [
-	[dummy(1),0,[dummy(1).rel]],
-	[dummy(2),0,[dummy(2).rel]],
-	[dummy(3),0,[dummy(3).rel]] ],
+% test to check if complex formulas are working)
+schema(rel\X, [
+	[dummy(X),0,[val1(X) >= 1.0, val2(X) < -1.0, bool1(X), val3(X) == val4(X)]] ],
 	[],
 	[] ).
+
+%Example of a SOFT sequential behavior
+% seq(SEQ_NAME): sequential behavior used to implement soft sequence in SEED
+schema(soft\sequence, [
+	[softSequence([dummy(1),dummy(2),dummy(3)]),0,["TRUE"]] ],
+	[],
+	[] ).
+
+% DEPRECATED VERSION
+%schema(seq(dummy), [
+%	[dummy(1),0,[dummy(1).rel]],
+%	[dummy(2),0,[dummy(2).rel]],
+%	[dummy(3),0,[dummy(3).rel]] ],
+%	[],
+%	[] ).
+
+%Example of a HARD sequential behavior (HERE BACKTRACKING IS IMPOSSIBLE)
+% $ operator is used to implement hard sequence in SEED
+schema(hard\sequence, [
+	[hardSequence([dummy(1),dummy(2),dummy(3)]),0,["TRUE"]] ],
+	[],
+	[] ).
+
+% DEPRECATED VERSION
+%schema(hardSeq, $[
+%	[dummy(1),0,[dummy(1).rel]],
+%	[dummy(2),0,[dummy(2).rel]],
+%	[dummy(3),0,[dummy(3).rel]] ],
+%	[],
+%	[] ).
 
 %add q to kill SEED
 schema( q, [[forget(alive),0, ["TRUE"]]], [], [] ).
@@ -97,19 +124,28 @@ schema(compete(_,string,X,_), [], [], [color(X)] ).
 
 
 % test for SEED competition and ROS2 interface with act (self-solving) behaviors
-schema(seed\semaphore\ros2, [
-	[semaphore\ros2\task,0,["TRUE"]] ],
+schema(ros2\semaphore, [
+	[ros2\semaphore\green\for\5,0,["TRUE"]],
+	[ros2\semaphore\yellow\for\3,0.1,[green.done]],
+	[ros2\semaphore\red\for\5,0,[yellow.done]],
+	[ros2\semaphore\restart,0,[red.done]] ],
+	[],
+	[] ).
+
+schema(ros2\semaphore\COLOR\for\SECONDS, [
+	[timer(COLOR.done,true,SECONDS),0,["TRUE"]],
+	[rosAct(COLOR,semaphore,semaphore/out,0.1),0,["TRUE"]] ],
+	[COLOR.done],
+	[] ).
+
+schema(ros2\semaphore\restart, [
+	[timer(green.done,false,0.1),0,["TRUE"]],
+	[timer(yellow.done,false,0.1),0,[-green.done]],
+	[timer(red.done,false,0.1),0,[-yellow.done]] ],
 	[],
 	[] ).
 	
-schema(semaphore\ros2\task, [
-	[rosAct(yellow,seed.semaphore,seed_test/winner,0.1),0,["TRUE"]],
-	[rosAct(green,seed.semaphore,seed_test/winner,0.1),0.1,[semaphore.green]],
-	[rosAct(red,seed.semaphore,seed_test/winner,0.1),0.1,[semaphore.red]] ],
-	[],
-	[semaphore] ).
-	
-schema(rosAct(X,_,_,_), [], [], [color(X)] ).
+%schema(rosAct(X,_,_,_), [], [], [color(X)] ).
 % --
 
 
@@ -164,6 +200,9 @@ schema(get(_,_,_), [], [], [] ).
 %get(X,T): get the WM variable X of type T only once
 schema(get(_,_), [], [], [] ).
 
+%timer(X,V,W): set the WM variable X to a value V after W seconds (waiting time)
+schema(timer(_,_,_), [], [], [] ).
+
 %compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
 schema(compete(_,_,_,_), [], [], [] ).
 %compete(X,T,V): compete to write on a variable X of type T the value V only once
@@ -188,8 +227,11 @@ schema(rosAct(_,_,_), [], [], [] ).
 %state(V,R): set to TRUE the value of a variable V and communicate it through the topic R
 schema(rosState(_,_), [], [], [] ).
 
-%seq(TASK_LIST): sequential behavior used to implement soft sequence in SEED
-%schema(seq(_), [], [], [] ).
+%hardSequence(TASK_LIST): sequential behavior used to implement HARD sequence in SEED
+schema(hardSequence(T), [], [hardSequence(T).done], [] ).
+
+%softSequence(TASK_LIST): sequential behavior used to implement SOFT sequence in SEED
+schema(softSequence(T), [], [softSequence(T).done], [] ).
 
 %dummy(X): dummy behavior, this does nothing, just used for testing
 schema(dummy(X), [], [dummy(X).goal], [] ).

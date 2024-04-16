@@ -60,14 +60,14 @@ public:
             p_nodes[0]->addSon(instance_to_remember);
         //rimuovi il mio nodo dalla WM
         //remove((WM->getNodesByInstance(this->getInstance()))[0]);
-        wmv_set<double>(parent_of_instance + ".remember." + instance_to_remember, 1.0);
+        wmv_set<bool>(parent_of_instance + ".remember." + instance_to_remember, true);
         pthread_mutex_unlock(&memMutex);
     }
     void start(){};
     void exit(){
         // clear WMVs
         pthread_mutex_lock(&memMutex);
-        wmv_set<double>(parent_of_instance + ".remember." + instance_to_remember, 0.0);
+        wmv_set<bool>(parent_of_instance + ".remember." + instance_to_remember, false);
         pthread_mutex_unlock(&memMutex);
 
     };

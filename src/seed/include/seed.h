@@ -37,6 +37,11 @@
 #include "utils/seed_debug.h"
 #include "utils/seed_time.h"
 
+// added in SEED 8.0 to use simple/extended eval function (exdende used by default)
+#ifndef SEED_USE_EVAL_SIMPLE
+#define SEED_USE_EVAL_SIMPLE 0
+#endif
+
 // THESE ARE OUTDATED SINCE SEED 7.1
 //QUIESCENCE and DEFALT_RTM are dangerous: if those are too high the competition can be affected by noise
 //  on the transintion between not-released and released state of competitors
@@ -642,6 +647,15 @@ public:
      */
     double emphasis(bool check = true);
 
+    //ADDED on SEED 8.0
+    /** function evaluating if a formula is satisfied (for releaser and goal checking).
+     *
+     * @param formula the formula to be evaluated 
+     *
+     * @return TRUE if the formula is satisfied
+     */
+    bool eval(std::string formula);
+
     /** function controlling the goal for that node
      *
      * @return TRUE if the goal of this node is satisfied
@@ -675,27 +689,44 @@ public:
      */
     bool isReleased(std::string toFind);
 
-    /** function that updates (set emphasis) the contribution of a subtree to a certain value
+    //ADDED on SEED 7.2
+    /** function that updates (set emphasis) the contribution of a node (the subtree will inherit this value)
      *
      * @param contribution_name instance of the schema that is contributing or generic id of a contribution
      * @param contribution_value value of the additional emphasis
      */
-    void updateContribution(std::string contribution_name, double contribution_value);
+    void setContribution(std::string contribution_name, double contribution_value);
 
-    /** function that amplifies (add emphasis) a subtree of a certain factor
+    //ADDED on SEED 7.2
+    /** function that gets the contribution of a node
      *
-     * @param contributingSchema instance of the schema that is contributing
-     * @param factor value of the additional emphasis
+     * @param contribution_name instance of the schema that is contributing or generic id of a contribution
+     * @return value of the contribution as double* (if contribution is not set, NULL is retruned)
      */
-    void amplify(std::string contributingSchema, double factor);
+    double * getContribution(std::string contribution_name);
 
-    /** function that amplifies a subtree of a certain factor, in this case,
-     *  also the hierarchical contributions of sup-nodes is considered
-     *
-     * @param contributingSchema instance of the schema that is contributing
-     * @param factor value of the additional emphasis
-     */
-    void amplify_hierarchical(std::string schemaInstance, double factor);
+    //REMOVED on SEED 7.2
+    // /** function that updates (set emphasis) the contribution of a subtree to a certain value
+    //  *
+    //  * @param contribution_name instance of the schema that is contributing or generic id of a contribution
+    //  * @param contribution_value value of the additional emphasis
+    //  */
+    // void updateContribution(std::string contribution_name, double contribution_value);
+
+    // /** function that amplifies (add emphasis) a subtree of a certain factor
+    //  *
+    //  * @param contributingSchema instance of the schema that is contributing
+    //  * @param factor value of the additional emphasis
+    //  */
+    // void amplify(std::string contributingSchema, double factor);
+
+    // /** function that amplifies a subtree of a certain factor, in this case,
+    //  *  also the hierarchical contributions of sup-nodes is considered
+    //  *
+    //  * @param contributingSchema instance of the schema that is contributing
+    //  * @param factor value of the additional emphasis
+    //  */
+    // void amplify_hierarchical(std::string schemaInstance, double factor);
 
     /** function that searches and amplifies all nodes of the sub-tree that have 
      *  reached their goal
@@ -940,6 +971,74 @@ public:
     // user-friendly WM unlock
     inline void wm_unlock(){
         pthread_mutex_unlock(&memMutex);
+    }
+
+    /** user-friendly WM function used to retrieve all nodes associated to this
+     *   behavior (having the same instance)
+     *
+     * @return: list of pointers to the associate WM nodes.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline std::vector<WM_node *> wm_get_associated_nodes(){
+        return WM->getNodesByInstance(this->getInstance());
+    }
+
+    /** user-friendly WM function used to remove all nodes associated to this
+     *   behavior. Since all nodes are removed, this behavior is also exited
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline void wm_remove_associated_nodes(){
+        std::vector<WM_node *> my_nodes = WM->getNodesByInstance(this->getInstance());
+        for(size_t i=0; i<my_nodes.size(); i++)
+            remove(my_nodes[i]);
+    }
+
+    /** user-friendly WM function used to retrieve children from the associated nodes.
+     *   Since multiple associated nodes may be available, this function will return
+     *   a matrix of nodes (associated x children)
+     *
+     * @return: list of pointers to the child WM nodes.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline std::vector<std::vector<WM_node *>> wm_get_child_nodes(){
+        std::vector<std::vector<WM_node *>> children;
+        std::vector<WM_node *> my_nodes = WM->getNodesByInstance(this->getInstance());
+        for(size_t i=0; i< my_nodes.size(); i++){
+            children.push_back(my_nodes[i]->son);
+        }
+        return children;
+    }
+
+    /** user-friendly WM function used to add new children to the associated nodes.
+     *
+     * @param child_instance: instance of the node to add as child of this node.
+     *
+     * @return: list of pointers to the newly created WM nodes.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline std::vector<WM_node *> wm_add_child_node(std::string child_instance){
+        std::vector<WM_node *> new_nodes;
+        std::vector<WM_node *> my_nodes = WM->getNodesByInstance(this->getInstance());
+        for(size_t i=0; i< my_nodes.size(); i++)
+            new_nodes.push_back(my_nodes[i]->addSon(child_instance));
+        return new_nodes;
+    }
+
+    /** user-friendly WM function used to nemove children from the associated nodes.
+     *
+     * @param child_instance: instance of the child node to remove.
+     *
+     * NOTE: this function need WM to be locked!
+    */
+    inline void wm_remove_child_node(std::string child_instance){
+        std::vector<WM_node *> possible_children = WM->getNodesByInstance(child_instance);
+        for(size_t i=0; i< possible_children.size(); i++)
+            if(possible_children[i]->father->instance == this->getInstance())
+                remove(possible_children[i]);
     }
 
     // safely get the args of this behavior

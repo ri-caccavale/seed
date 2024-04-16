@@ -298,53 +298,211 @@ double WM_node::emphasis(bool check) {
     return finalEmph;
 }
 
+//ADDED on SEED 8.0
+/** function evaluating if an atomic formula is satisfied (for releaser and goal checking).
+    *
+    * @param formula the formula to be evaluated 
+    *
+    * @return TRUE if the formula is satisfied
+    */
+/*
+// DOUBLE VERSION!
+bool WM_node::eval(std::string formula){
+    double var;
+    char neg;
+    bool satisfied = true;
+    std::string app;
+
+    var = WMV.get<double>(formula);
+    //if formula is not a negation but it is false in WM
+    if (formula[0] != '-' && var == 0)
+        //then the formula is not satisfied
+        satisfied = false;
+    //otherwise, if formula is a negation
+    else if (formula[0] == '-') {
+        //discard the negation symbol (-) from it
+        std::stringstream ss(formula);
+        ss >> neg>>app;
+        var = WMV.get<double>(app);
+        //if it is true in the WM
+        if (var == 1)
+            //then the formula is not satisfied
+            satisfied = false;
+    }
+    return satisfied;
+}
+*/
+#if SEED_USE_EVAL_SIMPLE
+#pragma message("SEED: SIMPLE eval function enabled")
+// BOOL VERSION 
+bool WM_node::eval(std::string formula){
+    bool var;
+    char neg;
+    bool satisfied = true;
+    std::string app;
+
+    var = WMV.get<bool>(formula);
+    //if formula is not a negation but it is false in WM
+    if (formula[0] != '-' && !var)
+        //then the formula is not satisfied
+        satisfied = false;
+    //otherwise, if formula is a negation
+    else if (formula[0] == '-') {
+        //discard the negation symbol (-) from it
+        std::stringstream ss(formula);
+        ss >> neg>>app;
+        var = WMV.get<bool>(app);
+        //if it is true in the WM
+        if (var)
+            //then the formula is not satisfied
+            satisfied = false;
+    }
+    return satisfied;
+}
+#else
+#pragma message("SEED: EXTENDED eval function enabled")
+// BOOL and EXTENDED VERSION 
+//  NOTE: with respect to the BOOL-simple this function allows usage of
+//      mathematical relations (==,>=,<=,<,>) between variables and constants,
+//      on the other hand, it seems 5-10 times slower! 
+bool WM_node::eval(std::string formula){
+    bool negation = false;
+    char n_sym;
+    bool satisfied = true;
+    std::string clear_formula, l_term, r_term;
+    double l_val, r_val;
+    std::stringstream ss;
+    size_t pos = 0;
+
+    //if the first char of the formula is a not (-)
+    if(formula[0] == '-'){
+        //the formula is a negation
+        negation = true;
+        //remove the negation symbol from the formula
+        ss.str(formula);
+        ss >> n_sym >> clear_formula;
+    }
+    //oth.
+    else{
+        //the formula is not changed
+        clear_formula = formula;
+    }
+
+    //check for possible relations
+    //  NOTE: only simple numerical relations are considered!
+    if( (pos = clear_formula.find("==")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+2,clear_formula.length());
+
+        //if( isdigit(l_term[0]) )
+        //    l_val = ston(l_term);
+        //else
+        //    l_val = WMV.get<double>(l_term);
+        //
+        //if( isdigit(r_term[0]) )
+        //    r_val = ston(r_term);
+        //else
+        //    r_val = WMV.get<double>(r_term);
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val == r_val) );
+
+    }
+    else if( (pos = clear_formula.find(">=")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+2,clear_formula.length());
+        //std::cout<<"is a <= between: ["<<l_term<<"] and ["<<r_term<<"]"<<std::endl;
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val >= r_val) );
+        //std::cout<<"values are: ["<<l_val<<"] and ["<<r_val<<"], result is: "<<satisfied<<std::endl;
+    }
+    else if( (pos = clear_formula.find("<=")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+2,clear_formula.length());
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val <= r_val) );
+    }
+    else if( (pos = clear_formula.find(">")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+1,clear_formula.length());
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val > r_val) );
+    }
+    else if( (pos = clear_formula.find("<")) != std::string::npos ){
+        //split the formula into the 2 terms
+        l_term = clear_formula.substr(0,pos);
+        r_term = clear_formula.substr(pos+1,clear_formula.length());
+
+        //get the left value (either it is constant or variable)
+        l_val = ( (isdigit(l_term[0]) || l_term[0] == '-') ? ston(l_term) : WMV.get<double>(l_term) );
+        //get the right value (either it is constant or variable)
+        r_val = ( (isdigit(r_term[0]) || r_term[0] == '-') ? ston(r_term) : WMV.get<double>(r_term) );
+        //return the result of their relation (XOR with negation var)
+        satisfied = ( negation != (l_val < r_val) );
+    }
+    else{
+        //formula is not a relation, return the result (XOR with negation var)
+        satisfied = ( negation != WMV.get<bool>(clear_formula) );
+    }
+
+    return satisfied;
+}
+#endif
+
+//MODIFIED on SEED 8.0 to use "eval" function
 /** funzione di controllo del goal
  *
  * @return TRUE se il goal del nodo è vero
  */
 bool WM_node::goalStatus() {
     int i = 0;
-    double var;
-    char c;
     bool isTrue = true;
-    std::string app;
     //std::cout<<this->instance<<" GOAL:"<<std::endl;
-    //se il nodo non è teleologico il goal è sempre falso
+    //if the node is theleological (has no goal), the goal is always false
+    //  (the node is never accomplished)
     if (!this->teleological) return false;
     //mentre il vettore non è finito ed il goal è vero
+    //while the goal is true
     while ( (size_t)i < goal.size() && isTrue ) {
-        var = WMV.get<double>(goal[i]);
-        //std::cout<<"\t"<<goal[i];
-        //se l'iesimo elemento non è negato
-        if (goal[i][0] != '-' &&
-                //ed e falso nella memoria allora il goal è falso
-                var == 0) isTrue = false;
-            //altrimenti se è negato
-        else if (goal[i][0] == '-') {
-            //apri uno stream
-            std::stringstream ss(goal[i]);
-            //scarta il not (ie. il simbolo -)
-            ss >> c>>app;
-            var = WMV.get<double>(app);
-            //se nella memoria è vero allora il goal è falso
-            if (var == 1) isTrue = false;
-        }
+        //check if the element of the goal is true
+        isTrue = eval(goal[i]);
         i++;
         //std::cout<<": "<<isTrue<<std::endl;
     }
     //std::cout<<"\t\t RESULT: "<<isTrue<<std::endl;
-    //ritorna lo stato del goal
+    //return the status of the goal
     return isTrue;
 }
 
+//MODIFIED on SEED 8.0 to use "eval" function
 /** funzione di controllo del releaser per il singolo nodo
  *
  * @return TRUE se il releaser del nodo è vero
  */
 bool WM_node::releaserStatus() {
     int i = 0;
-    double var;
-    char c;
     bool isTrue = true;
     
     //sequence checking (added 5/6/2020 in seed 3.0)
@@ -353,27 +511,13 @@ bool WM_node::releaserStatus() {
         //the node is not released
         return false;
     
-    std::string app;
-    //mentre il vettore non è finito ed il releaser è vero
+    //while the releaser is true
     while ( (size_t)i < releaser.size() && isTrue ) {
-        var = WMV.get<double>(releaser[i]);
-        //se l'iesimo elemento non è negato
-        if (releaser[i][0] != '-' &&
-                //ed e falso nella memoria allora il releaser è falso
-                var == 0) isTrue = false;
-            //altrimenti se è negato
-        else if (releaser[i][0] == '-') {
-            //apri uno stream
-            std::stringstream ss(releaser[i]);
-            //scarta il not (ie. il simbolo -)
-            ss >> c>>app;
-            var = WMV.get<double>(app);
-            //se nella memoria è vero allora il releaser è falso
-            if (var == 1) isTrue = false;
-        }
+        //check the element of the releaser
+        isTrue = eval(releaser[i]);
         i++;
     }
-    //ritorna lo stato del releaser
+    //return the status of the releaser
     return isTrue;
 }
 
@@ -412,55 +556,82 @@ bool WM_node::isReleased(std::string toFind) {
     return false;
 }
 
+
 /**
- * aggiorna uno specifico contributo per tutto il sottoalbero
- *  NOTE: il contributo deve essere presente nella lista dei contributi dei nodi
+ * Set contribution for a specific node
+ * 
+ * NOTE: this contribution will be implicitly inherited by the hierarchy
  *
  */
-void WM_node::updateContribution(std::string contribution_name, double contribution_value) {
-    if(this->contribution[contribution_name] != NULL){
+void WM_node::setContribution(std::string contribution_name, double contribution_value) {
+    if(this->contribution[contribution_name] == NULL)
+        this->contribution[contribution_name] = new double(contribution_value);
+    else
         *(this->contribution[contribution_name]) = contribution_value;
-
-        //std::cout<< "update "<< contribution_name << " -> " << this->instance << " by " << contribution_value << "(" << *(this->contribution[contribution_name]) << std::endl;;
-    }
-
-    for (size_t i = 0; i < (this->son).size(); i++)
-        (this->son[i])->updateContribution(contribution_name, contribution_value);
 }
 
 /**
- * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
- * propria magnitudine
+ * Get contribution for a specific node
+ * 
+ * NOTE: if no contribution is available, the function returns NULL
  *
  */
-void WM_node::amplify(std::string contributingSchema, double factor) {
-    if(this->contribution[contributingSchema] == NULL)
-        this->contribution[contributingSchema] = new double(factor);
-    else
-        *(this->contribution[contributingSchema]) += factor;
-
-    std::cout<< "amplify "<< contributingSchema << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[contributingSchema]) << ")\n";
-
-    for (size_t i = 0; i < (this->son).size(); i++)
-        (this->son[i])->amplify(contributingSchema, factor);
+double * WM_node::getContribution(std::string contribution_name) {
+    return this->contribution[contribution_name];
 }
 
-/**
- * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
- * propria magnitudine
- *
- */
-void WM_node::amplify_hierarchical(std::string schemaInstance, double factor) {
-    if(this->contribution[schemaInstance] == NULL)
-        this->contribution[schemaInstance] = new double(factor);
-    else
-        *(this->contribution[schemaInstance]) += factor;
+//REMOVED on SEED 7.2
+// /**
+//  * aggiorna uno specifico contributo per tutto il sottoalbero
+//  *  NOTE: il contributo deve essere presente nella lista dei contributi dei nodi
+//  *
+//  */
+// void WM_node::updateContribution(std::string contribution_name, double contribution_value) {
+//     if(this->contribution[contribution_name] != NULL){
+//         *(this->contribution[contribution_name]) = contribution_value;
 
-    std::cout<< "amplify "<< schemaInstance << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[schemaInstance]) << ")\n";
+//         //std::cout<< "update "<< contribution_name << " -> " << this->instance << " by " << contribution_value << "(" << *(this->contribution[contribution_name]) << std::endl;;
+//     }
 
-    //for (int i = 0; i < (this->son).size(); i++)
-    //    (this->son[i])->amplify_hierarchical( this->instance, 0 );
-}
+//     for (size_t i = 0; i < (this->son).size(); i++)
+//         (this->son[i])->updateContribution(contribution_name, contribution_value);
+// }
+
+// /**
+//  * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
+//  * propria magnitudine
+//  * 
+//  * NOTE (SEED 7.2): this looks very wrong, this is a cascade effect where sub nodes get twice the emphasis 
+//  *      ...it should be checked
+//  */
+// void WM_node::amplify(std::string contributingSchema, double factor) {
+//     if(this->contribution[contributingSchema] == NULL)
+//         this->contribution[contributingSchema] = new double(factor);
+//     else
+//         *(this->contribution[contributingSchema]) += factor;
+
+//     std::cout<< "amplify "<< contributingSchema << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[contributingSchema]) << ")\n";
+
+//     for (size_t i = 0; i < (this->son).size(); i++)
+//         (this->son[i])->amplify(contributingSchema, factor);
+// }
+
+// /**
+//  * amplifica il sottoalbero, maggiorando l'importanza dei nodi con la
+//  * propria magnitudine
+//  *
+//  */
+// void WM_node::amplify_hierarchical(std::string schemaInstance, double factor) {
+//     if(this->contribution[schemaInstance] == NULL)
+//         this->contribution[schemaInstance] = new double(factor);
+//     else
+//         *(this->contribution[schemaInstance]) += factor;
+
+//     std::cout<< "amplify "<< schemaInstance << " -> " << this->instance << " by " << factor << "(" << *(this->contribution[schemaInstance]) << ")\n";
+
+//     //for (int i = 0; i < (this->son).size(); i++)
+//     //    (this->son[i])->amplify_hierarchical( this->instance, 0 );
+// }
 
 /**
  * cerca ed amplifica tutti i nodi che hanno appena raggiunto il goal
@@ -484,7 +655,8 @@ void WM_node::amplifyNodes() {
                 this->goalCount++;
                 //amplifica il sottoalbero in esso radicato
                 //(this->father)->amplify("teleology", TELEOLOGY_EMP);
-                (this->father)->amplify_hierarchical("teleology", TELEOLOGY_EMP);
+                //(this->father)->amplify_hierarchical("teleology", TELEOLOGY_EMP);
+                (this->father)->setContribution("teleology", TELEOLOGY_EMP);
             }//altrimenti (ie. è stato amplificato altre volte)
             else {
                 //consideralo amplificato

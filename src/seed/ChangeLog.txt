@@ -1,17 +1,41 @@
+#####     #####     SEED version 8.0    #####     #####
+
+1- SOFT and HARD SEQUENCES have been redefined:
+	- softSequence behavior added: this implements the SOFT sequence as specified in
+		SEED 7.2. The old "seq" behavior has been removed!
+	- hardSequence behavior added: this implements the HARD sequence by exploiting
+		forgetting and remembering mechanisms. In particular, accomplished nodes of
+		the sequence are forgotten while new ones are remembered, in so producing a
+		classic AI -like sequencing
+
+	TODO: both sequential mechanisms have to be tested!
+
+2- state variables type changed from DOUBLE to BOOL:
+	now state variables (i.e., variables from releasers and goals) are bool by
+	default.
+	
+	WARNING: This is an important change as double state variables are not 
+	working anymore.
+
 #####     #####     SEED version 7.2    #####     #####
 
 1- SOFT SEQUENCE introduced through the "seq" schema:
-	the soft sequence is based on the principle that the goal of a node i in the
-	sequence is true iff. at least one node j>i of the sequence is released.
-	This is quite different from HARD SEQUENCE that was introduced in SEED 3.0,
-	which is implemented through the $ operator on the subtask sequence, a soft
-	sequence can be restarted or resumed according to the operative context.
+	the soft sequence is based on the emphasis rather then boolean variables (as in
+	hard sequence from SEED 3.0). The seq node passes the contribution bonus to the
+	current node of the sequence. The bonus is never passed back!
 
-	The general idea is that each task of the sequence leads the agent to enable
-	the following tasks (plan continuation), therefor, the goal of each task is to
-	allow the following ones to be executed.
+2- Functions of WM that manage contributions have been adjusted. Now there are mainly
+	2 funtions:
+		- setContribution: adds/updates contribution to a single node (automatically 
+			inherited to sub nodes through the father-son relation).
+		- getContribution: retrieve the value of the specific contribution.
 
-	TODO: further testing is needed.
+	REMIND: further testing is needed!
+
+3- timer behavior added to allow setting of variable after a period (used in ros2 
+	semaphore demo).
+
+4- simplified wm_* functions added to Behavior class to facilitate WM access.
 
 
 #####     #####     SEED version 7.1    #####     #####

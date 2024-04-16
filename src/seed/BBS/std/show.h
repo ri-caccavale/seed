@@ -283,8 +283,8 @@ public:
         //for each element of the releaser
         for(size_t i=0; i<node->releaser.size(); i++){
             //if the element is false plot it as red
-            if( (node->releaser[i].at(0) != '-' && wmv_get<double>(node->releaser[i]) != 1) ||
-                (node->releaser[i].at(0) == '-' && wmv_get<double>(node->releaser[i]) == 1) ){
+            if( (node->releaser[i].at(0) != '-' && !wmv_get<bool>(node->releaser[i])) ||
+                (node->releaser[i].at(0) == '-' && wmv_get<bool>(node->releaser[i])) ){
                 nodeReleased = false;
                 //ss<<"~";
                 ss<<"<font color=\"red\">"<<node->releaser[i]<<"</font>";

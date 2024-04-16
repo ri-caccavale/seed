@@ -326,7 +326,8 @@ void Behavior::amplifyAllInstances(std::string source, std::vector<WM_node *> in
             //incrementane il contatore dei goal raggiunti
             instances[i]->goalCount++;
             //radice del sottoalbero da amplificare
-            (instances[i]->father)->amplify(source, 1);
+            //(instances[i]->father)->amplify(source, 1);
+            (instances[i]->father)->setContribution(source, 1);
         }
 }
 

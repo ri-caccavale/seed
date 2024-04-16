@@ -60,7 +60,7 @@ public:
         
         //set immediately the "done" variable to speedup the speech
         std::string done_str = "say(" + to_say + ").done";
-        wmv_set<double>(done_str,1);
+        wmv_set<bool>(done_str,true);
 
         pthread_mutex_unlock(&memMutex);
         
@@ -248,8 +248,8 @@ public:
         
         //self reset "done variable"
         std::string done_str = this->getInstance() + ".done";
-        if(wmv_get<double>(done_str) != 0)
-            wmv_set<double>(done_str,0);
+        if(wmv_get<bool>(done_str))
+            wmv_set<bool>(done_str,false);
         
         pthread_mutex_unlock(&memMutex);
     }

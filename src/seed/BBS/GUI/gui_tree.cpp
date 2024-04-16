@@ -37,29 +37,34 @@ bool Node::releaser2qstring(WM_node *node, QString *qs){
             qstr.replace(0,1,QChar(0x00AC));
         
         //if the element is false plot it as red
-        if( (node->releaser[i].at(0) != '-' && WMV.get<double>(node->releaser[i]) != 1) ||
-            (node->releaser[i].at(0) == '-' && WMV.get<double>(node->releaser[i]) == 1) ){
+        //if( (node->releaser[i].at(0) != '-' && !WMV.get<bool>(node->releaser[i])) ||
+        //    (node->releaser[i].at(0) == '-' && WMV.get<bool>(node->releaser[i])) ){
+        if(!node->eval(node->releaser[i])){
             nodeReleased = false;
+
             //ss<<"<font color=\"red\">"<<node->releaser[i]<<"</font>"; //html not enabled in qtree
             //ss<<"<u>"<<node->releaser[i]<<"</u>"; //html not enabled in qtree
             //ss<<"~"<<node->releaser[i];
             
             //qs->append("<i>");
-            qs->append("<font color=\"DarkRed\">");
+            qs->append("<font color=\"Gray\">");
             qs->append(qstr);
             //qs->append("</i>");
             qs->append("</font>");
         }
         //otherwise (is true) plot it as green
-        else
+        else{
             //ss<<"<font color=\"green\">"<<node->releaser[i]<<"</font>";
+            qs->append("<font color=\"Black\">");
             qs->append(qstr);
+            qs->append("</font>");
+        }
 
         //if there are other elements left, add an end line
         if(i != node->releaser.size()-1){
-            qs->append(" ");
+            qs->append("<font color=\"Black\"> ");
             qs->append( QChar(0x0245) );
-            qs->append(" ");
+            qs->append(" </font>");
         }
     }
 
@@ -96,14 +101,16 @@ bool Node::goal2qstring(WM_node *node, QString *qs){
 
 
         //if the element is false plot it as black
-        if( (node->goal[i].at(0) != '-' && WMV.get<double>(goal_str) != 1) ||
-            (node->goal[i].at(0) == '-' && WMV.get<double>(goal_str) == 1) ){
+        //if( (node->goal[i].at(0) != '-' && !WMV.get<bool>(goal_str)) ||
+        //    (node->goal[i].at(0) == '-' && WMV.get<bool>(goal_str)) ){
+        if(!node->eval(node->goal[i])){
+            nodeGoal = false;
+
             //ss<<"<font color=\"black\">"<<node->releaser[i]<<"</font>"; //html not enabled in qtree
             //ss<<"~"<<node->goal[i];
-            nodeGoal = false;
             
             //qs->append("<i>");
-            qs->append("<font color=\"DarkRed\">");
+            qs->append("<font color=\"Gray\">"); //qs->append("<font color=\"DarkGray\">");
             qs->append(qstr);
             //qs->append("</i>");
             qs->append("</font>");
@@ -111,7 +118,9 @@ bool Node::goal2qstring(WM_node *node, QString *qs){
         //otherwise (is true) plot it as blue
         else{
             //ss<<"<font color=\"blue\">"<<node->releaser[i]<<"</font>";
+            qs->append("<font color=\"Black\">");
             qs->append(qstr);
+            qs->append("</font>");
         }
 
         //if there are other elements left, add an end line
@@ -119,9 +128,9 @@ bool Node::goal2qstring(WM_node *node, QString *qs){
             // modified in SEED 6.0
             //  NOTE: the goal's elements are in AND as releaser's ones
             //qs->append(" V ");
-            qs->append(" ");
+            qs->append("<font color=\"Black\"> ");
             qs->append( QChar(0x0245) );
-            qs->append(" ");
+            qs->append(" </font>");
         }
     }
 
