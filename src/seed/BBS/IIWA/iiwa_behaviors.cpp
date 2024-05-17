@@ -188,11 +188,11 @@ void IIWAManagerBehavior::motorSchema(){
             wm_lock();
             if(execution_state == "ACCOMPLISHED"){
                 std::cout<<arg(0)<<": "<<current_action<<" ACCOMPLISHED"<<std::endl;
-                wmv_set<double>(current_action+".done",1.0);
+                wmv_set<bool>(current_action+".done",true);
             }
             else{
                 std::cout<<arg(0)<<": "<<current_action<<" FAILED"<<std::endl;
-                wmv_set<double>(current_action+".fail",1.0);
+                wmv_set<bool>(current_action+".fail",true);
             }
             //when over go to idle
             //  ISSUE: the robot stop working if switches from one impedance to another...
@@ -390,14 +390,14 @@ bool IIWAGoBehavior::perceptualSchema(){
         IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
 
         if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 30.0, 10.0))
-            wmv_set<double>(frame_name+".near", 1.0);
+            wmv_set<bool>(frame_name+".near", true);
         else
-            wmv_set<double>(frame_name+".near", 0.0);
+            wmv_set<bool>(frame_name+".near", false);
 
         if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position))
-            wmv_set<double>(frame_name+".reached", 1.0);
+            wmv_set<bool>(frame_name+".reached", true);
         else
-            wmv_set<double>(frame_name+".reached", 0.0);
+            wmv_set<bool>(frame_name+".reached", false);
     }
     wm_unlock();
 
@@ -434,7 +434,7 @@ void IIWAGoBehavior::exit(){
 
     wm_lock();
     wmv_withdraw<std::string>("iiwa");
-    wmv_set<double>(this->getInstance() + ".done", 0.0);
+    wmv_set<bool>(this->getInstance() + ".done", false);
     wm_unlock();
 }
 
@@ -551,7 +551,7 @@ void IIWATeachBehavior::motorSchema(){
                 std::cout<<arg(0)<<": recorded pose "<<cartesian_goals.size()-1<<std::endl;
 
                 //check if teach is over
-                if(wmv_get<double>("teaching.done")){
+                if(wmv_get<bool>("teaching.done")){
                     //here teaching is over!
                     teaching_stopped = true;
 
@@ -561,8 +561,8 @@ void IIWATeachBehavior::motorSchema(){
                         remove(k_nodes[0]);
                     
                     //set variables
-                    wmv_set<double>(this->getInstance() + ".done", 1.0);
-                    wmv_set<double>(motion_name + ".known", 1.0);
+                    wmv_set<bool>(this->getInstance() + ".done", true);
+                    wmv_set<bool>(motion_name + ".known", true);
 
                     //save motion
                     std::ofstream outfile(SEED_HOME_PATH + "/BBS/IIWA/DB/motions/"+motion_name+".txt");
@@ -601,7 +601,7 @@ void IIWATeachBehavior::exit(){
     // write CUSTOM code here...
     wm_lock();
     wmv_withdraw<std::string>("iiwa");
-    wmv_set<double>(this->getInstance() + ".done", 0.0);
+    wmv_set<bool>(this->getInstance() + ".done", false);
     wm_unlock();
 }
 
@@ -671,9 +671,9 @@ void IIWAExeBehavior::start(){
 
     wm_lock();
     if(have_motion)
-        wmv_set<double>(motion_name+".known", 1.0);
+        wmv_set<bool>(motion_name+".known", true);
     else
-        wmv_set<double>(motion_name+".known", 0.0);
+        wmv_set<bool>(motion_name+".known", false);
     wm_unlock();
 
 }
@@ -689,13 +689,13 @@ bool IIWAExeBehavior::perceptualSchema(){
 
     if(!have_motion){
         //check if motion becomes available
-        if(wmv_get<double>(motion_name+".known")>0){
+        if(wmv_get<bool>(motion_name+".known")){
             load_motion();
         }
     }
 
 
-    if(wmv_get<double>(motion_name+".known")>0){
+    if(wmv_get<bool>(motion_name+".known")){
         wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
     }
     wm_unlock();
@@ -737,7 +737,7 @@ void IIWAExeBehavior::exit(){
     std::cout<<arg(0)<<": exit() executed "<<std::endl;
     wm_lock();
     wmv_withdraw<std::string>("iiwa");
-    wmv_set<double>(this->getInstance() + ".done", 0.0);
+    wmv_set<bool>(this->getInstance() + ".done", false);
     wm_unlock();
 }
 
@@ -890,7 +890,7 @@ void IIWAWriteBehavior::motorSchema(){
             std::cout<<arg(0)<<": new "<<ss.str()<<" action LOADED"<<std::endl;
         }
         else
-            wmv_set<double>(this->getInstance()+".done",1.0);
+            wmv_set<bool>(this->getInstance()+".done",true);
     }
 
     wm_unlock();
@@ -903,7 +903,7 @@ void IIWAWriteBehavior::exit(){
     std::cout<<arg(0)<<": exit() executed "<<std::endl;
 
     wm_lock();
-    wmv_set<double>(this->getInstance()+".done",0.0);
+    wmv_set<bool>(this->getInstance()+".done",false);
     wm_unlock();
 }
 

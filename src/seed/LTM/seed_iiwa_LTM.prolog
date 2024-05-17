@@ -180,6 +180,16 @@ schema(iiwaWrite(Word,Frame), [], [iiwaWrite(Word,Frame).done], [] ).
 
 % --
 
+% WSG50 tasks (concrete)
+
+schema(wsg50Manager, [], [], [] ).
+
+schema(wsg50Grasp(Obj), [], [gripper.hold(Obj)], [] ).
+
+schema(wsg50Release(Obj), [], [-gripper.hold(Obj)], [] ).
+
+% --
+
 
 
 
