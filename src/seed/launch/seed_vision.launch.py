@@ -29,7 +29,7 @@ def generate_launch_description():
             package="tf2_ros",
             executable="static_transform_publisher",
             name="iiwa_to_marker",
-            arguments=["0.3", "0", "0.2", "0", "3.14", "0", "iiwa_base_link", "test"],
+            arguments=["0.5", "0", "0.2", "0", "3.14", "0", "iiwa_base_link", "test"],
             # output="screen",
         ),
         IncludeLaunchDescription(

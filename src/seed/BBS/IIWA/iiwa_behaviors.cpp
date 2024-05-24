@@ -394,10 +394,14 @@ void IIWAGoBehavior::start(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": start() executed "<<std::endl;
 
-    cartesian_goal.push_back( iiwa_subscribe_tf(frame_name) );
+    //needed to give the time to subscribe!
+    sleep(1);
 
-    if(cartesian_goal.empty()){
+    cartesian_goal.push_back( iiwa_subscribe_tf( arg(1) ) );
+
+    if(cartesian_goal[0].empty()){
         std::cout<<arg(0)<<": FRAME is not in TF, checking DB "<<std::endl;
+        cartesian_goal.clear();
 
         std::ifstream infile (SEED_HOME_PATH + "/BBS/IIWA/DB/frames.txt");
         if (infile.is_open()) {
@@ -410,6 +414,15 @@ void IIWAGoBehavior::start(){
                     cartesian_goal.push_back(c_goal);
                     have_goal = true;
                     infile.close();
+
+                    std::cout<<arg(0)<<": have goal (DB): "<<std::endl;
+                    std::cout<<"\t "<<cartesian_goal[0][0]<<std::endl;
+                    std::cout<<"\t "<<cartesian_goal[0][1]<<std::endl;
+                    std::cout<<"\t "<<cartesian_goal[0][2]<<std::endl;
+                    std::cout<<"\t "<<cartesian_goal[0][3]<<std::endl;
+                    std::cout<<"\t "<<cartesian_goal[0][4]<<std::endl;
+                    std::cout<<"\t "<<cartesian_goal[0][5]<<std::endl;
+
                     return;
                 }
             }
@@ -420,8 +433,16 @@ void IIWAGoBehavior::start(){
         else
             std::cout<<arg(0)<<": DB does not exists "<<std::endl;
     }
-    else
+    else{
         have_goal = true;
+        std::cout<<arg(0)<<": have goal (tf): "<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][0]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][1]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][2]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][3]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][4]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][5]<<std::endl;
+    }
 
 }
 
@@ -437,6 +458,22 @@ bool IIWAGoBehavior::perceptualSchema(){
         wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
 
         IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
+
+        std::cout<<arg(0)<<": FROM: "<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[0]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[1]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[2]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[3]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[4]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[5]<<std::endl;
+
+        std::cout<<arg(0)<<": TO: "<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][0]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][1]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][2]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][3]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][4]<<std::endl;
+        std::cout<<"\t "<<cartesian_goal[0][5]<<std::endl;
 
         if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 30.0, 10.0))
             wmv_set<bool>(frame_name+".near", true);
@@ -497,6 +534,7 @@ std::vector<double> IIWAGoBehavior::iiwa_subscribe_tf(std::string target_frame){
             //t = tf_buffer->lookupTransform(target_frame, start_frame, tf2::TimePointZero);
             t = tf_buffer->lookupTransform(start_frame, target_frame, tf2::TimePointZero);
             //t = tf_buffer->lookupTransform(target_frame, start_frame, nh->get_clock()->now(),rclcpp::Duration(1000000));
+            std::cout<<arg(0)<<": TF FOUND"<<std::endl;
 
             tf2::Quaternion q(
                 t.transform.rotation.x,
@@ -519,6 +557,7 @@ std::vector<double> IIWAGoBehavior::iiwa_subscribe_tf(std::string target_frame){
 
             return iiwa_cartesian_goal;
         } catch (const tf2::TransformException & ex) {
+            std::cout<<arg(0)<<": unable to find transform from "<<start_frame<<" to "<<target_frame<<std::endl;
             return std::vector<double>();
         }
     }
