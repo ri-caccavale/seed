@@ -74,6 +74,9 @@ void IIWAManagerBehavior::start(){
     current_mode = "idle_cartesian_position";
     current_action = "idle";
 
+    //init tf publisher
+    tf_broadcaster = std::make_unique<tf2_ros::TransformBroadcaster>(nh);
+
     std::cout<<arg(0)<<": ...connection OPEN, cartesian position control started."<<std::endl;
 }
 
@@ -90,6 +93,8 @@ bool IIWAManagerBehavior::perceptualSchema(){
     current_state = iiwa_interface.getFullState();
 
     wm_lock();
+
+    iiwa_publish_tf();
 
     //export the whole state
     wmv_set<IIWA_state>("iiwa.state", current_state);
@@ -296,6 +301,35 @@ std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
     return "RUNNING";
 }
 
+void IIWAManagerBehavior::iiwa_publish_tf(std::string base_frame){
+
+    geometry_msgs::msg::TransformStamped t;
+
+    // Read message content and assign it to
+    // corresponding tf variables
+    t.header.stamp = nh->get_clock()->now();
+    t.header.frame_id = base_frame;
+    t.child_frame_id = "iiwa_ee";
+
+    t.transform.translation.x = current_state.cartesian_position[0]/1000.0;
+    t.transform.translation.y = current_state.cartesian_position[1]/1000.0;
+    t.transform.translation.z = current_state.cartesian_position[2]/1000.0;
+
+    // IIWA returns RPY
+    tf2::Quaternion q;
+    q.setRPY(current_state.cartesian_position[3],
+             current_state.cartesian_position[4], 
+             current_state.cartesian_position[5]);
+
+    t.transform.rotation.x = q.x();
+    t.transform.rotation.y = q.y();
+    t.transform.rotation.z = q.z();
+    t.transform.rotation.w = q.w();
+
+    // Send the transformation
+    tf_broadcaster->sendTransform(t);
+}
+
 
 
 /* 
@@ -335,6 +369,13 @@ IIWAGoBehavior::IIWAGoBehavior(std::string instance){
     // write CUSTOM construction code here...
     //std::cout<<arg(0)<<": Constructor() executed "<<std::endl;
 
+    //init tf subscriber
+
+    //initialize buffer
+    tf_buffer = std::make_unique<tf2_ros::Buffer>(nh->get_clock());
+    //initialize listener
+    tf_listener = std::make_shared<tf2_ros::TransformListener>(*tf_buffer);
+
     have_goal = false;
 }
 
@@ -353,26 +394,32 @@ void IIWAGoBehavior::start(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": start() executed "<<std::endl;
 
-    std::ifstream infile (SEED_HOME_PATH + "/BBS/IIWA/DB/frames.txt");
-    if (infile.is_open()) {
-        std::string line;
-        while (std::getline(infile, line)){
-            std::istringstream ss(line);
-            double fx, fy, fz, fa, fb, fc;
-            if(ss>>frame_name>>fx>>fy>>fz>>fa>>fb>>fc && frame_name == arg(1)){
-                std::vector<double> c_goal = {fx,fy,fz,deg2rad(fa),deg2rad(fb),deg2rad(fc)};
-                cartesian_goal.push_back(c_goal);
-                have_goal = true;
-                infile.close();
-                return;
+    cartesian_goal.push_back( iiwa_subscribe_tf(frame_name) );
+
+    if(cartesian_goal.empty()){
+        std::cout<<arg(0)<<": FRAME is not in TF, checking DB "<<std::endl;
+
+        std::ifstream infile (SEED_HOME_PATH + "/BBS/IIWA/DB/frames.txt");
+        if (infile.is_open()) {
+            std::string line;
+            while (std::getline(infile, line)){
+                std::istringstream ss(line);
+                double fx, fy, fz, fa, fb, fc;
+                if(ss>>frame_name>>fx>>fy>>fz>>fa>>fb>>fc && frame_name == arg(1)){
+                    std::vector<double> c_goal = {fx,fy,fz,deg2rad(fa),deg2rad(fb),deg2rad(fc)};
+                    cartesian_goal.push_back(c_goal);
+                    have_goal = true;
+                    infile.close();
+                    return;
+                }
             }
+            std::cout<<arg(0)<<": FRAME does not exists "<<std::endl;
+                
+            infile.close();
         }
-        std::cout<<arg(0)<<": FRAME does not exists "<<std::endl;
-            
-        infile.close();
+        else
+            std::cout<<arg(0)<<": DB does not exists "<<std::endl;
     }
-    else
-        std::cout<<arg(0)<<": DB does not exists "<<std::endl;
 
 }
 
@@ -437,6 +484,42 @@ void IIWAGoBehavior::exit(){
     wmv_set<bool>(this->getInstance() + ".done", false);
     wm_unlock();
 }
+
+std::vector<double> IIWAGoBehavior::iiwa_subscribe_tf(std::string target_frame){
+
+        geometry_msgs::msg::TransformStamped t;
+
+        std::string start_frame = "iiwa_base_link";
+        
+        try {
+            //t = tf_buffer->lookupTransform(target_frame, start_frame, tf2::TimePointZero);
+            t = tf_buffer->lookupTransform(start_frame, target_frame, tf2::TimePointZero);
+            //t = tf_buffer->lookupTransform(target_frame, start_frame, nh->get_clock()->now(),rclcpp::Duration(1000000));
+
+            tf2::Quaternion q(
+                t.transform.rotation.x,
+                t.transform.rotation.y,
+                t.transform.rotation.z,
+                t.transform.rotation.w);
+
+            tf2::Matrix3x3 m(q);
+            double roll, pitch, yaw;
+            m.getRPY(roll, pitch, yaw);
+
+            std::vector<double> iiwa_cartesian_goal{
+                t.transform.translation.x*1000.0,
+                t.transform.translation.y*1000.0,
+                t.transform.translation.z*1000.0,
+                roll,
+                pitch,
+                yaw
+            };
+
+            return iiwa_cartesian_goal;
+        } catch (const tf2::TransformException & ex) {
+            return std::vector<double>();
+        }
+    }
 
 
 

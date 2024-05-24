@@ -14,10 +14,14 @@ RUN . /opt/ros/$ROS_DISTRO/setup.sh && \
 	libgraphviz-dev \
 	libqt5charts5-dev \
 	libespeak-dev \
+	ros-${ROS_DISTRO}-rviz2 \
 	ros-${ROS_DISTRO}-cv-bridge \
 	ros-${ROS_DISTRO}-vision-opencv \
 	ros-${ROS_DISTRO}-image-transport \
 	ros-${ROS_DISTRO}-image-transport-plugins \
+	ros-${ROS_DISTRO}-aruco-opencv \
+	ros-${ROS_DISTRO}-librealsense2* \
+	ros-${ROS_DISTRO}-realsense2-* \
 	libboost-all-dev \
 	#libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev \
 	#libxcb-util-dev \
@@ -37,6 +41,10 @@ RUN addgroup --gid $GROUP_ID user
 RUN adduser --disabled-password --gecos '' --uid $USER_ID --gid $GROUP_ID user
 RUN echo "user:user" | chpasswd
 RUN echo "user ALL=(ALL:ALL) ALL" >> /etc/sudoers
+
+#get access to video
+RUN sudo usermod -a -G video user
+
 USER user
 
 #ROS2 workspace creation and compilation

@@ -4,6 +4,16 @@
 #include "seed.h"
 #include "iiwa_ess_interface/iiwa_ess_interface.h"
 
+// tf publisher
+#include "geometry_msgs/msg/transform_stamped.hpp"
+#include "tf2/LinearMath/Quaternion.h"
+#include "tf2_ros/transform_broadcaster.h"
+
+// tf subscriber
+#include "tf2/exceptions.h"
+#include "tf2_ros/transform_listener.h"
+#include "tf2_ros/buffer.h"
+
 using namespace seed; //this is not needed to compile, byt most IDEs require it
 
 
@@ -92,6 +102,8 @@ public:
 
     std::string iiwa_execute_cartesian_motion();
 
+    void iiwa_publish_tf(std::string base_frame = "iiwa_base_link");
+
     // n_max_loop: is the number of loops we can afford to wait the robot in reaching a target pose.
     //      If this number is reached, the "jumping procedure" is attempted, i.e., robot tries to reach the 
     //      NEXT pose in the trajectory and to skip the impasse
@@ -163,6 +175,8 @@ protected:
     int motion_n_jumps;
     int motion_n_loops;
 
+    //tf puiblisher
+    std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster;
 };
 
 
@@ -187,6 +201,8 @@ public:
     
     void exit();
 
+    std::vector<double> iiwa_subscribe_tf(std::string target_frame);
+
 protected:
     //NOTE: this variable is used to self-register the class into the BBS
     //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
@@ -197,6 +213,10 @@ protected:
     std::string frame_name;
     bool have_goal;
     std::vector<std::vector<double>> cartesian_goal;
+
+    //tf subscriber
+    std::shared_ptr<tf2_ros::TransformListener> tf_listener{nullptr};
+    std::unique_ptr<tf2_ros::Buffer> tf_buffer;
 };
 
 
