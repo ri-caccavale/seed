@@ -420,6 +420,8 @@ void IIWAGoBehavior::start(){
         else
             std::cout<<arg(0)<<": DB does not exists "<<std::endl;
     }
+    else
+        have_goal = true;
 
 }
 
