@@ -26,7 +26,10 @@ inline bool cartesian_pose_reached(std::vector<double> cp, std::vector<double> t
             return false;
     }
     for(auto i=3; i<6; i++){
-        if(std::abs(radpi(cp[i]) - radpi(tp[i])) > desired_ang_dist)
+        //if(std::abs(radpi(cp[i]) - radpi(tp[i])) > desired_ang_dist) //this clearly needs to be a ring
+        radpi ca = cp[i];
+        radpi ta = tp[i];
+        if(std::abs(ca - ta) > desired_ang_dist)
             return false;
     }
     return true;

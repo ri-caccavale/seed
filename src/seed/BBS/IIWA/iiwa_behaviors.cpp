@@ -129,8 +129,8 @@ bool IIWAManagerBehavior::perceptualSchema(){
             }
             else if(new_mode=="teaching_joint_impedance"){
                 //THESE PARAMETERS WORK REALLY GOOD FOR TEACHING
-                //std::vector<double> j_stiff_gravity = {0.7,0.7,0.7,0.7,0.7,0.7,0.7}; //THIS WORKED VERY GOOD IN FIRST TESTS
-                std::vector<double> j_stiff_gravity = {50,50,50,50,50,50,50};
+                std::vector<double> j_stiff_gravity = {0.7,0.7,0.7,0.7,0.7,0.7,0.7}; //THIS WORKED VERY GOOD IN FIRST TESTS
+                //std::vector<double> j_stiff_gravity = {50,50,50,50,50,50,50}; //SAFE SIDE
                 std::vector<double> j_dump  = {1,1,1,1,1,1,1};
                 
                 iiwa_interface.setJointStiffness(j_stiff_gravity);
@@ -317,9 +317,14 @@ void IIWAManagerBehavior::iiwa_publish_tf(std::string base_frame){
 
     // IIWA returns RPY
     tf2::Quaternion q;
-    q.setRPY(current_state.cartesian_position[3],
+    //q.setRPY(current_state.cartesian_position[3],
+    //         current_state.cartesian_position[4], 
+    //         current_state.cartesian_position[5]);
+    
+    //NOTE: IIWA EE seems to use YPR!
+    q.setRPY(current_state.cartesian_position[5],
              current_state.cartesian_position[4], 
-             current_state.cartesian_position[5]);
+             current_state.cartesian_position[3]);
 
     t.transform.rotation.x = q.x();
     t.transform.rotation.y = q.y();
@@ -415,13 +420,7 @@ void IIWAGoBehavior::start(){
                     have_goal = true;
                     infile.close();
 
-                    std::cout<<arg(0)<<": have goal (DB): "<<std::endl;
-                    std::cout<<"\t "<<cartesian_goal[0][0]<<std::endl;
-                    std::cout<<"\t "<<cartesian_goal[0][1]<<std::endl;
-                    std::cout<<"\t "<<cartesian_goal[0][2]<<std::endl;
-                    std::cout<<"\t "<<cartesian_goal[0][3]<<std::endl;
-                    std::cout<<"\t "<<cartesian_goal[0][4]<<std::endl;
-                    std::cout<<"\t "<<cartesian_goal[0][5]<<std::endl;
+                    std::cout<<arg(0)<<": have goal (DB)! "<<std::endl;
 
                     return;
                 }
@@ -435,13 +434,29 @@ void IIWAGoBehavior::start(){
     }
     else{
         have_goal = true;
-        std::cout<<arg(0)<<": have goal (tf): "<<std::endl;
+        std::cout<<arg(0)<<": have goal (tf)! "<<std::endl;
+    }
+    
+    if(have_goal){
+
+	IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
+    
+        std::cout<<arg(0)<<": FROM: "<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[0]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[1]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[2]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[3]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[4]<<std::endl;
+        std::cout<<"\t "<<state.cartesian_position[5]<<std::endl;
+
+        std::cout<<arg(0)<<": TO: "<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][0]<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][1]<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][2]<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][3]<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][4]<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][5]<<std::endl;
+    
     }
 
 }
@@ -458,22 +473,6 @@ bool IIWAGoBehavior::perceptualSchema(){
         wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
 
         IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
-
-        std::cout<<arg(0)<<": FROM: "<<std::endl;
-        std::cout<<"\t "<<state.cartesian_position[0]<<std::endl;
-        std::cout<<"\t "<<state.cartesian_position[1]<<std::endl;
-        std::cout<<"\t "<<state.cartesian_position[2]<<std::endl;
-        std::cout<<"\t "<<state.cartesian_position[3]<<std::endl;
-        std::cout<<"\t "<<state.cartesian_position[4]<<std::endl;
-        std::cout<<"\t "<<state.cartesian_position[5]<<std::endl;
-
-        std::cout<<arg(0)<<": TO: "<<std::endl;
-        std::cout<<"\t "<<cartesian_goal[0][0]<<std::endl;
-        std::cout<<"\t "<<cartesian_goal[0][1]<<std::endl;
-        std::cout<<"\t "<<cartesian_goal[0][2]<<std::endl;
-        std::cout<<"\t "<<cartesian_goal[0][3]<<std::endl;
-        std::cout<<"\t "<<cartesian_goal[0][4]<<std::endl;
-        std::cout<<"\t "<<cartesian_goal[0][5]<<std::endl;
 
         if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 30.0, 10.0))
             wmv_set<bool>(frame_name+".near", true);
@@ -545,14 +544,18 @@ std::vector<double> IIWAGoBehavior::iiwa_subscribe_tf(std::string target_frame){
             tf2::Matrix3x3 m(q);
             double roll, pitch, yaw;
             m.getRPY(roll, pitch, yaw);
-
+            
+            //NOTE: IIWA EE seems to use YPR!
             std::vector<double> iiwa_cartesian_goal{
                 t.transform.translation.x*1000.0,
                 t.transform.translation.y*1000.0,
                 t.transform.translation.z*1000.0,
-                roll,
+                //roll,
+                //pitch,
+                //yaw
+                yaw,
                 pitch,
-                yaw
+                roll
             };
 
             return iiwa_cartesian_goal;

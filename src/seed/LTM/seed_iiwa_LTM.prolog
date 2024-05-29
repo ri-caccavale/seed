@@ -83,7 +83,7 @@ schema( iiwa\try\Act\M, [
 	[iiwaExe(Act,M).done], 
 	[] ).
 
-schema(k, [[set(teaching.done,1.0),0,["TRUE"]]], [], [] ).
+schema(k, [[set(teaching.done,true),0,["TRUE"]]], [], [] ).
 
 % --
 

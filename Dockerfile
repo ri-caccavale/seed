@@ -34,6 +34,9 @@ ENV DISPLAY=:0
 ENV HOME /home/user
 ENV ROS_DISTRO=foxy
 
+#Set ROS2 domain (fixed for now)
+ENV ROS_DOMAIN_ID=77
+
 #Add non root user using UID and GID passed as argument
 ARG USER_ID
 ARG GROUP_ID

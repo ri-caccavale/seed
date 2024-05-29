@@ -21,15 +21,29 @@ def generate_launch_description():
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
-            name="iiwa_to_marker",
+            name="iiwa_to_world",
             arguments=["-0.1615", "0", "0", "0", "0", "0", "marker_0", "iiwa_base_link"],
             # output="screen",
         ),
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
-            name="iiwa_to_marker",
+            name="iiwa_to_test",
             arguments=["0.5", "0", "0.2", "0", "3.14", "0", "iiwa_base_link", "test"],
+            # output="screen",
+        ),
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="iiwa_to_test3",
+            arguments=["0.8", "0", "0.3", "0", "2.2", "0", "iiwa_base_link", "test3"],
+            # output="screen",
+        ),
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="iiwa_to_test4",
+            arguments=["0.5", "0.1", "0.3", "1.57", "1.57", "0", "iiwa_base_link", "test4"], # NOTE: yaw, pitch, roll
             # output="screen",
         ),
         IncludeLaunchDescription(
