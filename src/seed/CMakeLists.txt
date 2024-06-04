@@ -92,6 +92,7 @@ add_executable(seed
   ${WSG50_ETH_DRIVER_C_SRC}
 )
 message("NOTE: if source files are missing, please clean before build")
+# use: rm -r build install
 
 ament_target_dependencies(seed 
   rclcpp 

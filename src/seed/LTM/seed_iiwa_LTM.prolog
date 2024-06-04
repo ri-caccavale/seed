@@ -12,6 +12,24 @@
 %this means that the following list is a sequence!
 :-op(500,fx,$).
 
+
+
+%%% %%% %%% LTM utils %%% %%% %%%
+
+%get the level of abstraction of a schema (ie. max_tree_depth-1)
+absLevel(S,0):-schema(S,[]). %concrete
+absLevel(S,N):-schema(S,L), maxAbsLevel(L,LN),N is LN+1.
+%maxAbsLevel([],0).
+maxAbsLevel([[SS,_,_]|Rest],RN):-maxAbsLevel(Rest,RN),absLevel(SS,SSN),RN>=SSN.
+maxAbsLevel([[SS,_,_]|_],SSN):-absLevel(SS,SSN).
+
+%get the list of sub-schemata SSL for the schema S (ie. discard releasers and rtms)
+subSchemaList([[SS,_,_]|Rest],[SS|SSRest]):-subSchemaList(Rest,SSRest).
+subSchemaList([[SS,_,_]],[SS]).
+subSchemaList(S,SSL):-schema(S,List),subSchemaList(List,SSL).
+
+
+
 %Server
 
 getSemantics(X):-
@@ -38,6 +56,7 @@ getRegulations(X):-
 	yield([],_),
 	schema(X,_,_,Regulations),
 	yield(Regulations,_),!.
+	
 
 
 
@@ -60,6 +79,8 @@ schema(alive, [
 	[rosStream,0,["TRUE"]],
 	%[show(alive),0,["TRUE"]],
 	[memory,0,["TRUE"]],
+	%[wsg50Manager,0,["TRUE"]],
+	%[iiwaManager,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
 	[],
 	[] ).
@@ -139,6 +160,9 @@ schema(get(_,_,_), [], [], [] ).
 %get(X,T): get the WM variable X of type T only once
 schema(get(_,_), [], [], [] ).
 
+%timer(X,V,W): set the WM variable X to a value V after W seconds (waiting time)
+schema(timer(_,_,_), [], [], [] ).
+
 %compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
 schema(compete(_,_,_,_), [], [], [] ).
 %compete(X,T,V): compete to write on a variable X of type T the value V only once
@@ -167,6 +191,14 @@ schema(rosState(_,_), [], [], [] ).
 schema(template(_), [], [], [] ).
 
 
+%hardSequence(TASK_LIST): sequential behavior used to implement HARD sequence in SEED
+schema(hardSequence(T), [], [hardSequence(T).done], [] ).
+
+%softSequence(TASK_LIST): sequential behavior used to implement SOFT sequence in SEED
+schema(softSequence(T), [], [softSequence(T).done], [] ).
+
+
+
 % IIWA tasks (concrete)
 schema(iiwaManager, [], [], [] ).
 
@@ -178,7 +210,21 @@ schema(iiwaExe(Motion,MXY), [], [iiwaExe(Motion,MXY).done], [] ).
 
 schema(iiwaWrite(Word,Frame), [], [iiwaWrite(Word,Frame).done], [] ).
 
+schema(iiwaWait(Event), [
+	[timer(Event.done,true,3),0,["TRUE"] ] ],
+	[Event.done],
+	[]).
+
+schema(iiwaTest, [
+	[hardSequence([iiwaGo(bottle.1),iiwaWait(w1),iiwaGo(bottle.2),iiwaWait(w2),iiwaGo(bottle.3),iiwaWait(w2),wsg50Grasp(bottle)]), 0, ["TRUE"] ] ], 
+	[], []).
+
 % --
+
+
+% vision
+schema(visionStream, [], [], [] ).
+
 
 % WSG50 tasks (concrete)
 
@@ -190,19 +236,3 @@ schema(wsg50Release(Obj), [], [-gripper.hold(Obj)], [] ).
 
 % --
 
-
-
-
-%%% %%% %%% LTM utils %%% %%% %%%
-
-%get the level of abstraction of a schema (ie. max_tree_depth-1)
-absLevel(S,0):-schema(S,[]). %concrete
-absLevel(S,N):-schema(S,L), maxAbsLevel(L,LN),N is LN+1.
-%maxAbsLevel([],0).
-maxAbsLevel([[SS,_,_]|Rest],RN):-maxAbsLevel(Rest,RN),absLevel(SS,SSN),RN>=SSN.
-maxAbsLevel([[SS,_,_]|_],SSN):-absLevel(SS,SSN).
-
-%get the list of sub-schemata SSL for the schema S (ie. discard releasers and rtms)
-subSchemaList([[SS,_,_]|Rest],[SS|SSRest]):-subSchemaList(Rest,SSRest).
-subSchemaList([[SS,_,_]],[SS]).
-subSchemaList(S,SSL):-schema(S,List),subSchemaList(List,SSL).

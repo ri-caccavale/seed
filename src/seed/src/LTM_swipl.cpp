@@ -35,6 +35,8 @@ bool LongTermMemory_swipl::loadLTM(std::string path){
     
     ltm_path = path;
 
+    PL_thread_attach_engine(NULL);
+
     PlTermv args(1);
     args[0] = ltm_path.c_str();
 
@@ -43,13 +45,16 @@ bool LongTermMemory_swipl::loadLTM(std::string path){
 
         if (pq.next_solution()) {
             std::cout << "SWIPL: LTM loaded"<<std::endl;
+            PL_thread_destroy_engine();
             return true;
         } else {
             std::cout << "SWIPL: LTM load fail"<<std::endl;
+            PL_thread_destroy_engine();
             return false;
         }
     }
     catch(const PlException& e){
+        PL_thread_destroy_engine();
         return false;
     }
 }

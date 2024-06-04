@@ -4,6 +4,6 @@
     <param name="board_descriptions_path"
       value="$(find-pkg-share seed)/aruco_config/aruco_descriptions.yaml" /> -->
      <param from="$(find-pkg-share seed)/launch/aruco_config/aruco_tracker.yaml" />
-     <param name="board_descriptions_path" value="$(find-pkg-share seed)/launch/aruco_config/aruco_descriptions.yaml" />
+     <!-- <param name="board_descriptions_path" value="$(find-pkg-share seed)/launch/aruco_config/aruco_descriptions.yaml" /> -->
   </node>
 </launch> 
