@@ -155,14 +155,27 @@ void WSG50ManagerBehavior::motorSchema(){
             action_executed = wsg50.go_home(); //NOTE: maybe this can be made more gently
         }
         else if(current_action == "close"){
-            wsg50.set_grasping_force(5.0);
-            action_executed = wsg50.do_grasp(25.0, 50.0); //NOTE: this is sort of general purpose 
-            wsg50.set_grasping_force(0.0);
+            
+            //wsg50.set_grasping_force(5.0); //TOO LOW FOR THE BRICKS!
+            wsg50.set_grasping_force(40.0);
 
-            //action_executed = true;
-            if(!action_executed){
-                action_executed = wsg50.send_ack();
-            }
+            //seed::time::Clock clk;
+            //std::cout<<"\t garsp start "<<std::endl;
+
+            //NOTE: this needs to be object-specific, the size of the object must be PRECISE!!
+            double obj_w = 25.0; //THIS IS THE LOWER LIMIT!
+            if(current_target.find("brick") != std::string::npos)
+                obj_w = 65.0;
+
+            action_executed = wsg50.do_grasp(obj_w, 50.0); //NOTE: this is sort of general purpose 
+            //std::cout<<"\t garsp end "<<clk.toc()<<std::endl;
+            
+            //wsg50.set_grasping_force(0.0);
+
+            action_executed = true;
+            //if(!action_executed){
+            //    action_executed = wsg50.send_ack(); //THIS ACK-SEND IS NOT WORKING!
+            //}
         }
 
         wm_lock();
@@ -205,7 +218,8 @@ void WSG50ManagerBehavior::exit(){
     // write CUSTOM code here...
 
     wsg50.close_connection();
-    sleep(1);
+
+    //sleep(1);
     std::cout<<arg(0)<<": connection CLOSED"<<std::endl;
 }
 

@@ -114,7 +114,7 @@ bool WSG50_eth::close_connection(){
     g_mode_periodic = false;
     g_mode_script = false;
     g_mode_polling = false;
-    sleep(1);
+    //sleep(1);
     cmd_disconnect();
     printf("WSG50: connection closed\n");
     return true;

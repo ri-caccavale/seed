@@ -32,6 +32,8 @@ RUN . /opt/ros/$ROS_DISTRO/setup.sh && \
 	libxcb-xinerama0 \
     && rm -rf /var/lib/apt/lists/*
 
+RUN apt-get update && apt-get install -y ros-${ROS_DISTRO}-rqt*
+
 #Environment variables
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DISPLAY=:0

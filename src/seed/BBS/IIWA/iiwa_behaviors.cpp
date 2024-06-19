@@ -77,6 +77,8 @@ void IIWAManagerBehavior::start(){
     //init tf publisher
     tf_broadcaster = std::make_unique<tf2_ros::TransformBroadcaster>(nh);
 
+    is_motion_continuous = false;
+
     std::cout<<arg(0)<<": ...connection OPEN, cartesian position control started."<<std::endl;
 }
 
@@ -126,6 +128,20 @@ bool IIWAManagerBehavior::perceptualSchema(){
                 iiwa_interface.setCartesianDumping(c_dump_execution);
 
                 iiwa_interface.setControlMode(IIWA_control_mode::CARTESIAN_IMPEDANCE);
+
+                is_motion_continuous = false;
+            }
+            else if(new_mode=="insertion_cartesian_impedance"){
+                //THESE PARAMETERS WORK REALLY GOOD FOR EXECUTION (300 is MAX for angles!)
+                std::vector<double> c_stiff_insertion = {250,250,250,30,30,30}; //less force during insertion
+                std::vector<double> c_dump_insertion  = {1,1,1,1,1,1};
+                
+                iiwa_interface.setCartesianStiffness(c_stiff_insertion);
+                iiwa_interface.setCartesianDumping(c_dump_insertion);
+
+                iiwa_interface.setControlMode(IIWA_control_mode::CARTESIAN_IMPEDANCE);
+
+                is_motion_continuous = true;
             }
             else if(new_mode=="teaching_joint_impedance"){
                 //THESE PARAMETERS WORK REALLY GOOD FOR TEACHING
@@ -138,20 +154,29 @@ bool IIWAManagerBehavior::perceptualSchema(){
 
                 iiwa_interface.setControlMode(IIWA_control_mode::JOINT_IMPEDANCE);
                 steady_pose = current_state.joint_position; //fixed
+
+                is_motion_continuous = true;
             }
             else{
                 iiwa_interface.setControlMode(IIWA_control_mode::CARTESIAN_POSITION);
                 iiwa_interface.setCartesianPosition(current_state.cartesian_position);
+
+                is_motion_continuous = false;
             }
 
             current_mode = new_mode;
         }
 
         current_motion = wmv_get<std::vector<std::vector<double>>>("iiwa.motion");
+
         //plot_motion();
         //restart the motion
         iiwa_initialize_motion(50,15);
     }
+
+    // update current action, wether it is used or not
+    current_motion = wmv_get<std::vector<std::vector<double>>>("iiwa.motion");
+
     wm_unlock();
 
     return true;
@@ -178,7 +203,9 @@ void IIWAManagerBehavior::motorSchema(){
         iiwa_interface.setJointPosition(steady_pose);
     }
     // otherwise
-    else if(current_mode == "execution_cartesian_impedance" || current_mode == "execution_cartesian_position"){
+    else if(current_mode == "execution_cartesian_impedance" || 
+            current_mode == "execution_cartesian_position" || 
+            current_mode == "insertion_cartesian_impedance") {
 
         // execute current motion
         std::string execution_state;
@@ -258,7 +285,7 @@ std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
     }
 
     //check if target pose is not reached
-    if(!cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position) && motion_n_loops < motion_n_max_loops){
+    if(is_motion_continuous || !cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position) && motion_n_loops < motion_n_max_loops){
         //if so, set target pose again and wait for the robot to reach it
 
         // ISSUE: with impedance control the target is often not reached!
@@ -439,7 +466,10 @@ void IIWAGoBehavior::start(){
     
     if(have_goal){
 
-	IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
+        //check limits of the goal!
+        cartesian_goal[0] = iiwa_safety_check(cartesian_goal[0]);
+
+	    IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
     
         std::cout<<arg(0)<<": FROM: "<<std::endl;
         std::cout<<"\t "<<state.cartesian_position[0]<<std::endl;
@@ -456,6 +486,9 @@ void IIWAGoBehavior::start(){
         std::cout<<"\t "<<cartesian_goal[0][3]<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][4]<<std::endl;
         std::cout<<"\t "<<cartesian_goal[0][5]<<std::endl;
+
+        std::cout<<arg(0)<<": DIFF: "<<std::endl;
+        plot_cartesian_difference(state.cartesian_position, cartesian_goal[0]);
     
     }
 
@@ -900,6 +933,220 @@ void IIWAExeBehavior::load_motion(){
     else
         std::cout<<arg(0)<<": a FRAME does not exists "<<std::endl;
 }
+
+
+
+/* 
+*  *******************************************************************************
+*                                   IIWA INSERT
+*  *******************************************************************************
+*/
+
+
+// REGISTER this behavior into the Behavior-based System (BBS).
+//  This is a 2 steps process...
+
+// 1. PROVIDE a unique name to this behavior
+//  the behavior will be identified by this name
+std::string IIWAInsertBehavior::behavior_name = "iiwaInsert";
+
+// 2. ADD this behavior (identified by the behavior_name) to the BBS for possible activation
+bool IIWAInsertBehavior::registered = BehaviorBasedSystem::add(behavior_name,&IIWAInsertBehavior::create);
+
+// ...now your behavior has been registered, you may recall it by loading
+//  a predicate in the form "<behavior_name>(<Arg1>, <Arg2>, ..., <ArgN>)" to the WM
+
+
+
+
+// DEFINE the code of this behavior.
+//  This is a 6 steps process...
+
+// 1. DEFINE the constructor for this beahvior, it will be executed when this behavior is recalled.
+//
+//      instance: is the string containing the predicate that has been used to invoke ths behavior.
+//                NOTE: if no paramaters (i.e., further args) are given then instance == behavior_name
+IIWAInsertBehavior::IIWAInsertBehavior(std::string instance){
+    // please set the instance before anything else
+    setInstance(instance);
+
+    // write CUSTOM construction code here...
+    //std::cout<<arg(0)<<": Constructor() executed "<<std::endl;
+
+    //get object to insert
+    object_id = arg(1);
+
+    //get object in which to insert
+    slot_id = arg(2);
+
+    //init tf subscriber
+
+    //initialize buffer
+    tf_buffer = std::make_unique<tf2_ros::Buffer>(nh->get_clock());
+    //initialize listener
+    tf_listener = std::make_shared<tf2_ros::TransformListener>(*tf_buffer);
+
+    have_goal = false;
+
+}
+
+// 2. DEFINE the create function.
+//  this function MUST return the reference to the currente behavior.
+Behavior *IIWAInsertBehavior::create(std::string instance){
+    return new IIWAInsertBehavior(instance);
+}
+
+
+// now let's implement the CUSTOM core of our behavior (virtual functions).
+
+// 3. DEFINE the start function.
+//  this function executed only once at the beginning of the execution
+void IIWAInsertBehavior::start(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": start() executed "<<std::endl;
+
+}
+
+// 4. DEFINE the perceptualSchema.
+//  this function is executed at the specified frequency.
+//      If TRUE is returned, the motorSchema may be executed
+bool IIWAInsertBehavior::perceptualSchema(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
+
+    this->setRate(1);
+
+    cartesian_target = iiwa_subscribe_tf(slot_id);
+
+    object_pose = iiwa_subscribe_tf(object_id);
+
+    have_goal = false;
+    if(cartesian_target.size() != 0){
+        have_goal = true;
+    }
+
+    wm_lock();
+    if(have_goal){
+        wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
+    }
+    wm_unlock();
+
+    return have_goal;
+}
+
+// 5. DEFINE the motorSchema.
+//  this function is executed at the specified frequency (+ delay of perceptualSchema), 
+//  but only if: 
+//      - the perceptualSchema returns true
+//      - all releasers along the WM branch are true
+//      - all goals along the WM branch are false
+//  if these conditions are not satisfied, only perceptualSchema is executed.
+void IIWAInsertBehavior::motorSchema(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": motorSchema() executed "<<std::endl;
+    wm_lock();
+    // SELF-SOLVING CONTENTION
+    if(wmv_solve_once<std::string>("iiwa") == this->getInstance()){
+        // if here, I'm in control of IIWA
+        wmv_set<std::string>("iiwa.action", this->getInstance());
+        wmv_set<std::string>("iiwa.mode", "insertion_cartesian_impedance");
+
+        //send the cartesian target
+        //  NOTE: here we have to implement a sort of peg-in-hole
+        //      the target has to randomly change a bit to shake a little the robot
+
+        double lin_limit = 10.0;
+        double yaw_limit = 0.1;
+        double ang_limit = 0.02;
+
+        //shakle the robot
+        std::vector<double> noisy_cartesian_target;
+        noisy_cartesian_target.push_back(cartesian_target[0] +   rnd.real(-lin_limit,lin_limit) ); // 5mm
+        noisy_cartesian_target.push_back(cartesian_target[1] +   rnd.real(-lin_limit,lin_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[2] +   rnd.real(-lin_limit,lin_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[3] + rnd.real(-yaw_limit,yaw_limit) ); // 10deg 
+        noisy_cartesian_target.push_back(cartesian_target[4] ); //+ rnd.real(-ang_limit,ang_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[5] ); //+ rnd.real(-ang_limit,ang_limit) );
+
+        std::vector<std::vector<double>> one_point_motion;
+        one_point_motion.push_back(noisy_cartesian_target);
+
+        wmv_set<std::vector<std::vector<double>>>("iiwa.motion", one_point_motion);
+
+        IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
+
+        //if(!cartesian_pose_reached(cartesian_target, state.cartesian_position,5,0.15)){
+        if(!cartesian_pose_reached(cartesian_target, object_pose)){
+            wmv_set<bool>("inserted("+object_id+","+slot_id+")", false);
+            std::cout<<"insertion running:"<<std::endl;
+            plot_cartesian_difference(cartesian_target, state.cartesian_position);
+        }
+        else {
+            std::cout<<"insertion accomplished!"<<std::endl;
+            wmv_set<bool>("inserted("+object_id+","+slot_id+")", true);
+        }
+
+
+    }
+    wm_unlock();
+}
+
+// 6. DEFINE the exit function.
+//  this function executed only once at the end of the execution
+void IIWAInsertBehavior::exit(){
+    // write CUSTOM code here...
+    std::cout<<arg(0)<<": exit() executed "<<std::endl;
+
+    wm_lock();
+    wmv_withdraw<std::string>("iiwa");
+    wmv_set<bool>(this->getInstance() + ".done", false);
+    wm_unlock();
+}
+
+
+std::vector<double> IIWAInsertBehavior::iiwa_subscribe_tf(std::string target_frame){
+
+        geometry_msgs::msg::TransformStamped t;
+
+        std::string start_frame = "iiwa_base_link";
+        
+        try {
+            //t = tf_buffer->lookupTransform(target_frame, start_frame, tf2::TimePointZero);
+            t = tf_buffer->lookupTransform(start_frame, target_frame, tf2::TimePointZero);
+            //t = tf_buffer->lookupTransform(target_frame, start_frame, nh->get_clock()->now(),rclcpp::Duration(1000000));
+            std::cout<<arg(0)<<": TF FOUND"<<std::endl;
+
+            tf2::Quaternion q(
+                t.transform.rotation.x,
+                t.transform.rotation.y,
+                t.transform.rotation.z,
+                t.transform.rotation.w);
+
+            tf2::Matrix3x3 m(q);
+            double roll, pitch, yaw;
+            m.getRPY(roll, pitch, yaw);
+            
+            //NOTE: IIWA EE seems to use YPR!
+            std::vector<double> iiwa_cartesian_goal{
+                t.transform.translation.x*1000.0,
+                t.transform.translation.y*1000.0,
+                t.transform.translation.z*1000.0,
+                //roll,
+                //pitch,
+                //yaw
+                yaw,
+                pitch,
+                roll
+            };
+
+            return iiwa_cartesian_goal;
+        } catch (const tf2::TransformException & ex) {
+            std::cout<<arg(0)<<": unable to find transform from "<<start_frame<<" to "<<target_frame<<std::endl;
+            return std::vector<double>();
+        }
+    }
+
+
 
 
 

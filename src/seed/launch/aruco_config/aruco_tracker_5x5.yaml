@@ -1,6 +1,6 @@
 /**:
   ros__parameters:
-    cam_base_topic: camera/color/image_raw
+    cam_base_topic: frontal_camera/color/image_raw
     output_frame: ''
 
     marker_dict: 5X5_100 #4X4_50
@@ -12,7 +12,7 @@
       depth: 1
 
     publish_tf: true
-    marker_size: 0.02 #0.0742
+    marker_size: 0.04 #0.02 #0.0742
 
     # Dynamically reconfigurable Detector parameters
     # https://docs.opencv.org/4.2.0/d5/dae/tutorial_aruco_detection.html

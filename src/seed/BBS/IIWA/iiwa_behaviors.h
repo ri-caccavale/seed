@@ -62,7 +62,17 @@ inline void plot_cartesian_difference(std::vector<double> cp, std::vector<double
 
     std::cout<<"diff (radpi): [";
     for(auto i=0; i<6; i++)
-        std::cout<<radpi(tp[i])-radpi(cp[i])<<" ";
+        if(i<3)
+            std::cout<<tp[i]-cp[i]<<" ";
+        else
+            std::cout<<radpi(tp[i])-radpi(cp[i])<<" ";
+
+    std::cout<<"diff (radpi, plotted as deg): [";
+    for(auto i=0; i<6; i++)
+        if(i<3)
+            std::cout<<tp[i]-cp[i]<<" ";
+        else
+            std::cout<<deg180(radpi(tp[i])-radpi(cp[i]))<<" ";
     std::cout<<"]"<<std::endl;
 }
 
@@ -178,6 +188,8 @@ protected:
     int motion_n_jumps;
     int motion_n_loops;
 
+    bool is_motion_continuous;
+
     //tf puiblisher
     std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster;
 };
@@ -205,6 +217,47 @@ public:
     void exit();
 
     std::vector<double> iiwa_subscribe_tf(std::string target_frame);
+
+    inline std::vector<double> iiwa_safety_check(std::vector<double> target_pose){
+        std::vector<double> new_pose = target_pose;
+/*
+        //check if the orientation of the z axis is too high!
+        if(std::abs(deg180(rtod(target_pose[3]))) < 90 && std::abs(deg180(rtod(target_pose[4]))) < 90){
+            std::cout<<"IIWA-SAFETY CHECK: WARNING, Z-axis is too low"<<std::endl;
+            //let's try adjusting just one component (minimum adjustment)
+            if( std::abs(target_pose[3]) > std::abs(target_pose[4]) ){
+                new_pose[3] = new_pose[3]/std::abs(new_pose[3]) * dtor(90);
+                std::cout<<"\t adjusting roll from "<< deg180(rtod(target_pose[3])) <<" to "<<deg180(rtod(new_pose[3]))<<std::endl;
+            }
+            else{
+                new_pose[4] = new_pose[4]/std::abs(new_pose[4]) * dtor(90);
+                std::cout<<"\t adjusting pitch from "<< deg180(rtod(target_pose[4])) <<" to "<<deg180(rtod(new_pose[4]))<<std::endl;
+            }
+            
+        }
+    */
+
+        tf2::Quaternion q1;
+        q1.setRPY(target_pose[3], target_pose[4], target_pose[5]);
+        tf2::Transform t1(q1);
+
+        tf2::Quaternion q2;
+        q2.setRPY(0, 0, 0);
+        tf2::Transform t2(q2);
+
+        tf2::Vector3 zPoint(0,0,1);
+
+        tf2::Vector3 otherZPoint = t1.inverseTimes(t2) * zPoint;
+
+        float angle = acos(zPoint.dot(otherZPoint) );
+
+        if(angle < 1.57){
+            std::cout<<"WARNING, ANGLE IS TOO HIGH!"<<std::endl;
+        }
+
+        return new_pose;
+
+    };
 
 protected:
     //NOTE: this variable is used to self-register the class into the BBS
@@ -329,6 +382,53 @@ protected:
 
 
 
+/* 
+*  *******************************************************************************
+*                                   IIWA INSERT
+*  *******************************************************************************
+*/
+
+
+class IIWAInsertBehavior : public Behavior {
+public:
+    IIWAInsertBehavior(std::string instance);
+    
+    static Behavior *create(std::string instance);
+
+    bool perceptualSchema();
+
+    void motorSchema();
+
+    void start();
+    
+    void exit();
+
+    std::vector<double> iiwa_subscribe_tf(std::string target_frame);
+
+protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+    std::string msg;
+
+    std::string object_id;
+    std::string slot_id;
+
+    std::vector<double> cartesian_target;
+    std::vector<double> object_pose;
+    Random rnd;
+
+    bool have_goal;
+
+    //tf subscriber
+    std::shared_ptr<tf2_ros::TransformListener> tf_listener{nullptr};
+    std::unique_ptr<tf2_ros::Buffer> tf_buffer;
+};
+
+
+
+
 
 /* 
 *  *******************************************************************************
@@ -350,6 +450,8 @@ public:
     void start();
     
     void exit();
+
+    std::vector<double> iiwa_subscribe_tf(std::string target_frame);
 
 protected:
     //NOTE: this variable is used to self-register the class into the BBS

@@ -79,8 +79,8 @@ schema(alive, [
 	[rosStream,0,["TRUE"]],
 	%[show(alive),0,["TRUE"]],
 	[memory,0,["TRUE"]],
-	%[wsg50Manager,0,["TRUE"]],
-	%[iiwaManager,0,["TRUE"]],
+	[wsg50Manager,0,["TRUE"]],
+	[iiwaManager,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
 	[],
 	[] ).
@@ -210,14 +210,37 @@ schema(iiwaExe(Motion,MXY), [], [iiwaExe(Motion,MXY).done], [] ).
 
 schema(iiwaWrite(Word,Frame), [], [iiwaWrite(Word,Frame).done], [] ).
 
+schema(iiwaInsert(Obj1,Frame), [], [inserted(Obj1,Frame)], [] ).
+
 schema(iiwaWait(Event), [
 	[timer(Event.done,true,3),0,["TRUE"] ] ],
 	[Event.done],
 	[]).
 
+schema(iiwaWait(Event,T), [
+	[timer(Event.done,true,T),0,["TRUE"] ] ],
+	[Event.done],
+	[]).
+
 schema(iiwaTest, [
-	[hardSequence([iiwaGo(bottle.1),iiwaWait(w1),iiwaGo(bottle.2),iiwaWait(w2),iiwaGo(bottle.3),iiwaWait(w2),wsg50Grasp(bottle)]), 0, ["TRUE"] ] ], 
+	[hardSequence([%iiwaGo(robot_bottle.1),iiwaWait(w1),
+			iiwaGo(robot_bottle.2),iiwaWait(w2),
+			iiwaGo(robot_bottle.3),iiwaWait(w3),
+			wsg50Grasp(bottle)]), 0, ["TRUE"] ] ], 
 	[], []).
+
+schema(iiwaStack(Obj1,Obj2), [
+	[hardSequence([iiwaPick(Obj1),iiwaWait(w0),iiwaPut(Obj1,Obj2)]), 0, ["TRUE"] ] ], 
+	[], []).
+
+schema(iiwaPick(Obj), [
+	[hardSequence([iiwaGo(Obj.pre),iiwaGo(Obj),iiwaWait(w1),wsg50Grasp(Obj),iiwaGo(home),timer(Obj.taken,true,0.1)]), 0, ["TRUE"] ] ], 
+	[Obj.taken], []).
+	
+schema(iiwaPut(Obj1,Obj2), [
+	[hardSequence([iiwaGo(Obj2.pre),iiwaWait(w2),iiwaInsert(Obj1,Obj2.over),iiwaWait(w3),wsg50Release(Obj1),iiwaGo(home),timer(on(Obj1,Obj2),true,0.1)]), 0, ["TRUE"] ] ], 
+	[on(Obj1,Obj2)], []).
+
 
 % --
 

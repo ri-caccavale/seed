@@ -37,6 +37,8 @@ public:
     std::string vision2schema(std::string v_str);
 
 
+    std::vector<double> iiwa_subscribe_tf(std::string target_frame);
+
 protected:
     //NOTE: this variable is used to self-register the class into the BBS
     static std::string behavior_name;
@@ -46,6 +48,7 @@ protected:
     //custom varaibles
 
     rclcpp::Subscription<std_msgs::msg::String>::SharedPtr sb_vision;
+
 
     std::string vision_msg;
     std::string old_vision_msg;

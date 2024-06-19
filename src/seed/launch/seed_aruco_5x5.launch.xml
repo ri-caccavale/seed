@@ -3,8 +3,8 @@
     <!-- <param from="$(find-pkg-share seed)/aruco_config/aruco_tracker.yaml" />
     <param name="board_descriptions_path"
       value="$(find-pkg-share seed)/aruco_config/aruco_descriptions.yaml" /> -->
-     <param from="$(find-pkg-share seed)/launch/aruco_config/aruco_tracker2.yaml" />
-     <remap from="/aruco_tracker/debug" to="/aruco_tracker/debug2"/>
+     <param from="$(find-pkg-share seed)/launch/aruco_config/aruco_tracker_5x5.yaml" />
+     <remap from="/aruco_tracker/debug" to="/aruco_tracker/debug_frontal"/>
      <!-- <param name="board_descriptions_path" value="$(find-pkg-share seed)/launch/aruco_config/aruco_descriptions.yaml" /> -->
   </node>
 </launch> 
