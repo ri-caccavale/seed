@@ -1021,7 +1021,7 @@ bool IIWAInsertBehavior::perceptualSchema(){
     object_pose = iiwa_subscribe_tf(object_id);
 
     have_goal = false;
-    if(cartesian_target.size() != 0){
+    if(cartesian_target.size() != 0 && object_pose.size()!=0){
         have_goal = true;
     }
 
@@ -1075,8 +1075,8 @@ void IIWAInsertBehavior::motorSchema(){
 
         IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
 
-        //if(!cartesian_pose_reached(cartesian_target, state.cartesian_position,5,0.15)){
-        if(!cartesian_pose_reached(cartesian_target, object_pose)){
+        if(!cartesian_pose_reached(cartesian_target, state.cartesian_position,7,0.10)){
+        //if(!cartesian_pose_reached(cartesian_target, object_pose)){
             wmv_set<bool>("inserted("+object_id+","+slot_id+")", false);
             std::cout<<"insertion running:"<<std::endl;
             plot_cartesian_difference(cartesian_target, state.cartesian_position);

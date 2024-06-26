@@ -58,6 +58,8 @@ getRegulations(X):-
 	yield(Regulations,_),!.
 	
 
+% Execute schema only ONCE (i.e., forget it on accomplishment)
+schema( once(Instance), [[hardSequence([Instance, iiwaWait(iiwaOnce,1), forget(once(Instance))]), 0, ["TRUE"]]], [], [] ).
 
 
 % Structure of a Schema:
@@ -222,12 +224,21 @@ schema(iiwaWait(Event,T), [
 	[Event.done],
 	[]).
 
-schema(iiwaTest, [
+schema(iiwaTest1, [
 	[hardSequence([%iiwaGo(robot_bottle.1),iiwaWait(w1),
 			iiwaGo(robot_bottle.2),iiwaWait(w2),
 			iiwaGo(robot_bottle.3),iiwaWait(w3),
-			wsg50Grasp(bottle)]), 0, ["TRUE"] ] ], 
+			wsg50Grasp(bottle),
+			iiwaGo(test1_final)]), 0, ["TRUE"] ] ], 
 	[], []).
+	
+schema(iiwaTest2, [
+	[hardSequence([%iiwaGo(robot_bottle.1),iiwaWait(w1),
+			iiwaGo(robot_bottle_cup.2),iiwaWait(w5),
+			iiwaGo(robot_bottle_cup.3),iiwaWait(w6),
+			iiwaWait(pouring)]), 0, ["TRUE"] ] ], 
+	[], []).
+
 
 schema(iiwaStack(Obj1,Obj2), [
 	[hardSequence([iiwaPick(Obj1),iiwaWait(w0),iiwaPut(Obj1,Obj2)]), 0, ["TRUE"] ] ], 

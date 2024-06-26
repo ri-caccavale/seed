@@ -238,7 +238,8 @@ public:
     */
 
         tf2::Quaternion q1;
-        q1.setRPY(target_pose[3], target_pose[4], target_pose[5]);
+        //NOTE: IIWA uses YPR!
+        q1.setRPY(target_pose[5], target_pose[4],  target_pose[3]);
         tf2::Transform t1(q1);
 
         tf2::Quaternion q2;
@@ -251,8 +252,55 @@ public:
 
         float angle = acos(zPoint.dot(otherZPoint) );
 
-        if(angle < 1.57){
-            std::cout<<"WARNING, ANGLE IS TOO HIGH!"<<std::endl;
+        std::cout<<ansi::cyan<<"IIWA-GO, Z ANGLE IS "<<radpi(angle)<<ansi::end<<std::endl;
+
+        if(std::abs(radpi(angle)) < 1.57){
+            std::cout<<ansi::yellow<<"WARNING, ANGLE IS TOO HIGH!"<<ansi::end<<std::endl;
+
+            //adjust frame so that the angle is 1.57
+
+            double sgn = 1;
+            if(angle != 0) 
+                sgn = std::abs(angle)/angle;
+
+            double ang_diff = sgn * (1.57 - std::abs(radpi(angle)));
+
+            std::cout<<ansi::yellow<<"DIFF is "<<ang_diff<<ansi::end<<std::endl;
+
+            // FROM ALE
+
+            tf2::Vector3 v = otherZPoint.cross(zPoint);
+
+            tf2::Quaternion qt;
+            qt.setRotation(v,ang_diff);
+
+            tf2::Quaternion q_new = q1 * qt;
+
+            double nr,np,ny;
+
+            tf2::Matrix3x3 m(q_new);
+            m.getRPY(nr, np, ny);
+
+/*
+            tf2::Vector3 xyPoint(1,1,0);
+            tf2::Vector3 xyAxis = t1.inverseTimes(t2) * xyPoint;
+
+            //q1.setRotation(xyAxis,ang_diff);
+            q1.setRotation(otherZPoint,ang_diff);
+
+            double nr,np,ny;
+
+            tf2::Matrix3x3 m(q1);
+            m.getRPY(nr, np, ny);
+*/
+
+            std::cout<<ansi::yellow<<"OLD RPY: "<<target_pose[5]<<", "<< target_pose[4]<<", " << target_pose[3]<<ansi::end<<std::endl;
+            std::cout<<ansi::yellow<<"NEW RPY: "<<nr<<", "<<np<<", " <<ny<<ansi::end<<std::endl;
+
+            new_pose[5] = nr;
+            new_pose[4] = np;
+            new_pose[3] = ny;
+
         }
 
         return new_pose;
