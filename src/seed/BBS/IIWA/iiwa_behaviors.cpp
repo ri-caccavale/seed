@@ -513,6 +513,7 @@ bool IIWAGoBehavior::perceptualSchema(){
             wmv_set<bool>(frame_name+".near", false);
 
         if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position))
+        //if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 15.0, 0.1))
             wmv_set<bool>(frame_name+".reached", true);
         else
             wmv_set<bool>(frame_name+".reached", false);
@@ -1014,7 +1015,8 @@ bool IIWAInsertBehavior::perceptualSchema(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
 
-    this->setRate(1);
+    //this->setRate(1);
+    this->setRate(5);
 
     cartesian_target = iiwa_subscribe_tf(slot_id);
 
@@ -1055,7 +1057,7 @@ void IIWAInsertBehavior::motorSchema(){
         //  NOTE: here we have to implement a sort of peg-in-hole
         //      the target has to randomly change a bit to shake a little the robot
 
-        double lin_limit = 10.0;
+        double lin_limit = 30.0; //10.0;
         double yaw_limit = 0.1;
         double ang_limit = 0.02;
 
@@ -1145,6 +1147,224 @@ std::vector<double> IIWAInsertBehavior::iiwa_subscribe_tf(std::string target_fra
             return std::vector<double>();
         }
     }
+
+
+
+
+
+
+/* 
+*  *******************************************************************************
+*                                   IIWA EXTRACT
+*  *******************************************************************************
+*/
+
+
+// REGISTER this behavior into the Behavior-based System (BBS).
+//  This is a 2 steps process...
+
+// 1. PROVIDE a unique name to this behavior
+//  the behavior will be identified by this name
+std::string IIWAExtractBehavior::behavior_name = "iiwaExtract";
+
+// 2. ADD this behavior (identified by the behavior_name) to the BBS for possible activation
+bool IIWAExtractBehavior::registered = BehaviorBasedSystem::add(behavior_name,&IIWAExtractBehavior::create);
+
+// ...now your behavior has been registered, you may recall it by loading
+//  a predicate in the form "<behavior_name>(<Arg1>, <Arg2>, ..., <ArgN>)" to the WM
+
+
+
+
+// DEFINE the code of this behavior.
+//  This is a 6 steps process...
+
+// 1. DEFINE the constructor for this beahvior, it will be executed when this behavior is recalled.
+//
+//      instance: is the string containing the predicate that has been used to invoke ths behavior.
+//                NOTE: if no paramaters (i.e., further args) are given then instance == behavior_name
+IIWAExtractBehavior::IIWAExtractBehavior(std::string instance){
+    // please set the instance before anything else
+    setInstance(instance);
+
+    // write CUSTOM construction code here...
+    //std::cout<<arg(0)<<": Constructor() executed "<<std::endl;
+
+    //get object to extract
+    object_id = arg(1);
+
+    //get object from which to extract
+    slot_id = arg(2);
+
+    //init tf subscriber
+
+    //initialize buffer
+    tf_buffer = std::make_unique<tf2_ros::Buffer>(nh->get_clock());
+    //initialize listener
+    tf_listener = std::make_shared<tf2_ros::TransformListener>(*tf_buffer);
+
+    have_goal = false;
+
+}
+
+// 2. DEFINE the create function.
+//  this function MUST return the reference to the currente behavior.
+Behavior *IIWAExtractBehavior::create(std::string instance){
+    return new IIWAExtractBehavior(instance);
+}
+
+
+// now let's implement the CUSTOM core of our behavior (virtual functions).
+
+// 3. DEFINE the start function.
+//  this function executed only once at the beginning of the execution
+void IIWAExtractBehavior::start(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": start() executed "<<std::endl;
+
+}
+
+// 4. DEFINE the perceptualSchema.
+//  this function is executed at the specified frequency.
+//      If TRUE is returned, the motorSchema may be executed
+bool IIWAExtractBehavior::perceptualSchema(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
+
+    //this->setRate(1);
+    this->setRate(5);
+
+    cartesian_target = iiwa_subscribe_tf(slot_id);
+
+    object_pose = iiwa_subscribe_tf(object_id);
+
+    have_goal = false;
+    if(cartesian_target.size() != 0 && object_pose.size()!=0){
+        have_goal = true;
+    }
+
+    wm_lock();
+    if(have_goal){
+        wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
+    }
+    wm_unlock();
+
+    return have_goal;
+}
+
+// 5. DEFINE the motorSchema.
+//  this function is executed at the specified frequency (+ delay of perceptualSchema), 
+//  but only if: 
+//      - the perceptualSchema returns true
+//      - all releasers along the WM branch are true
+//      - all goals along the WM branch are false
+//  if these conditions are not satisfied, only perceptualSchema is executed.
+void IIWAExtractBehavior::motorSchema(){
+    // write CUSTOM code here...
+    //std::cout<<arg(0)<<": motorSchema() executed "<<std::endl;
+    wm_lock();
+    // SELF-SOLVING CONTENTION
+    if(wmv_solve_once<std::string>("iiwa") == this->getInstance()){
+        // if here, I'm in control of IIWA
+        wmv_set<std::string>("iiwa.action", this->getInstance());
+        wmv_set<std::string>("iiwa.mode", "insertion_cartesian_impedance");
+
+        //send the cartesian target
+        //  NOTE: here we have to implement a sort of peg-in-hole
+        //      the target has to randomly change a bit to shake a little the robot
+
+        double lin_limit = 10.0; //10.0;
+        double yaw_limit = 0.2;
+        double ang_limit = 0.1;
+
+        //shakle the robot
+        std::vector<double> noisy_cartesian_target;
+        noisy_cartesian_target.push_back(cartesian_target[0] ); // 5mm
+        noisy_cartesian_target.push_back(cartesian_target[1] );
+        noisy_cartesian_target.push_back(cartesian_target[2] + rnd.real(-lin_limit,0) );
+        noisy_cartesian_target.push_back(cartesian_target[3] + rnd.real(-yaw_limit,yaw_limit) ); // 10deg 
+        noisy_cartesian_target.push_back(cartesian_target[4] + rnd.real(-ang_limit,ang_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[5] + rnd.real(-ang_limit,ang_limit) );
+
+        std::vector<std::vector<double>> one_point_motion;
+        one_point_motion.push_back(noisy_cartesian_target);
+
+        wmv_set<std::vector<std::vector<double>>>("iiwa.motion", one_point_motion);
+
+        IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
+
+        if(!cartesian_pose_reached(cartesian_target, state.cartesian_position,7,0.10)){
+        //if(!cartesian_pose_reached(cartesian_target, object_pose)){
+            wmv_set<bool>("extracted("+object_id+","+slot_id+")", false);
+            std::cout<<"extraction running:"<<std::endl;
+            plot_cartesian_difference(cartesian_target, state.cartesian_position);
+        }
+        else {
+            std::cout<<"extraction accomplished!"<<std::endl;
+            wmv_set<bool>("extracted("+object_id+","+slot_id+")", true);
+        }
+
+
+    }
+    wm_unlock();
+}
+
+// 6. DEFINE the exit function.
+//  this function executed only once at the end of the execution
+void IIWAExtractBehavior::exit(){
+    // write CUSTOM code here...
+    std::cout<<arg(0)<<": exit() executed "<<std::endl;
+
+    wm_lock();
+    wmv_withdraw<std::string>("iiwa");
+    wmv_set<bool>(this->getInstance() + ".done", false);
+    wm_unlock();
+}
+
+
+std::vector<double> IIWAExtractBehavior::iiwa_subscribe_tf(std::string target_frame){
+
+        geometry_msgs::msg::TransformStamped t;
+
+        std::string start_frame = "iiwa_base_link";
+        
+        try {
+            //t = tf_buffer->lookupTransform(target_frame, start_frame, tf2::TimePointZero);
+            t = tf_buffer->lookupTransform(start_frame, target_frame, tf2::TimePointZero);
+            //t = tf_buffer->lookupTransform(target_frame, start_frame, nh->get_clock()->now(),rclcpp::Duration(1000000));
+            std::cout<<arg(0)<<": TF FOUND"<<std::endl;
+
+            tf2::Quaternion q(
+                t.transform.rotation.x,
+                t.transform.rotation.y,
+                t.transform.rotation.z,
+                t.transform.rotation.w);
+
+            tf2::Matrix3x3 m(q);
+            double roll, pitch, yaw;
+            m.getRPY(roll, pitch, yaw);
+            
+            //NOTE: IIWA EE seems to use YPR!
+            std::vector<double> iiwa_cartesian_goal{
+                t.transform.translation.x*1000.0,
+                t.transform.translation.y*1000.0,
+                t.transform.translation.z*1000.0,
+                //roll,
+                //pitch,
+                //yaw
+                yaw,
+                pitch,
+                roll
+            };
+
+            return iiwa_cartesian_goal;
+        } catch (const tf2::TransformException & ex) {
+            std::cout<<arg(0)<<": unable to find transform from "<<start_frame<<" to "<<target_frame<<std::endl;
+            return std::vector<double>();
+        }
+    }
+
+
 
 
 

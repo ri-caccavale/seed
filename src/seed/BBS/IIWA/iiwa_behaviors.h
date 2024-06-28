@@ -477,6 +477,51 @@ protected:
 
 
 
+/* 
+*  *******************************************************************************
+*                                   IIWA EXTRACT
+*  *******************************************************************************
+*/
+
+class IIWAExtractBehavior : public Behavior {
+public:
+    IIWAExtractBehavior(std::string instance);
+    
+    static Behavior *create(std::string instance);
+
+    bool perceptualSchema();
+
+    void motorSchema();
+
+    void start();
+    
+    void exit();
+
+    std::vector<double> iiwa_subscribe_tf(std::string target_frame);
+
+protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+    std::string msg;
+
+    std::string object_id;
+    std::string slot_id;
+
+    std::vector<double> cartesian_target;
+    std::vector<double> object_pose;
+    Random rnd;
+
+    bool have_goal;
+
+    //tf subscriber
+    std::shared_ptr<tf2_ros::TransformListener> tf_listener{nullptr};
+    std::unique_ptr<tf2_ros::Buffer> tf_buffer;
+};
+
+
+
 
 /* 
 *  *******************************************************************************

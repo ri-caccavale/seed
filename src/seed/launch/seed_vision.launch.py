@@ -29,7 +29,7 @@ def generate_launch_description():
             package="tf2_ros",
             executable="static_transform_publisher",
             name="iiwa_to_home",
-            arguments=["0.5", "0", "0.2", "0", "3.14", "0", "iiwa_base_link", "home"],
+            arguments=["0.5", "0", "0.25", "0", "3.14", "0", "iiwa_base_link", "home"],
             # output="screen",
         ),
         Node(
@@ -49,8 +49,8 @@ def generate_launch_description():
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
-            name="iiwa_to_test1_final",
-            arguments=["0.8", "0", "0.1", "2.14", "-1.39", "1.56", "iiwa_base_link", "test1_final"], # NOTE: yaw, pitch, roll
+            name="test1_to_test1_final",
+            arguments=["-0.15", "0", "0.0", "0", "0", "0", "robot_bottle.3", "test1_final"], # NOTE: yaw, pitch, roll
             # output="screen",
         ),
         Node(
@@ -154,6 +154,23 @@ def generate_launch_description():
             executable="static_transform_publisher",
             name="brick21_to_pre",
             arguments=["0", "0.0", "-0.07", "0", "0", "0", "brick21", "brick21.pre"], # NOTE: yaw, pitch, roll
+            # output="screen",
+        ),
+        
+        
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="iiwa_to_gnd",
+            arguments=["0.55", "-0.11", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd.over"],
+            # output="screen",
+        ),
+        
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="gnd_to_pre",
+            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd.over", "gnd.pre"],
             # output="screen",
         ),
         

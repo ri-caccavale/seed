@@ -166,6 +166,8 @@ void WSG50ManagerBehavior::motorSchema(){
             double obj_w = 25.0; //THIS IS THE LOWER LIMIT!
             if(current_target.find("brick") != std::string::npos)
                 obj_w = 65.0;
+            else if(current_target.find("bottle") != std::string::npos)
+                obj_w = 45.0; //75.0;
 
             action_executed = wsg50.do_grasp(obj_w, 50.0); //NOTE: this is sort of general purpose 
             //std::cout<<"\t garsp end "<<clk.toc()<<std::endl;
