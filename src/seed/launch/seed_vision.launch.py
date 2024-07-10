@@ -29,7 +29,7 @@ def generate_launch_description():
             package="tf2_ros",
             executable="static_transform_publisher",
             name="iiwa_to_home",
-            arguments=["0.5", "0", "0.25", "0", "3.14", "0", "iiwa_base_link", "home"],
+            arguments=["0.4", "0", "0.35", "0", "3.14", "0", "iiwa_base_link", "home"],
             # output="screen",
         ),
         Node(
@@ -50,7 +50,7 @@ def generate_launch_description():
             package="tf2_ros",
             executable="static_transform_publisher",
             name="test1_to_test1_final",
-            arguments=["-0.15", "0", "0.0", "0", "0", "0", "robot_bottle.3", "test1_final"], # NOTE: yaw, pitch, roll
+            arguments=["0.15", "0", "0.0", "0", "0", "0", "robot_bottle.3", "test1_final"], # NOTE: yaw, pitch, roll
             # output="screen",
         ),
         Node(
@@ -58,7 +58,7 @@ def generate_launch_description():
             executable="static_transform_publisher",
             name="iiwa_to_cam2",
             #arguments=["0.186", "0.002", "-0.064", "0", "0", "0", "iiwa_base_link", "frontal_camera_link"], # NOTE: yaw, pitch, roll
-            arguments=["0.186", "0.02", "-0.064", "0", "0", "0", "iiwa_base_link", "frontal_camera_link"], # NOTE: yaw, pitch, roll
+            arguments=["0.186", "-0.055", "-0.015", "0", "0", "0", "iiwa_base_link", "frontal_camera_link"], # NOTE: yaw, pitch, roll
             # output="screen",
         ),
         Node(
@@ -139,39 +139,85 @@ def generate_launch_description():
             executable="static_transform_publisher",
             name="marker_to_brick21",
             arguments=["0", "0.0", "-0.025", "1.57", "-1.57", "0", "marker_21", "brick21"], # NOTE: yaw, pitch, roll
-            #arguments=["0", "0.05", "0", "0", "-4.71", "4.71", "marker_11", "brick11"], # NOTE: yaw, pitch, roll
-            # output="screen",
         ),
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
             name="brick21_to_over",
             arguments=["0", "0.0", "-0.05", "0", "0", "0", "brick21", "brick21.over"], # NOTE: yaw, pitch, roll
-            # output="screen",
         ),
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
             name="brick21_to_pre",
             arguments=["0", "0.0", "-0.07", "0", "0", "0", "brick21", "brick21.pre"], # NOTE: yaw, pitch, roll
-            # output="screen",
+        ),
+        
+        
+        
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="marker_to_brick22",
+            arguments=["0", "0.0", "-0.025", "1.57", "-1.57", "0", "marker_22", "brick22"], # NOTE: yaw, pitch, roll
+        ),
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="brick22_to_over",
+            arguments=["0", "0.0", "-0.05", "0", "0", "0", "brick22", "brick22.over"], # NOTE: yaw, pitch, roll
+        ),
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="brick22_to_pre",
+            arguments=["0", "0.0", "-0.07", "0", "0", "0", "brick22", "brick22.pre"], # NOTE: yaw, pitch, roll
+        ),
+        
+        
+        
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="iiwa_to_gnd1",
+            arguments=["0.55", "-0.11", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd1.over"],
+        ),
+        
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="gnd1_to_pre",
+            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd1.over", "gnd1.pre"],
         ),
         
         
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
-            name="iiwa_to_gnd",
-            arguments=["0.55", "-0.11", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd.over"],
-            # output="screen",
+            name="iiwa_to_gnd2",
+            arguments=["0.55", "0.0", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd2.over"],
         ),
         
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
-            name="gnd_to_pre",
-            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd.over", "gnd.pre"],
-            # output="screen",
+            name="gnd2_to_pre",
+            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd2.over", "gnd2.pre"],
+        ),
+        
+        
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="iiwa_to_gnd3",
+            arguments=["0.55", "0.11", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd3.over"],
+        ),
+        
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="gnd3_to_pre",
+            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd3.over", "gnd3.pre"],
         ),
         
         
@@ -201,11 +247,13 @@ def generate_launch_description():
             PythonLaunchDescriptionSource([os.path.join(
             get_package_share_directory('seed'), 'launch'), '/iiwa_upper_rs_launch.py'] ),
             launch_arguments = { "align_depth.enable" : "True",
-            			  "depth_module.profile" : "640x480x30",
-            			  "rgb_camera.profile" : "640x480x30", 
+            			  "depth_module.depth_profile" : "640x480x30",
+            			  "rgb_camera.color_profile" : "640x480x30", 
             			  "depth_qos": "SENSOR_DATA",
             			  "color_qos": "SENSOR_DATA",
-            			  "serial_no": "'213322073062'"
+            			  "serial_no": "'213322073062'",
+            			  "camera_name": "camera",
+            			  "camera_namespace": ""
             			  }.items(),
         ),
         IncludeLaunchDescription(
@@ -218,13 +266,13 @@ def generate_launch_description():
             PythonLaunchDescriptionSource([os.path.join(
             get_package_share_directory('seed'), 'launch'), '/iiwa_frontal_rs_launch.py'] ),
             launch_arguments = { "align_depth.enable" : "True",
-            			  "depth_module.profile" : "640x480x30",
-            			  "rgb_camera.profile" : "640x480x30", 
+            			  "depth_module.depth_profile" : "640x480x30",
+            			  "rgb_camera.color_profile" : "640x480x30", 
             			  "depth_qos": "SENSOR_DATA",
             			  "color_qos": "SENSOR_DATA",
             			  "serial_no": "'213322071559'",
             			  "camera_name": "frontal_camera",
-            			  "camera_namespace": "frontal_camera"
+            			  "camera_namespace": ""
             			  }.items(),
         ),
         IncludeLaunchDescription(

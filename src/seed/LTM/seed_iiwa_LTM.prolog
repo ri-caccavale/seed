@@ -235,6 +235,7 @@ schema(iiwaTest1, [
 			iiwaGo(robot_bottle.2),iiwaWait(w2),
 			iiwaGo(robot_bottle.3),iiwaWait(w3),
 			wsg50Grasp(bottle),
+			%iiwaGo(home)
 			iiwaGo(test1_final)
 				]), 0, ["TRUE"] ] ], 
 	[], []).
@@ -305,4 +306,5 @@ schema(wsg50Grasp(Obj), [], [gripper.hold(Obj)], [] ).
 schema(wsg50Release(Obj), [], [-gripper.hold(Obj)], [] ).
 
 % --
+
 

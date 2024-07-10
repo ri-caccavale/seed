@@ -314,6 +314,9 @@ protected:
     static bool registered;
     std::string msg;
 
+    std::string start_pos;
+    std::string end_pos;
+
     std::string frame_name;
     bool have_goal;
     std::vector<std::vector<double>> cartesian_goal;

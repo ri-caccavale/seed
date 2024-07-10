@@ -409,6 +409,15 @@ IIWAGoBehavior::IIWAGoBehavior(std::string instance){
     tf_listener = std::make_shared<tf2_ros::TransformListener>(*tf_buffer);
 
     have_goal = false;
+
+    //if second argument is empty
+    if(arg(2,false) != ""){
+        start_pos = arg(1);
+        end_pos = arg(2);
+    }
+    else
+        end_pos = arg(1);
+
 }
 
 // 2. DEFINE the create function.
@@ -428,8 +437,8 @@ void IIWAGoBehavior::start(){
 
     //needed to give the time to subscribe!
     sleep(1);
-
-    cartesian_goal.push_back( iiwa_subscribe_tf( arg(1) ) );
+    
+    cartesian_goal.push_back( iiwa_subscribe_tf( end_pos ) );
 
     if(cartesian_goal[0].empty()){
         std::cout<<arg(0)<<": FRAME is not in TF, checking DB "<<std::endl;
@@ -441,7 +450,7 @@ void IIWAGoBehavior::start(){
             while (std::getline(infile, line)){
                 std::istringstream ss(line);
                 double fx, fy, fz, fa, fb, fc;
-                if(ss>>frame_name>>fx>>fy>>fz>>fa>>fb>>fc && frame_name == arg(1)){
+                if(ss>>frame_name>>fx>>fy>>fz>>fa>>fb>>fc && frame_name == end_pos){
                     std::vector<double> c_goal = {fx,fy,fz,deg2rad(fa),deg2rad(fb),deg2rad(fc)};
                     cartesian_goal.push_back(c_goal);
                     have_goal = true;
@@ -503,6 +512,7 @@ bool IIWAGoBehavior::perceptualSchema(){
 
     wm_lock();
     if(have_goal){
+
         wmv_compete<std::string>("iiwaManager", "iiwa", this->getInstance());
 
         IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
@@ -1016,7 +1026,7 @@ bool IIWAInsertBehavior::perceptualSchema(){
     //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
 
     //this->setRate(1);
-    this->setRate(5);
+    this->setRate(2);
 
     cartesian_target = iiwa_subscribe_tf(slot_id);
 
@@ -1057,18 +1067,18 @@ void IIWAInsertBehavior::motorSchema(){
         //  NOTE: here we have to implement a sort of peg-in-hole
         //      the target has to randomly change a bit to shake a little the robot
 
-        double lin_limit = 30.0; //10.0;
+        double lin_limit = 15.0; //10.0;
         double yaw_limit = 0.1;
         double ang_limit = 0.02;
 
         //shakle the robot
         std::vector<double> noisy_cartesian_target;
-        noisy_cartesian_target.push_back(cartesian_target[0] +   rnd.real(-lin_limit,lin_limit) ); // 5mm
-        noisy_cartesian_target.push_back(cartesian_target[1] +   rnd.real(-lin_limit,lin_limit) );
-        noisy_cartesian_target.push_back(cartesian_target[2] +   rnd.real(-lin_limit,lin_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[0] + rnd.real(-lin_limit,lin_limit) ); // 5mm
+        noisy_cartesian_target.push_back(cartesian_target[1] + rnd.real(-lin_limit,lin_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[2] + rnd.real(-lin_limit,lin_limit) );
         noisy_cartesian_target.push_back(cartesian_target[3] + rnd.real(-yaw_limit,yaw_limit) ); // 10deg 
-        noisy_cartesian_target.push_back(cartesian_target[4] ); //+ rnd.real(-ang_limit,ang_limit) );
-        noisy_cartesian_target.push_back(cartesian_target[5] ); //+ rnd.real(-ang_limit,ang_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[4] + rnd.real(-ang_limit,ang_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[5] + rnd.real(-ang_limit,ang_limit) );
 
         std::vector<std::vector<double>> one_point_motion;
         one_point_motion.push_back(noisy_cartesian_target);
@@ -1077,7 +1087,7 @@ void IIWAInsertBehavior::motorSchema(){
 
         IIWA_state state = wmv_get<IIWA_state>("iiwa.state");
 
-        if(!cartesian_pose_reached(cartesian_target, state.cartesian_position,7,0.10)){
+        if(!cartesian_pose_reached(cartesian_target, state.cartesian_position,8,0.10)){
         //if(!cartesian_pose_reached(cartesian_target, object_pose)){
             wmv_set<bool>("inserted("+object_id+","+slot_id+")", false);
             std::cout<<"insertion running:"<<std::endl;

@@ -21,8 +21,7 @@ from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 
 
-configurable_parameters = [{'name': 'depth_module.profile',         'default': '640x480x30', 'description': 'depth prof.'},
-			    {'name': 'rgb_camera.profile',           'default': '640x480x30', 'description': 'color prof.'},
+configurable_parameters = [
 			    #{'name': 'depth_info_qos',               'default': 'SENSOR_DATA', 'description': 'depth qos'},
 			    #{'name': 'color_info_qos',               'default': 'SENSOR_DATA', 'description': 'depth qos'},
 			    {'name': 'depth_qos',                    'default': 'SENSOR_DATA', 'description': 'depth qos'},
