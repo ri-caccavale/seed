@@ -179,6 +179,10 @@ protected:
     std::vector<std::vector<double>> current_motion;
     std::vector<double> steady_pose;
 
+    //IIWA check early stop
+    int stop_counter;
+    std::vector<double> old_pose;
+
     //IIWA motion variables
 
     int motion_i;

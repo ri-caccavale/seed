@@ -267,37 +267,37 @@ schema(-iiwaTower(Obj1,Obj2,Obj3), [
 	[hardSequence([iiwaUnstack(Obj3,Obj2),iiwaUnstack(Obj2,Obj1)]), 0, ["TRUE"] ] ], 
 	[], []).
 
-schema(iiwaUnstack(Obj1,Obj2), [
-	[hardSequence([iiwaDetach(Obj1,Obj2),iiwaWait(w0),iiwaPut(Obj1,gnd)]), 0, ["TRUE"] ] ], 
+schema(iiwaUnstack(Obj1,FromObj2,ToObj3), [
+	[hardSequence([iiwaDetach(Obj1,FromObj2),iiwaWait(w0),iiwaPut(Obj1,ToObj3)]), 0, ["TRUE"] ] ], 
 	[], []).
 
 
-schema(iiwaStack(Obj1,Obj2), [
-	[hardSequence([iiwaPick(Obj1),iiwaWait(w0),iiwaAttach(Obj1,Obj2)]), 0, ["TRUE"] ] ], 
+schema(iiwaStack(Obj1,FromObj2,ToObj3), [
+	[hardSequence([iiwaPick(Obj1,FromObj2),iiwaWait(w0),iiwaAttach(Obj1,ToObj3)]), 0, ["TRUE"] ] ], 
 	[], []).
 	
 	
 
-schema(iiwaPick(Obj), [
-	[hardSequence([iiwaGo(any,Obj.pre),iiwaGo(Obj.pre,Obj),iiwaWait(w1),wsg50Grasp(Obj),iiwaGo(Obj,home),timer(Obj.taken,true,0.1)]), 0, ["TRUE"] ] ], 
-	[Obj.taken], []).
-%schema(iiwaPick(Obj1,Obj2), [
-%	[hardSequence([iiwaGo(Obj1.pre),iiwaGo(Obj1),iiwaWait(w1),wsg50Grasp(Obj1),iiwaGo(Obj2.pre),iiwaGo(home),timer(Obj1.taken,true,0.1)]), 0, ["TRUE"] ] ], 
-%	[Obj1.taken], []).
+%schema(iiwaPick(Obj), [
+%	[hardSequence([iiwaGo(any,Obj.pre),iiwaGo(Obj.pre,Obj),iiwaWait(w1),wsg50Grasp(Obj),iiwaGo(Obj,home),timer(Obj.taken,true,0.1)]), 0, ["TRUE"] ] ], 
+%	[Obj.taken], []).
+schema(iiwaPick(Obj1,FromObj2), [
+	[hardSequence([iiwaGo(FromObj2.pre),iiwaGo(FromObj2),iiwaWait(w1),wsg50Grasp(Obj1),iiwaGo(FromObj2.pre),iiwaGo(home),timer(Obj1.taken,true,0.1)]), 0, ["TRUE"] ] ], 
+	[Obj1.taken], []).
 
 	
-schema(iiwaPut(Obj1,Obj2), [
-	[hardSequence([iiwaGo(any,Obj2.pre),iiwaGo(Obj2.pre,Obj2.over),iiwaWait(w3),wsg50Release(Obj1),iiwaGo(home),timer(on(Obj1,Obj2),true,0.1)]), 0, ["TRUE"] ] ], 
-	[on(Obj1,Obj2)], []).
+schema(iiwaPut(Obj1,OnObj2), [
+	[hardSequence([iiwaGo(any,OnObj2.pre),iiwaGo(OnObj2.pre,OnObj2.over),iiwaWait(w3),wsg50Release(Obj1),iiwaGo(home),timer(on(Obj1,OnObj2),true,0.1)]), 0, ["TRUE"] ] ], 
+	[on(Obj1,OnObj2)], []).
 
 
 
-schema(iiwaAttach(Obj1,Obj2), [
-	[hardSequence([iiwaGo(any,Obj2.pre),iiwaWait(w2),iiwaInsert(Obj1,Obj2.over),iiwaWait(w3),wsg50Release(Obj1),iiwaGo(Obj2.over,home),timer(on(Obj1,Obj2),true,0.1)]), 0, ["TRUE"] ] ], 
-	[on(Obj1,Obj2)], []).
+schema(iiwaAttach(Obj1,OnObj2), [
+	[hardSequence([iiwaGo(any,OnObj2.pre),iiwaWait(w2),iiwaInsert(Obj1,OnObj2.over),iiwaWait(w3),wsg50Release(Obj1),iiwaGo(OnObj2.over,home),timer(on(Obj1,OnObj2),true,0.1)]), 0, ["TRUE"] ] ], 
+	[on(Obj1,OnObj2)], []).
 	
-schema(iiwaDetach(Obj1,Obj2), [
-	[hardSequence([iiwaGo(any,Obj1.pre),iiwaGo(Obj1.pre,Obj1),iiwaWait(w2),wsg50Grasp(Obj1),iiwaExtract(Obj1,Obj2.pre),iiwaWait(w3),iiwaGo(Obj2.pre,home),timer(Obj1.taken,true,0.1)]), 0, ["TRUE"] ] ], 
+schema(iiwaDetach(Obj1,FromObj2), [
+	[hardSequence([iiwaGo(any,Obj1.pre),iiwaGo(Obj1.pre,Obj1),iiwaWait(w2),wsg50Grasp(Obj1),iiwaExtract(Obj1,FromObj2.pre),iiwaWait(w3),iiwaGo(FromObj2.pre,home),timer(Obj1.taken,true,0.1)]), 0, ["TRUE"] ] ], 
 	[Obj1.taken], []).
 
 

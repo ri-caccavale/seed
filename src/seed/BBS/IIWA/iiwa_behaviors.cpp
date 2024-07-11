@@ -112,6 +112,9 @@ bool IIWAManagerBehavior::perceptualSchema(){
         std::cout<<arg(0)<<": executing "<<new_action<<std::endl;
         current_action = new_action;
 
+        old_pose.clear();
+        stop_counter = 0;
+
         // check if IIWA mode is changed
         std::string new_mode = wmv_get<std::string>("iiwa.mode");
         if(new_mode != current_mode){
@@ -255,22 +258,46 @@ void IIWAManagerBehavior::exit(){
 
 std::string IIWAManagerBehavior::iiwa_reach_cartesian_pose(){
 
-    //check if target pose is not reached
-    if(!cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position)){
-        //if so, set target pose again and wait for the robot to reach it
-
-        // ISSUE: with impedance control the target is often not reached!
-        //      let's try by adding a offset to the target pose -> not working
-        std::vector<double> target_cartesian_position = current_motion[motion_i];
-
-        iiwa_interface.setCartesianPosition(target_cartesian_position);
-        //std::cout<<"running..."<<std::endl;
-        return "RUNNING";
-    }
     
-    iiwa_interface.setCartesianPosition(current_state.cartesian_position);
-    std::cout<<arg(0)<<": pose is reached"<<std::endl;
-    return "ACCOMPLISHED";
+
+    //check if target pose is reached
+    if(cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position)){
+    //if(cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position, 5.0, 0.02)){
+
+        iiwa_interface.setCartesianPosition(current_state.cartesian_position);
+        std::cout<<arg(0)<<": pose is reached"<<std::endl;
+        return "ACCOMPLISHED";
+
+    }
+    //check if the robot is still and the target pose is almost reached!
+    //  NOTE: this is designed to finalize actions even if the robot is interacting with something
+    else if(old_pose.size()!=0 && cartesian_pose_reached(old_pose, current_state.cartesian_position)
+        && cartesian_pose_reached(current_motion[motion_i], current_state.cartesian_position, 10.0, 0.2)){
+
+        if(stop_counter > 100){
+            iiwa_interface.setCartesianPosition(current_state.cartesian_position);
+            std::cout<<arg(0)<<": pose is almost reached, and robot is stopped!"<<std::endl;
+            return "ACCOMPLISHED";
+        }
+        else{
+            stop_counter++;
+            //std::cout<<"action seems ended (counter is "<<stop_counter<<")..."<<std::endl;
+        }
+
+    }
+    else
+        stop_counter = 0;
+    //Otherwise, set target pose again and wait for the robot to reach it
+
+    // ISSUE: with impedance control the target is often not reached!
+    //      let's try by adding a offset to the target pose -> not working
+    std::vector<double> target_cartesian_position = current_motion[motion_i];
+
+    old_pose = current_state.cartesian_position;
+
+    iiwa_interface.setCartesianPosition(target_cartesian_position);
+    //std::cout<<"running..."<<std::endl;
+    return "RUNNING";
 }
 
 std::string IIWAManagerBehavior::iiwa_execute_cartesian_motion(){
@@ -523,7 +550,7 @@ bool IIWAGoBehavior::perceptualSchema(){
             wmv_set<bool>(frame_name+".near", false);
 
         if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position))
-        //if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 15.0, 0.1))
+        //if(cartesian_pose_reached(cartesian_goal[0], state.cartesian_position, 20.0, 0.2))
             wmv_set<bool>(frame_name+".reached", true);
         else
             wmv_set<bool>(frame_name+".reached", false);
