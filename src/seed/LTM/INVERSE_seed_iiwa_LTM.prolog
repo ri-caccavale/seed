@@ -263,10 +263,6 @@ schema(iiwaTower(Obj1,Obj2,Obj3), [
 	[hardSequence([iiwaStack(Obj2,Obj1),iiwaStack(Obj3,Obj2)]), 0, ["TRUE"] ] ], 
 	[], []).
 
-schema(-iiwaTower(Obj1,Obj2,Obj3), [
-	[hardSequence([iiwaUnstack(Obj3,Obj2),iiwaUnstack(Obj2,Obj1)]), 0, ["TRUE"] ] ], 
-	[], []).
-
 schema(iiwaUnstack(Obj1,FromObj2,ToObj3), [
 	[hardSequence([iiwaDetach(Obj1,FromObj2),iiwaWait(w0),iiwaPut(Obj1,ToObj3)]), 0, ["TRUE"] ] ], 
 	[], []).
@@ -305,6 +301,33 @@ schema(iiwaDetach(Obj1,FromObj2), [
 
 
 % -- TASKS AUTOMATICALLY GENERATED FROM INVERSION PROCESS!!
+
+% result of invert(iiwaStack(brick21,brick20),INV) modifying  iiwaGo(home,brick21) -> iiwaGo(home,rnd)
+schema(-iiwaPick(brick21),
+	[[hardSequence([
+		timer(brick21.taken,true,0.1),
+		%iiwaGo(home,brick21),
+		wsg50Release(brick21),
+		iiwaWait(w1),
+		iiwaGo(brick21,brick21.pre),
+		iiwaGo(brick21.pre,home)]),0,[TRUE]]],[],[]).
+
+schema(-iiwaAttach(brick21,brick20),
+	[[hardSequence([
+		timer(on(brick21,brick20),true,0.1),
+		iiwaGo(home,brick20.over),
+		wsg50Grasp(brick21),
+		iiwaWait(w3),
+		iiwaExtract(brick21,brick20.over),
+		iiwaWait(w2),
+		iiwaGo(brick20.pre,home)]),0,[TRUE]]],[],[]).
+
+
+schema(-iiwaStack(brick21,brick20),
+	[[hardSequence([
+		-iiwaAttach(brick21,brick20),
+		iiwaWait(w0),
+		-iiwaPick(brick21)]),0,[TRUE]]],[],[]).
 
 % --
 

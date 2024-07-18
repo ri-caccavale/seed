@@ -465,6 +465,11 @@ void IIWAGoBehavior::start(){
     //needed to give the time to subscribe!
     sleep(1);
     
+    if(end_pos == "rnd"){
+        //select a random free slot on the ground (gnd1, gnd2, gnd3)
+        //  for now it is fixed to gnd1
+        end_pos = "gnd1";
+    }
     cartesian_goal.push_back( iiwa_subscribe_tf( end_pos ) );
 
     if(cartesian_goal[0].empty()){
@@ -497,6 +502,7 @@ void IIWAGoBehavior::start(){
     }
     else{
         have_goal = true;
+        frame_name = end_pos;
         std::cout<<arg(0)<<": have goal (tf)! "<<std::endl;
     }
     

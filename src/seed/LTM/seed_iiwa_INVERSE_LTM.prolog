@@ -166,6 +166,8 @@ schema(get(_,_,_), [], [], [] ).
 schema(get(_,_), [], [], [] ).
 
 %timer(X,V,W): set the WM variable X to a value V after W seconds (waiting time)
+schema(timer(V,true,_), [], [V], [] ).
+schema(timer(V,false,_), [], [-V], [] ).
 schema(timer(_,_,_), [], [], [] ).
 
 %compete(X,T,V,P): compete to write on a variable X of type T the value V every period P
@@ -272,7 +274,7 @@ schema(iiwaUnstack(Obj1,Obj2), [
 
 schema(iiwaStack(Obj1,Obj2), [
 	[hardSequence([iiwaPick(Obj1),iiwaWait(w0),iiwaAttach(Obj1,Obj2)]), 0, ["TRUE"] ] ], 
-	[], []).
+	[on(Obj1,Obj2)], []).
 	
 	
 
@@ -315,6 +317,47 @@ schema(wsg50Grasp(Obj), [], [gripper.hold(Obj)], [] ).
 schema(wsg50Release(Obj), [], [-gripper.hold(Obj)], [] ).
 
 % --
+
+
+
+
+
+% -- TASKS AUTOMATICALLY GENERATED FROM INVERSION PROCESS!!
+
+% result of invert(iiwaStack(brick21,brick20),INV) modifying  
+%	1. iiwaGo(home,brick21) -> iiwaGo(home,rnd)
+%	2. task GOAL set as GOAL of the last action in sequence
+schema(-iiwaPick(brick21),
+	[[hardSequence([
+		timer(brick21.taken,false,0.1),
+		iiwaGo(home,rnd), %iiwaGo(home,brick21),
+		wsg50Release(brick21),
+		iiwaWait(w1),
+		iiwaGo(brick21,brick21.pre),
+		iiwaGo(brick21.pre,home)]),0,["TRUE"]]],[iiwaGo(brick21.pre, home).done],[]).
+
+schema(-iiwaAttach(brick21,brick20),
+	[[hardSequence([
+		timer(on(brick21,brick20),false,0.1),
+		iiwaGo(home,brick20.over),
+		wsg50Grasp(brick21),
+		iiwaWait(w3),
+		iiwaExtract(brick21,brick20.over),
+		iiwaWait(w2),
+		iiwaGo(brick20.pre,home)]),0,["TRUE"]]],[iiwaGo(brick20.pre, home).done],[]).
+
+
+schema(-iiwaStack(brick21,brick20),
+	[[hardSequence([
+		-iiwaAttach(brick21,brick20),
+		iiwaWait(w0),
+		-iiwaPick(brick21)]),0,["TRUE"]]],[iiwaGo(brick21.pre, home).done],[]).
+
+% --
+
+
+
+
 
 
 % INVERSION OPERATOR (-)

@@ -180,45 +180,45 @@ def generate_launch_description():
             package="tf2_ros",
             executable="static_transform_publisher",
             name="iiwa_to_gnd1",
-            arguments=["0.55", "-0.11", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd1.over"],
+            arguments=["0.57", "-0.144", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd1"], #"gnd1.over"],
         ),
         
-        Node(
-            package="tf2_ros",
-            executable="static_transform_publisher",
-            name="gnd1_to_pre",
-            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd1.over", "gnd1.pre"],
-        ),
+        #Node(
+        #    package="tf2_ros",
+        #    executable="static_transform_publisher",
+        #    name="gnd1_to_pre",
+        #    arguments=["0", "0", "-0.01", "0", "0", "0", "gnd1.over", "gnd1.pre"],
+        #),
         
         
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
             name="iiwa_to_gnd2",
-            arguments=["0.55", "0.0", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd2.over"],
+            arguments=["0.50", "-0.030", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd2"], #"gnd2.over"],
         ),
         
-        Node(
-            package="tf2_ros",
-            executable="static_transform_publisher",
-            name="gnd2_to_pre",
-            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd2.over", "gnd2.pre"],
-        ),
+        #Node(
+        #    package="tf2_ros",
+        #    executable="static_transform_publisher",
+        #    name="gnd2_to_pre",
+        #    arguments=["0", "0", "-0.01", "0", "0", "0", "gnd2.over", "gnd2.pre"],
+        #),
         
         
         Node(
             package="tf2_ros",
             executable="static_transform_publisher",
             name="iiwa_to_gnd3",
-            arguments=["0.55", "0.11", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd3.over"],
+            arguments=["0.57", "0.084", "-0.050", "0", "3.14", "0", "iiwa_base_link", "gnd3"], #"gnd3.over"],
         ),
         
-        Node(
-            package="tf2_ros",
-            executable="static_transform_publisher",
-            name="gnd3_to_pre",
-            arguments=["0", "0", "-0.01", "0", "0", "0", "gnd3.over", "gnd3.pre"],
-        ),
+        #Node(
+        #    package="tf2_ros",
+        #    executable="static_transform_publisher",
+        #    name="gnd3_to_pre",
+        #    arguments=["0", "0", "-0.01", "0", "0", "0", "gnd3.over", "gnd3.pre"],
+        #),
         
         
         #Node(
