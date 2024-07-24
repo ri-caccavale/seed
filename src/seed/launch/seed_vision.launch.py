@@ -251,7 +251,7 @@ def generate_launch_description():
             			  "rgb_camera.color_profile" : "640x480x30", 
             			  "depth_qos": "SENSOR_DATA",
             			  "color_qos": "SENSOR_DATA",
-            			  "serial_no": "'213322073062'",
+            			  "serial_no": "'827112072041'",
             			  "camera_name": "camera",
             			  "camera_namespace": ""
             			  }.items(),
