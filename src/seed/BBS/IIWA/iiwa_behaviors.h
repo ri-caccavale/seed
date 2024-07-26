@@ -522,6 +522,8 @@ protected:
 
     bool have_goal;
 
+    double fixed_target_z;
+
     //tf subscriber
     std::shared_ptr<tf2_ros::TransformListener> tf_listener{nullptr};
     std::unique_ptr<tf2_ros::Buffer> tf_buffer;

@@ -1265,6 +1265,8 @@ void IIWAExtractBehavior::start(){
     // write CUSTOM code here...
     //std::cout<<arg(0)<<": start() executed "<<std::endl;
 
+    fixed_target_z = -1;
+
 }
 
 // 4. DEFINE the perceptualSchema.
@@ -1275,7 +1277,8 @@ bool IIWAExtractBehavior::perceptualSchema(){
     //std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
 
     //this->setRate(1);
-    this->setRate(5);
+    //this->setRate(5);
+    this->setRate(10); //shackle harder!
 
     cartesian_target = iiwa_subscribe_tf(slot_id);
 
@@ -1283,6 +1286,8 @@ bool IIWAExtractBehavior::perceptualSchema(){
 
     have_goal = false;
     if(cartesian_target.size() != 0 && object_pose.size()!=0){
+        if(fixed_target_z < 0.0)
+            fixed_target_z = cartesian_target[2] + 20.0; //add 2 cm to the .over tf (ONLY ONCE!)
         have_goal = true;
     }
 
@@ -1322,12 +1327,12 @@ void IIWAExtractBehavior::motorSchema(){
 
         //shakle the robot
         std::vector<double> noisy_cartesian_target;
-        noisy_cartesian_target.push_back(cartesian_target[0] ); // 5mm
-        noisy_cartesian_target.push_back(cartesian_target[1] );
-        noisy_cartesian_target.push_back(cartesian_target[2] + rnd.real(-lin_limit,0) );
-        noisy_cartesian_target.push_back(cartesian_target[3] + rnd.real(-yaw_limit,yaw_limit) ); // 10deg 
-        noisy_cartesian_target.push_back(cartesian_target[4] + rnd.real(-ang_limit,ang_limit) );
-        noisy_cartesian_target.push_back(cartesian_target[5] + rnd.real(-ang_limit,ang_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[0] + rnd.real(-lin_limit,0) ); // 5mm
+        noisy_cartesian_target.push_back(cartesian_target[1] + rnd.real(-lin_limit,0) );
+        noisy_cartesian_target.push_back(fixed_target_z + rnd.real(-lin_limit,0) ); //NOTE: this is to avoid infinite following of bricks' Z
+        noisy_cartesian_target.push_back(cartesian_target[3]); //+ rnd.real(-yaw_limit,yaw_limit) ); // 10deg 
+        noisy_cartesian_target.push_back(cartesian_target[4]); //+ rnd.real(-ang_limit,ang_limit) );
+        noisy_cartesian_target.push_back(cartesian_target[5]); //+ rnd.real(-ang_limit,ang_limit) );
 
         std::vector<std::vector<double>> one_point_motion;
         one_point_motion.push_back(noisy_cartesian_target);
