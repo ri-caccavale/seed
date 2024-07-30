@@ -272,6 +272,26 @@ schema(iiwaTest(package), [
 			iiwaGo(robot_ball_package.3),iiwaWait(w6),
 			wsg50Release(ball)]), 0, ["TRUE"] ] ], 
 	[], []).
+	
+	
+
+
+schema(iiwaTest(pen), [
+	[hardSequence([%iiwaGo(robot_bottle_bowl.1),iiwaWait(w4),
+			iiwaGo(robot_pen.2),iiwaWait(w5),
+			iiwaGo(robot_pen.3),iiwaWait(w6),
+			wsg50Grasp(pen),
+			iiwaGo(home)]), 0, ["TRUE"] ] ], 
+	[], []).
+
+schema(iiwaTest(cup), [
+	[hardSequence([%iiwaGo(robot_bottle_bowl.1),iiwaWait(w4),
+			iiwaGo(robot_pen_cup.2),iiwaWait(w5),
+			iiwaGo(robot_pen_cup.3),iiwaWait(w6),
+			wsg50Release(pen)]), 0, ["TRUE"] ] ], 
+	[], []).
+
+
 
 
 schema(iiwaUnstack(Obj1,Obj2), [
