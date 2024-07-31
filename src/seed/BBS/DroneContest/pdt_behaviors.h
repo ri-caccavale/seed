@@ -1,10 +1,12 @@
-#include "../seed.h"
+#include "seed.h"
 
 #include "tf2/exceptions.h"
 #include "tf2_ros/transform_listener.h"
 #include "tf2_ros/buffer.h"
 
-class ExploreBehaviour : public Behaviour{
+using namespace seed;
+
+class ExploreBehaviour : public Behavior{
 public:
     ExploreBehaviour(std::string instance);
 
@@ -24,6 +26,11 @@ protected:
 
     int sample_element();
 
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     // random number generator
     std::mt19937 rnd;
 
@@ -42,7 +49,7 @@ protected:
 
 
 
-class PathBehaviour : public Behaviour{
+class PathBehaviour : public Behavior{
 public:
     PathBehaviour(std::string instance);
 
@@ -57,6 +64,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::vector<std::string> path;
     int current_target;
 
@@ -71,7 +83,7 @@ protected:
 // ********** CONCRETE PDT BEHAVIORS **********//
 
 
-class TakePictureBehaviour : public WMVBehaviour{
+class TakePictureBehaviour : public Behavior { //WMVBehavior{
 public:
     TakePictureBehaviour(std::string instance);
 
@@ -86,6 +98,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     bool done;
 
     std::unique_ptr<tf2_ros::Buffer> tf_buffer;
@@ -96,7 +113,7 @@ protected:
 
 
 
-class WatchToBehaviour : public WMVBehaviour{
+class WatchToBehaviour : public Behavior { //WMVBehavior{
 public:
     WatchToBehaviour(std::string instance);
 
@@ -111,6 +128,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::string target_frame;
     std::string command;
     std::string topic;
@@ -122,7 +144,7 @@ protected:
 };
 
 
-class FlyToBehaviour : public WMVBehaviour{
+class FlyToBehaviour : public Behavior { //WMVBehavior{
 public:
     FlyToBehaviour(std::string instance);
 
@@ -137,6 +159,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::string target_frame;
     std::string command;
     std::string topic;
@@ -149,7 +176,7 @@ protected:
 };
 
 
-class GoToBehaviour : public WMVBehaviour{
+class GoToBehaviour : public Behavior { //WMVBehavior{
 public:
     GoToBehaviour(std::string instance);
 
@@ -164,6 +191,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::string target_frame;
     std::string command;
     std::string topic;
@@ -177,7 +209,7 @@ protected:
 
 
 
-class FollowBehaviour : public WMVBehaviour{
+class FollowBehaviour : public Behavior { //WMVBehavior{
 public:
     FollowBehaviour(std::string instance);
 
@@ -192,6 +224,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::string target_frame;
     std::string command;
     std::string topic;
@@ -204,7 +241,7 @@ protected:
 };
 
 
-class TakeOffBehaviour : public WMVBehaviour{
+class TakeOffBehaviour : public Behavior { //WMVBehavior{
 public:
     TakeOffBehaviour(std::string instance);
 
@@ -219,6 +256,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::string command;
     std::string topic;
     std::string contended_variable;
@@ -227,7 +269,7 @@ protected:
 };
 
 
-class LandBehaviour : public WMVBehaviour{
+class LandBehaviour : public Behavior { //WMVBehavior{
 public:
     LandBehaviour(std::string instance);
 
@@ -242,6 +284,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::string command;
     std::string topic;
     std::string contended_variable;
@@ -250,7 +297,7 @@ protected:
 };
 
 
-class WaitBehaviour : public WMVBehaviour{
+class WaitBehaviour : public Behavior { //WMVBehavior{
 public:
     WaitBehaviour(std::string instance);
 
@@ -265,6 +312,11 @@ public:
     void exit();
 
 protected:
+    //NOTE: this variable is used to self-register the class into the BBS
+    //inline static bool registered = BehaviorBasedSystem::add("template",&TemplateBehavior::create); //this should be done in the .cpp
+    static std::string behavior_name;
+    static bool registered;
+
     std::string command;
     std::string topic;
     std::string contended_variable;

@@ -48,6 +48,8 @@
 //	further reading: https://www.cppstories.com/2018/02/factory-selfregister/
 #include "template/template.h"
 
+#include "DroneContest/pdt_behaviors.h"
+
 namespace seed{
 
 bool wakeUp(std::string behavior, std::string instance){

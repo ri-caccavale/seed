@@ -23,16 +23,6 @@ endif()
 # do not use seed_interfaces package
 add_compile_definitions(SEED_INTERFACES=0)
 
-# from WSG50
-#add_definitions(-DOSNAME_LINUX)
-set(WSG50_ETH_DRIVER_C_SRC
-  BBS/IIWA/wsg_50_cpp_driver/src/cmd.c
-  BBS/IIWA/wsg_50_cpp_driver/src/msg.c
-  BBS/IIWA/wsg_50_cpp_driver/src/serial.c
-  BBS/IIWA/wsg_50_cpp_driver/src/tcp.c
-  BBS/IIWA/wsg_50_cpp_driver/src/udp.c
-  )
-
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
@@ -55,7 +45,6 @@ find_package(tf2_ros REQUIRED)
 include_directories(
   include
   BBS
-  BBS/IIWA/wsg_50_cpp_driver/include
   /usr/lib/swi-prolog/include
   ${OpenCV_INCLUDE_DIRS}
 )
@@ -89,7 +78,6 @@ endforeach()
 add_executable(seed
   ${seed_SRC}
   ${seed_BBS}
-  ${WSG50_ETH_DRIVER_C_SRC}
 )
 message("NOTE: if source files are missing, please clean before build")
 # use: rm -r build install

@@ -1,8 +1,4 @@
-#include "../seed.h"
-
-#include "tf2/exceptions.h"
-#include "tf2_ros/transform_listener.h"
-#include "tf2_ros/buffer.h"
+#include "pdt_behaviors.h"
 
 
 // ***** ***** ***** EXPLORE ***** ***** ***** //
@@ -41,7 +37,7 @@ ExploreBehaviour::ExploreBehaviour(std::string instance): rnd(std::random_device
     //explorables.push_back("exp4");
 
     //get from ROS2 param
-    nh->declare_parameter("frames_to_explore");
+    nh->declare_parameter("frames_to_explore", std::vector<std::string>());
     nh->get_parameter("frames_to_explore",explorables);
 
     std::fill_n(std::back_inserter(weights), explorables.size(), 0.0);
@@ -102,7 +98,7 @@ void ExploreBehaviour::motorSchema(){
     //update weights
     update_weights();
 
-    std::vector<WM_node*> children = wm_get_child_nodes();
+    std::vector<WM_node*> children = wm_get_child_nodes()[0];
 
     if(children.size()==0){
         //start a new exploration
@@ -232,7 +228,7 @@ PathBehaviour::PathBehaviour(std::string instance){
     // write CUSTOM construction code here...
         
     //get from ROS2 param
-    nh->declare_parameter("path");
+    nh->declare_parameter("path", std::vector<std::string>());
     nh->get_parameter("path",path);
     current_target = 0;
 
@@ -287,7 +283,7 @@ void PathBehaviour::motorSchema(){
     //start new exploration if none is running
     wm_lock();
 
-    std::vector<WM_node*> children = wm_get_child_nodes();
+    std::vector<WM_node*> children = wm_get_child_nodes()[0];
     
     if(current_target >= path.size()){
         wm_unlock();
@@ -962,7 +958,6 @@ TakeOffBehaviour::TakeOffBehaviour(std::string instance){
     setInstance(instance);
     // write CUSTOM construction code here...
 
-    target_frame = arg(1);
     contended_variable = SEED_NAME + ".command";
     topic = SEED_NAME + "/command";
     command = getInstance();
@@ -1082,7 +1077,6 @@ LandBehaviour::LandBehaviour(std::string instance){
     setInstance(instance);
     // write CUSTOM construction code here...
 
-    target_frame = arg(1);
     contended_variable = SEED_NAME + ".command";
     topic = SEED_NAME + "/command";
     command = getInstance();
@@ -1202,7 +1196,6 @@ WaitBehaviour::WaitBehaviour(std::string instance){
     setInstance(instance);
     // write CUSTOM construction code here...
 
-    target_frame = arg(1);
     contended_variable = SEED_NAME + ".command";
     topic = SEED_NAME + "/command";
     command = getInstance();
