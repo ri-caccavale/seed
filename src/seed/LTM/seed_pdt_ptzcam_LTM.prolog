@@ -70,7 +70,7 @@ includeEffect(Schema,X):-
 schema(alive,[
 	[inputStream,0,["TRUE"]],
 	[rosStream,0,["TRUE"]],
-	[gui,0,["TRUE"]],
+	%[gui,0,["TRUE"]],
 	[lnd_camera,0,[start,-stop]],
 	[memory,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],

@@ -28,7 +28,7 @@ def generate_launch_description():
         #     executable = "static_transform_publisher",
         #     arguments = ["6", "1", "1.5", "0", "0", "0", "map", "exp21"]),
         Node(
-            package='seed_pdt',
+            package='seed',
             executable='seed',
             name='mimic',
             output="screen",
@@ -41,7 +41,7 @@ def generate_launch_description():
             ]
         ),
         Node(
-            package='seed_pdt',
+            package='seed',
             executable='seed',
             name='mimic',
             output="screen",
