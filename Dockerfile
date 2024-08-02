@@ -24,6 +24,9 @@ RUN . /opt/ros/$ROS_DISTRO/setup.sh && \
 	ros-${ROS_DISTRO}-aruco-opencv \
 	ros-${ROS_DISTRO}-librealsense2* \
 	ros-${ROS_DISTRO}-realsense2-* \
+	# rover manager pkgs
+	ros-${ROS_DISTRO}-geometry-msgs \
+	ros-${ROS_DISTRO}-nav2-msgs \
 	# TRY WITH CYCLONEDDS
 	ros-${ROS_DISTRO}-rmw-cyclonedds-cpp \ 
 	libboost-all-dev \
