@@ -16,12 +16,15 @@ RoverManager::RoverManager() : Node("rover_manager")
     tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
     subscription_ = this->create_subscription<std_msgs::msg::String>(
-        "seed_rover/command", 1,
+        //"seed_rover/command", 1,
+        "seed_pdt_rover/command", 1,
         std::bind(&RoverManager::command_callback, this, std::placeholders::_1));
 
     this->timer_ = this->create_wall_timer(
         std::chrono::milliseconds(500),
         std::bind(&RoverManager::command_manager_callback, this));
+        
+    std::cout<<"rover_manager created"<<std::endl;
 }
 
 
@@ -168,6 +171,9 @@ void RoverManager::command_manager_callback()
         rclcpp::shutdown();
         return;
     }
+    
+    std::cout<<"rover_manager, new_command: "<<new_command<<std::endl;
+    std::cout<<"rover_manager, current_command: "<<current_command<<std::endl;
 
     if(new_command != current_command){
 

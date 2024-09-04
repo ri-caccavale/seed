@@ -29,5 +29,10 @@ ament_target_dependencies(rover_manager rclcpp std_msgs tf2 tf2_ros geometry_msg
 install(TARGETS
   rover_manager
   DESTINATION lib/${PROJECT_NAME})
+  
+install(DIRECTORY
+  launch
+  DESTINATION share/${PROJECT_NAME}/
+)
 
 ament_package()

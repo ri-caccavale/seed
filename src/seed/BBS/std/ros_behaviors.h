@@ -112,7 +112,7 @@ public:
         std::cout<<"SEED (ros_stream): exited"<<std::endl;
     }
     void start(){
-        //std::cout<<"SYSTEM: "<<getName()<<" on!\n";
+        std::cout<<"SYSTEM: "<<getName()<<" on!\n";
     }
 
 //callbacks:

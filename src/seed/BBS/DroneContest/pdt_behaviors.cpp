@@ -696,7 +696,7 @@ void FlyToBehaviour::exit(){
 
 // 1. PROVIDE a unique name to this behavior
 //  the behavior will be identified by this name
-std::string GoToBehaviour::behavior_name = "watchto";
+std::string GoToBehaviour::behavior_name = "goto";
 
 // 2. ADD this behavior (identified by the behavior_name) to the BBS for possible activation
 bool GoToBehaviour::registered = BehaviorBasedSystem::add(behavior_name,&GoToBehaviour::create);
