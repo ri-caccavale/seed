@@ -131,7 +131,7 @@ void ExploreBehaviour::motorSchema(){
         w_time[current_target] = 0.0; //reset time-based component
     }
     // if action is failed
-    else if(wmv_get<double>(explorables[current_target] + ".unreachable")>0.0){
+    else if(wmv_get<bool>(explorables[current_target] + ".unreachable")){
         std::cout<<"current explorative action "<<children[0]->instance<<" FAILED"<<std::endl;
         wm_remove_child_node(children[0]->instance);
 
@@ -159,14 +159,14 @@ void ExploreBehaviour::update_weights(){
 
     for(auto i=0; i<explorables.size(); i++){
         //if target is still reachable
-        if(wmv_get<double>(explorables[i]+".unreachable")<0.5){
+        if(!wmv_get<bool>(explorables[i]+".unreachable")){
             
                 //NOTE: we can also use the distance (explorables[i]+".distance") to weight the targets
         
             //update the time-based component of the weight
             w_time[i] = w_time[i] + k_time;
             //if target is requessted (i.e. other agents are unable to reach it)
-            if(wmv_get<double>(explorables[i]+".prioritized")>0.5)
+            if(wmv_get<bool>(explorables[i]+".prioritized"))
                 //apply the reach bonus
                 weights[i] = w_time[i] + k_reach*w_time[i];
             else
@@ -317,7 +317,7 @@ void PathBehaviour::motorSchema(){
         current_target++;
     }
     // if action is failed
-    else if(wmv_get<double>(path[current_target] + ".unreachable")>0.0){
+    else if(wmv_get<bool>(path[current_target] + ".unreachable")){
         std::cout<<"current explorative action "<<children[0]->instance<<" FAILED"<<std::endl;
         wm_remove_child_node(children[0]->instance);
 

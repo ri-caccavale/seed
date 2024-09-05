@@ -38,6 +38,8 @@ private:
     std::shared_ptr<tf2_ros::Buffer> tf_buffer_;
     std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
 
+    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr rover_feedback_pb_;
+
 
 
     std::vector<std::string> instance2vector(std::string schemaInstance);

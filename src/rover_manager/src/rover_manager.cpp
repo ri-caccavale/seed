@@ -16,9 +16,10 @@ RoverManager::RoverManager() : Node("rover_manager")
     tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
     subscription_ = this->create_subscription<std_msgs::msg::String>(
-        //"seed_rover/command", 1,
         "seed_pdt_rover/command", 1,
         std::bind(&RoverManager::command_callback, this, std::placeholders::_1));
+        
+    rover_feedback_pb_ = this->create_publisher<std_msgs::msg::String>("seed_pdt_rover/state", 1);
 
     this->timer_ = this->create_wall_timer(
         std::chrono::milliseconds(500),
@@ -144,7 +145,8 @@ geometry_msgs::msg::TransformStamped RoverManager::get_tf(std::string source_fra
 {
     geometry_msgs::msg::TransformStamped transform_stamped;
     try {
-        transform_stamped = tf_buffer_->lookupTransform(target_frame, source_frame, tf2::TimePointZero);
+        //transform_stamped = tf_buffer_->lookupTransform(target_frame, source_frame, tf2::TimePointZero);
+        transform_stamped = tf_buffer_->lookupTransform(source_frame, target_frame, tf2::TimePointZero);
         //RCLCPP_INFO(this->get_logger(), "Got transform: %f, %f, %f",
         //            transform_stamped.transform.translation.x,
         //            transform_stamped.transform.translation.y,
@@ -263,9 +265,11 @@ void RoverManager::execute_command(std::string cmd)
 
       auto goal_msg = nav2_msgs::action::NavigateToPose::Goal();
 
+      goal_msg.pose.header.frame_id = "map";
+      goal_msg.pose.header.stamp = this->now();
       goal_msg.pose.pose.position.x = target_tf.transform.translation.x;
       goal_msg.pose.pose.position.y = target_tf.transform.translation.y;
-      //goal_msg.pose.pose.position.z = 0.0; //not used
+      goal_msg.pose.pose.position.z = 0.0; //not used
       goal_msg.pose.pose.orientation.x = target_quat.x();
       goal_msg.pose.pose.orientation.y = target_quat.y();
       goal_msg.pose.pose.orientation.z = target_quat.z();
@@ -273,6 +277,8 @@ void RoverManager::execute_command(std::string cmd)
 
 
       RCLCPP_INFO(this->get_logger(), "Sending goal to nav2");
+      std::cout<<"\t going to "<<goal_msg.pose.pose.position.x<<", "<<goal_msg.pose.pose.position.y<<", "<<yaw<<std::endl;
+      std::cout<<"\t quat "<<goal_msg.pose.pose.orientation.x<<", "<<goal_msg.pose.pose.orientation.y<<", "<<goal_msg.pose.pose.orientation.z<<", "<<goal_msg.pose.pose.orientation.w<<std::endl;
 
       auto send_goal_options = rclcpp_action::Client<nav2_msgs::action::NavigateToPose>::SendGoalOptions();
       send_goal_options.goal_response_callback = std::bind(&RoverManager::nav2_goal_response_callback, this, std::placeholders::_1);
@@ -310,15 +316,17 @@ void RoverManager::nav2_goal_response_callback(std::shared_ptr<rclcpp_action::Cl
 void RoverManager::nav2_feedback_callback(std::shared_ptr<rclcpp_action::ClientGoalHandle<nav2_msgs::action::NavigateToPose>>,
                         const std::shared_ptr<const nav2_msgs::action::NavigateToPose::Feedback> feedback)
 {
-    RCLCPP_INFO(this->get_logger(), "Current position: (%.2f, %.2f)",
-                feedback->current_pose.pose.position.x,
-                feedback->current_pose.pose.position.y);
+    //RCLCPP_INFO(this->get_logger(), "Current position: (%.2f, %.2f)",
+    //            feedback->current_pose.pose.position.x,
+    //            feedback->current_pose.pose.position.y);
+    
+    //this is invoked continuously during the exxecution, for now we do nothing
 }
 
 void RoverManager::nav2_result_callback(const rclcpp_action::ClientGoalHandle<nav2_msgs::action::NavigateToPose>::WrappedResult &result)
 {
     switch (result.code) {
-        case rclcpp_action::ResultCode::SUCCEEDED:
+        case rclcpp_action::ResultCode::SUCCEEDED: {
             RCLCPP_INFO(this->get_logger(), "Goal was reached");
 
             current_command = "";
@@ -326,18 +334,27 @@ void RoverManager::nav2_result_callback(const rclcpp_action::ClientGoalHandle<na
             nav2_running = false;
 
             break;
-        case rclcpp_action::ResultCode::CANCELED:
+        }
+        case rclcpp_action::ResultCode::CANCELED: {
             RCLCPP_INFO(this->get_logger(), "Goal was canceled");
             break;
-        case rclcpp_action::ResultCode::ABORTED:
+        }
+        case rclcpp_action::ResultCode::ABORTED: {
             RCLCPP_INFO(this->get_logger(), "Goal was aborted");
+            
+            //advise SEED that goal is not reachable
+            std_msgs::msg::String failure_msg;
+            failure_msg.data = instance2vector(current_command)[1] + ".unreachable";
+            rover_feedback_pb_->publish(failure_msg);
+            
 
             current_command = "";
             command_running = false;
             nav2_running = false;
 
             break;
-        default:
+        }
+        default: {
             RCLCPP_INFO(this->get_logger(), "Unknown result code");
             
             current_command = "";
@@ -345,6 +362,7 @@ void RoverManager::nav2_result_callback(const rclcpp_action::ClientGoalHandle<na
             nav2_running = false;
 
             break;
+        }
     }
 
     //rclcpp::shutdown();
