@@ -21,6 +21,11 @@ public:
     //using GoalHandleNavigateToPose = rclcpp_action::ClientGoalHandle<NavigateToPose>;
 
     RoverManager();
+    
+    inline void all_stop(){
+      std::cout<<"STOPPING ROBOT!"<<std::endl;
+      this->client_ptr_->async_cancel_all_goals();
+    }
 
 private:
     rclcpp_action::Client<nav2_msgs::action::NavigateToPose>::SharedPtr client_ptr_;

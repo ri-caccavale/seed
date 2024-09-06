@@ -174,15 +174,15 @@ void RoverManager::command_manager_callback()
         return;
     }
     
-    std::cout<<"rover_manager, new_command: "<<new_command<<std::endl;
-    std::cout<<"rover_manager, current_command: "<<current_command<<std::endl;
+    //std::cout<<"rover_manager, new_command: "<<new_command<<std::endl;
+    //std::cout<<"rover_manager, current_command: "<<current_command<<std::endl;
 
     if(new_command != current_command){
 
       if(command_running){
         std::cout<<"rover_manager: switching from "<<current_command<<" to "<<new_command<<std::endl;
 
-        if(nav2_running){
+        if(nav2_running && current_command != "cancelling"){
             /*
           if(cancel_goal()){
             execute_command(new_command);
@@ -193,10 +193,10 @@ void RoverManager::command_manager_callback()
           }
             */
 
+	  std::cout<<"cancelling all nav2 goals "<<std::endl;
           this->client_ptr_->async_cancel_all_goals();
-
-          execute_command(new_command);
-          current_command = new_command;
+          current_command = "cancelling";
+          //no the manager will wait for the goal to be cancelled (which sets nav2_running to FALSE)!
         }
         //NOTE: cancel here commands that are not executed through nav2!
       }
@@ -288,9 +288,9 @@ void RoverManager::execute_command(std::string cmd)
       this->client_ptr_->async_send_goal(goal_msg, send_goal_options);
 
       nav2_running = true;
-  }else if (cv[0] == "stop"){
+  }else if (cv[0] == "wait"){
     //do nothing (previous goal already canceld)
-    RCLCPP_INFO(this->get_logger(), "Rover stopped");
+    RCLCPP_INFO(this->get_logger(), "Rover waiting");
   }
   //NOTE: add here commands that are not executed through nav2
   else {
@@ -337,6 +337,11 @@ void RoverManager::nav2_result_callback(const rclcpp_action::ClientGoalHandle<na
         }
         case rclcpp_action::ResultCode::CANCELED: {
             RCLCPP_INFO(this->get_logger(), "Goal was canceled");
+            
+            current_command = "";
+            command_running = false;
+            nav2_running = false;
+            
             break;
         }
         case rclcpp_action::ResultCode::ABORTED: {
@@ -379,6 +384,11 @@ int main(int argc, char **argv)
     rclcpp::init(argc, argv);
     auto node = std::make_shared<RoverManager>();
     rclcpp::spin(node);
+    
+    // not stopping the robot!
+    //node->all_stop();
+    //sleep(1);
+    
     rclcpp::shutdown();
     return 0;
 }
