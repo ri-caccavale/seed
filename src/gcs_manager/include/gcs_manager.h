@@ -16,6 +16,9 @@
 //#include <boost/network/uri.hpp>
 #include <fstream>
 
+//JSON
+#include <jsoncpp/json/json.h>
+
 
 using namespace std::chrono_literals;
 
@@ -49,6 +52,6 @@ private:
     
     std::string read_json_from_file(std::string filename);
 
-    void parse_json();
+    void parse_json(std::string json_string);
 
 };

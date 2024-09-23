@@ -30,6 +30,8 @@ RUN . /opt/ros/$ROS_DISTRO/setup.sh && \
 	# TRY WITH CYCLONEDDS
 	ros-${ROS_DISTRO}-rmw-cyclonedds-cpp \ 
 	libboost-all-dev \
+	#JSON CPP
+	libjsoncpp-dev \
 	#libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev \
 	#libxcb-util-dev \
 	libxcb-xinerama0 \

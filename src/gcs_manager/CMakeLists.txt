@@ -26,6 +26,9 @@ include_directories(
 add_executable(gcs_manager src/gcs_manager.cpp)
 ament_target_dependencies(gcs_manager rclcpp std_msgs tf2 tf2_ros geometry_msgs nav2_msgs)
 
+target_link_libraries(gcs_manager
+  jsoncpp )
+
 install(TARGETS
   gcs_manager
   DESTINATION lib/${PROJECT_NAME})

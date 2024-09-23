@@ -26,7 +26,10 @@ GCSManager::GCSManager() : Node("gcs_manager")
         
     std::cout<<"rover_manager created"<<std::endl;
 */
-    
+
+    std::string json_string = read_json_from_file("DC2024");
+    parse_json(json_string);
+    std::cout<<"bye"<<std::endl;
 }
 
 
@@ -174,7 +177,7 @@ std::string GCSManager::wget_json(std::string jury_ip, std::string jury_port, st
 
 std::string GCSManager::read_json_from_file(std::string filename){
     std::cout<<"GCS: reading file"<<std::endl;
-    std::ifstream file("/home/user/ros2_ws/src/gcs_manager/missions/" + filename + ".json"); 
+    std::ifstream file("/home/user/ros2_ws/src/gcs_manager/missions/" + filename + ".Json"); 
     std::string str;
     std::string file_contents;
     while (std::getline(file, str))
@@ -191,8 +194,15 @@ std::string GCSManager::read_json_from_file(std::string filename){
     return file_contents;
 }
 
-void GCSManager::parse_json(){
+void GCSManager::parse_json(std::string json_string){
     //TODO
+    
+    Json::Reader reader;
+    Json::Value js;
+    
+    reader.parse(json_string, js);
+    std::cout<<"manche: "<<js["manche"].asString()<<std::endl;
+    std::cout<<"markers: "<<js["markers"].asString()<<std::endl;
 }
 
 
