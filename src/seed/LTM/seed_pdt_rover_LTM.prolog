@@ -70,8 +70,9 @@ includeEffect(Schema,X):-
 schema(alive,[
 	[inputStream,0,["TRUE"]],
 	[rosStream,0,["TRUE"]],
-	%[gui,0,["TRUE"]],
 	[ldc_rover_task,0,["TRUE"]],%[start,-stop]],
+	%[gui,0,["TRUE"]],
+	[show(ldc_rover_task),0,["TRUE"]],
 	[memory,0,["TRUE"]],
 	[requestStream,0,["TRUE"]] ],
 	[],
@@ -125,38 +126,38 @@ schema(team\picture,[
 
 schema(ldc_rover_task,[
 	[tfobserver,0,["TRUE"]],
-	[explore,0,["TRUE"]],
-	[team\follow\path,0,["TRUE"]],
-	[team\return\base,0,["TRUE"]],
-	[team\picture,0,["TRUE"]] ],
+	[team\follow\path,0,[team.path.enabled]],
+	[team\return\base,0,[team.return.enabled]],
+	%[team\picture,0,["TRUE"]],
+	[explore,0,["TRUE"]] ],
 	[],
 	[] ).
 
 schema(team\follow\path,[
 	[meet\at\path0,0,["TRUE"]],
 	[followPath,0,[drone.path0.ready,rover.path0.ready]], 
-	[state(path.accomplished,seed/state),0,[followPath.done]] ],
+	[rosState(path.accomplished,seed/state),0,[followPath.done]] ],
 	[path.accomplished],
 	[] ).
 	
 schema(meet\at\P,[
 	[goto(P),0,["TRUE"]],
 	[wait,0,[P.reached]],
-	[state(rover.P.ready,seed/state),0,[P.reached]] ],
+	[rosState(rover.P.ready,seed/state),0,[P.reached]] ],
 	[rover.P.ready,drone.P.ready],
 	[] ).
 	
 schema(team\return\base,[
 	[goto(home),0,["TRUE"]],
 	[wait,0,[home.reached]],
-	[state(rover.returned.home,seed/state),0,[home.reached]] ],
+	[rosState(rover.returned.home,seed/state),0,[home.reached]] ],
 	[rover.returned.home,drone.returned.home],
 	[] ).
 	
 schema(team\picture,[
 	[goto(picture),0,["TRUE"]],
 	[wait,0,[picture.reached]],
-	[state(rover.picture.ready,seed/state),0,[picture.reached]] ],
+	[rosState(rover.picture.ready,seed/state),0,[picture.reached]] ],
 	[picture.accomplished], %NOTE: this must be communicated by PTZ
 	[] ).
 

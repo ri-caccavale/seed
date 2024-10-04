@@ -136,8 +136,8 @@ public:
 
         //publish image
         //sensor_msgs::ImagePtr msg = cv_bridge::CvImage(std_msgs::Header(), "bgr8", graphImg).toImageMsg();
-        //image_pub.publish(msg);
         sensor_msgs::msg::Image::SharedPtr msg = cv_bridge::CvImage(std_msgs::msg::Header(), "bgr8", graphImg).toImageMsg();
+        image_pub->publish(*msg.get());
 
 
 #if SHOW_OPENCV_IMAGE
