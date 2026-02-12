@@ -1,6 +1,49 @@
 #include <iostream>
 #include <random>
 
+class radpi{
+public:
+    radpi(){
+        this->ang = 0;
+    }
+    radpi(double a){
+        this->ang = ( a>3.14159 ? a-(2*3.14159) : (a<=-3.14159 ? a+(2*3.14159) : a) );
+    }
+
+    // Overload (double) operator to return the angle value.
+    operator double() { return this->ang; }
+
+    // Overload + operator to add two ang180.
+    double operator+(double a)
+    {
+        //std::cout<<"deg180: "<<this->ang<<" + "<<a<<" = "<<this->ang<<std::endl;
+        double res = this->ang + a;
+        res = ( res>3.14159 ? res-(2*3.14159) : (res<=-3.14159 ? res+(2*3.14159) : res) );
+
+        return res;
+    }
+
+    // Overload - operator to subtradt two ang180.
+    double operator-(double a)
+    {
+        //std::cout<<"deg180: "<<this->ang<<" - "<<a<<" = "<<this->ang<<std::endl;
+        double res = this->ang - a;
+        res = ( res>3.14159 ? res-(2*3.14159) : (res<=-3.14159 ? res+(2*3.14159) : res) );
+
+        return res;
+    }
+
+    // Overload = operator to set from double.
+    double operator=(double a)
+    {
+        this->ang = ( a>3.14159 ? a-(2*3.14159) : (a<=-3.14159 ? a+(2*3.14159) : a) );
+        return this->ang;
+    }
+private:
+    double ang;
+};
+
+
 
 class deg180{
 public:

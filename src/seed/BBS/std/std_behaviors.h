@@ -117,7 +117,10 @@ public:
                 return;
             }
         }
-        remove(WM->getNodesByInstance(this->getInstance())[0]);
+
+        //check if I have not removed myself!
+        if(WM->getNodesByInstance(this->getInstance()).size()>0)
+            remove(WM->getNodesByInstance(this->getInstance())[0]);
         
         pthread_mutex_unlock(&memMutex);
     }

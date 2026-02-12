@@ -1,4 +1,4 @@
-FROM ros:foxy
+FROM ros:humble
 
 #Uncomment the following line if you get the "release file is not valid yet" error during apt-get
 #	(solution from: https://stackoverflow.com/questions/63526272/release-file-is-not-valid-yet-docker)
@@ -18,17 +18,22 @@ RUN . /opt/ros/$ROS_DISTRO/setup.sh && \
 	ros-${ROS_DISTRO}-vision-opencv \
 	ros-${ROS_DISTRO}-image-transport \
 	ros-${ROS_DISTRO}-image-transport-plugins \
+	ros-${ROS_DISTRO}-rmw-cyclonedds-cpp \ 
 	libboost-all-dev \
-	#libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev \
-	#libxcb-util-dev \
 	libxcb-xinerama0 \
+	# for json-based seed_gui
+	nlohmann-json3-dev \
     && rm -rf /var/lib/apt/lists/*
 
 #Environment variables
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DISPLAY=:0
 ENV HOME /home/user
-ENV ROS_DISTRO=foxy
+ENV ROS_DISTRO=$ROS_DISTRO
+
+# set DDS to cyclone! default version of DDS is unreliable!
+# DDS cyclone guide: https://docs.ros.org/en/humble/Installation/DDS-Implementations/Working-with-Eclipse-CycloneDDS.html
+ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 
 #Add non root user using UID and GID passed as argument
 ARG USER_ID

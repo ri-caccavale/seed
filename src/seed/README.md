@@ -13,13 +13,16 @@ During the execution, hierarchical tasks may be retrieved from the LTM and insta
 Notice that SEED specifically allow multiple behaviors to be executed at the same time and exploits attentional regulations and contention scheduling for conflinct management (**competition**).
 
 ### Long-Term Memory (LTM)
+TODO
 
 ### Working Memory (WM)
+TODO
 
 ### Behavior-Based System (BBS)
+TODO
 
 ### Competition
-
+TODO
 
 
 ## Installation and execution via Docker (recomanded)
@@ -81,7 +84,7 @@ If you want to attach a new shell to the previously started container you can us
 ```
 
 
-### Execution
+### Execution (test)
 To execute SEED simply type the following command into one of the attached shell:
 ```
 ros2 run seed seed test
@@ -95,6 +98,11 @@ To start the QT5 GUI you can type `gui` into the shell.
 To start the ROS2 semaphore test type `ros2 semaphore` into the shell (demo output is available in the `/semaphore/out` topic).
 
 
+### Execution (TIM)
+To execute SEED in the Task Inversion and Quality Monitoring (TIM) domain, simply type the following command into one of the attached shell:
+```
+ros2 run seed seed TIM
+```
 
 ## Installation via apt-get (outdated and not recomanded)
 
@@ -145,39 +153,55 @@ seed_[YOUR_APP_NAME]_LTM.prolog
 Different LTM files can be used to specify the set of tasks in the behavioral repository of the system.
 
 ### Add a new behavior to the BBS
+TODO
 
 ### ROS2 interface (ros_behaviors)
+TODO
 
+# References
 
+Main reference.
+```
+@article{caccavale2022robotic,
+  title={A robotic cognitive control framework for collaborative task execution and learning},
+  author={Caccavale, Riccardo and Finzi, Alberto},
+  journal={Topics in Cognitive Science},
+  volume={14},
+  number={2},
+  pages={327--343},
+  year={2022},
+  publisher={Wiley Online Library}
+}
+```
+
+See also.
+```
+@article{cacace2023combining,
+  title={Combining human guidance and structured task execution during physical human--robot collaboration},
+  author={Cacace, Jonathan and Caccavale, Riccardo and Finzi, Alberto and Grieco, Riccardo},
+  journal={Journal of Intelligent Manufacturing},
+  volume={34},
+  number={7},
+  pages={3053--3067},
+  year={2023},
+  publisher={Springer}
+}
+
+@article{caccavale2019kinesthetic,
+  title={Kinesthetic teaching and attentional supervision of structured tasks in human--robot interaction},
+  author={Caccavale, Riccardo and Saveriano, Matteo and Finzi, Alberto and Lee, Dongheui},
+  journal={Autonomous Robots},
+  volume={43},
+  pages={1291--1307},
+  year={2019},
+  publisher={Springer}
+}
+```
 
 # Acknowledgments
+Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Health and Digital Executive Agency (HADEA). Neither the European Union nor HADEA can be held responsible for them. 
+EU -HE Inverse - Grant Agreement 101136067 
 
-
-
-## Implementation
-The SEED architecture is based on a hierarchical decomposition of tasks that can be either abstract (collectors for subtasks) or concrete (actual code). The hierarchical tasks are represented as prolog schemas collected into LTM files in the LTM/ folder. Different LTM files can be used to specify the set of tasks in the behavioral repository of the system. Default file is seed_LTM.prolog, in order to specify a different file you can run the SEED node as follows
-```
-ros2 run seed_pdt seed [NAME]
-```
-The variable [NAME] is used to identify this SEED instance, it automatically load a seed_[NAME]_LTM.prolog file from the LTM/ folder as the repository for that SEED instance.
-
-The nodes that are loaded by default are specified into the "alive" schema.
-
-In order to create a new abstract node you can just add a new schema into the LTM and compose it with other schemata if needed.
-
-In order to create a new concrete node, a new cpp class must be created by implementing the virtual Behavior class. The file countaining the class must be included into the seed_wakeUp.cpp file and the class must be added into the specified list of behaviors (new if entry).
-
-## SEED and Prsima-Drone-Team (PDT) instructions
-
-In the PDT domain, there are two instances of SEED to be called: one for the rover and another for the drone. Both will have their dedicated GUI and task representation. In order to run the, open two terminals:
-- in Terminal1 (drone-side) run the command:
-```
-ros2 run seed_pdt seed pdt_drone
-```
-- in Terminal2 (rover-side) run the command:
-```
-ros2 run seed_pdt seed pdt_rover
-```
-In both cases the GUI should open automatically and the agents should start with the assigned tasks. The output of SEED is published as a string message on the topic /seed_pdt_[AGENT]/command where [AGENT] can be drone or rover.
-
-The input of the system is mainly provided by observing the TF. A tfobserver behavior implements a rule-based system to retrieve regulations and state variables from TF. Rules are specified in the .rules files inside the observer/ direcroty.
+# License
+This project is licensed under the MIT License.
+You are free to use, modify, and distribute this software with proper attribution. See the LICENSE file for details.

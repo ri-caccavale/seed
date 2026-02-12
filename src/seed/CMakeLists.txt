@@ -23,6 +23,17 @@ endif()
 # do not use seed_interfaces package
 add_compile_definitions(SEED_INTERFACES=0)
 
+# from WSG50
+#add_definitions(-DOSNAME_LINUX)
+set(WSG50_ETH_DRIVER_C_SRC
+  BBS/IIWA/wsg_50_cpp_driver/src/cmd.c
+  BBS/IIWA/wsg_50_cpp_driver/src/msg.c
+  BBS/IIWA/wsg_50_cpp_driver/src/serial.c
+  BBS/IIWA/wsg_50_cpp_driver/src/tcp.c
+  BBS/IIWA/wsg_50_cpp_driver/src/udp.c
+  )
+
+
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
@@ -40,13 +51,29 @@ find_package(Qt5Charts REQUIRED)
 
 find_package(tf2_ros REQUIRED)
 
+#INVERSE-specific libraries:
+find_package(plansys2_msgs REQUIRED)
+find_package(task_planner_msgs REQUIRED)
+#UNITN msgs
+find_package(inverse_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+find_package(rclcpp_action REQUIRED)
+find_package(franka_msgs REQUIRED)
+
+# JSON-based GUI
+find_package(nlohmann_json REQUIRED)
+
 # let the compiler search for headers in the include folder
 include_directories(
   include
   BBS
+  BBS/IIWA/wsg_50_cpp_driver/include
   /usr/lib/swi-prolog/include
   ${OpenCV_INCLUDE_DIRS}
+  # JSON-based GUI
+  ${nlohmann_json_INCLUDE_DIRS}
 )
+
 message("opencv: " ${OpenCV_INCLUDE_DIRS})
 message("Qt5Widgets: " ${Qt5Charts_INCLUDE_DIRS})
 message("Qt5Widgets: " ${Qt5Charts_INCLUDE_DIRS})
@@ -77,8 +104,10 @@ endforeach()
 add_executable(seed
   ${seed_SRC}
   ${seed_BBS}
+  ${WSG50_ETH_DRIVER_C_SRC}
 )
 message("NOTE: if source files are missing, please clean before build")
+# use: rm -r build install
 
 ament_target_dependencies(seed 
   rclcpp 
@@ -89,6 +118,15 @@ ament_target_dependencies(seed
   cv_bridge 
   #seed_interfaces
   tf2_ros
+  #inverse-specific:
+  plansys2_msgs
+  task_planner_msgs
+  inverse_msgs
+  std_srvs
+  rclcpp_action
+  franka_msgs
+  # JSON-based GUI
+  nlohmann_json
 )
 
 target_link_libraries(seed

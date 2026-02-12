@@ -13,11 +13,11 @@
 
 //#include "openprs/opaque-pub.h"
 //#include "openprs/mp-pub.h"
-#include "sys/times.h"
-#include "sys/vtimes.h"
-#include "sys/time.h"
-#include <csignal>
-#include <syscall.h>
+//#include "sys/times.h"
+//#include "sys/vtimes.h"
+//#include "sys/time.h"
+//#include <csignal>
+//#include <syscall.h>
 
 
 /*

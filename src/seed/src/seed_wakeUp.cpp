@@ -1,6 +1,6 @@
 #define GUI_Behavior                 1       //include behavior for GUI visualization (needs gtk)
 #define SHOW_Behavior                1       //include show behavior (needs GRAPHVIZ)
-#define VOCAL_Behavior               1       //include vocal_stream behaviors (needs ESPEAK)
+#define VOCAL_Behavior               0       //include vocal_stream behaviors (needs ESPEAK, has problem with HUMBLE)
 #define LEARN_JOY_Behavior           0       //include learning behavior through JOY
 
 
@@ -105,7 +105,8 @@ bool wakeUp(std::string behavior, std::string instance){
 
 #if GUI_Behavior
     else if(behavior=="gui")
-        obj=new GuiBehavior(instance);
+        //obj=new GuiBehavior(instance);
+        obj=new GUIBehavior(instance);
 #endif
 
     // SELF-REGISTERING BEHAVIORS (SINCE SEED 7.0)
