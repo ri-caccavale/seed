@@ -23,6 +23,7 @@ RUN . /opt/ros/$ROS_DISTRO/setup.sh && \
 	libxcb-xinerama0 \
 	# for json-based seed_gui
 	nlohmann-json3-dev \
+	python3-pyqt5 \
     && rm -rf /var/lib/apt/lists/*
 
 #Environment variables
