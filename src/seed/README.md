@@ -1,5 +1,5 @@
 # SEED
-Version 7.1 (ROS2 version + Docker)
+Version 8.0 (ROS2 version + Docker)
 
 This is a dockerized version of a ROS2 node implementing the SEED functionalities. 
 
@@ -97,13 +97,6 @@ To start the QT5 GUI you can type `gui` into the shell.
 
 To start the ROS2 semaphore test type `ros2 semaphore` into the shell (demo output is available in the `/semaphore/out` topic).
 
-
-### Execution (TIM)
-To execute SEED in the Task Inversion and Quality Monitoring (TIM) domain, simply type the following command into one of the attached shell:
-```
-ros2 run seed seed TIM
-```
-
 ## Installation via apt-get (outdated and not recomanded)
 
 This procedure is not recomanded as docker strongly simplifies installation and running on different platforms.
@@ -117,6 +110,7 @@ sudo apt install libgraphviz-dev
 sudo apt install libqt5charts5-dev
 sudo apt install libespeak-dev
 ```
+
 Please refer to the **Dockerfile** for detailed installation instructions. 
 Notice that SEED makes use of swi-prolog for the LTM functionalities, please refer to the offical [website](https://www.swi-prolog.org/) for further details.
 
