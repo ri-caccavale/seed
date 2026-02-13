@@ -1,5 +1,5 @@
 # Introduction
-This is a dockerized version of the SEED framework, including seed and seed_gui packages.
+This is a dockerized version of the SEED (Supervisory system for Emphasis-based Executive Decision-making) framework, including seed and seed_gui packages.
 
 # Instructions
 Here instructions to build and use the package.
@@ -32,5 +32,7 @@ ros2 run seed_gui seed_gui test
 ## Further Instructions
 
 For additional instructions on the specific seed and seed_gui packages please refer to the specific README files:
+
 [SEED Guide](src/seed/README.md)
+
 [SEED_GUI Guide](src/seed_gui/README.md)
