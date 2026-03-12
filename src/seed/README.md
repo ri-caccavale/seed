@@ -219,7 +219,7 @@ Main reference.
   number={2},
   pages={327--343},
   year={2022},
-  publisher={Wiley Online Library}                                                                                                                                                                                                                                                                 
+  publisher={Wiley Online Library}                                                                            
 }
 ```
 
@@ -248,8 +248,11 @@ See also.
 ```
 
 # Acknowledgments
-Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Health and Digital Executive Agency (HADEA). Neither the European Union nor HADEA can be held responsible for them. 
-EU -HE Inverse - Grant Agreement 101136067 
+This repository has been developed with funding from the European Union under the Horizon Europe (HE) Framework Programme through the following projects:
+- Inverse – Grant Agreement No. 101136067
+- euROBIN – Grant Agreement No. 101070596
+
+Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Health and Digital Executive Agency (HADEA). Neither the European Union nor HADEA can be held responsible for them.
 
 # License
 This project is licensed under the MIT License.
