@@ -87,4 +87,4 @@ Views and opinions expressed are however those of the author(s) only and do not 
 
 # License
 This project is licensed under the MIT License.
-You are free to use, modify, and distribute this software with proper attribution. See the LICENSE file for details.
+You are free to use, modify, and distribute this software with proper attribution. See the [LICENSE](src/seed/LICENSE) file for details.
