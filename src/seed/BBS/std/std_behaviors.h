@@ -209,7 +209,9 @@ public:
         if(reqs.size()>0){
             //WM_node *son;
             //son=reqs[0]->addSon(input);
-            reqs[0]->addSon(input);
+            WM_node *son = reqs[0]->addSon(input);
+            if(importance>0)
+                son->setContribution("input",importance);
             //son->ltMagnitude+=importance;
         }
         else

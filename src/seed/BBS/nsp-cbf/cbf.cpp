@@ -62,7 +62,6 @@ void CbfBehavior::start(){
 //      If TRUE is returned, the motorSchema may be executed
 bool CbfBehavior::perceptualSchema(){
     // write CUSTOM code here...
-    std::cout<<arg(0)<<": perceptualSchema() executed "<<std::endl;
     return true;
 }
 
@@ -75,7 +74,6 @@ bool CbfBehavior::perceptualSchema(){
 //  if these conditions are not satisfied, only perceptualSchema is executed.
 void CbfBehavior::motorSchema(){
     // write CUSTOM code here...
-    std::cout<<arg(0)<<": motorSchema() executed "<<std::endl;
 }
 
 // 6. DEFINE the exit function.

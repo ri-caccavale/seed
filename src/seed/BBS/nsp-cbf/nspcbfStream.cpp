@@ -18,7 +18,7 @@ using namespace seed; //this is not needed to compile, but most IDEs require it
 std::string NsPCBFBehavior::behavior_name = "nspcbfStream";
 
 // 2. ADD this behavior (identified by the behavior_name) to the BBS for possible activation
-bool NsPCBFBehavior::registered = BehaviorBasedSystem::add(behavior_name,&TemplateBehavior::create);
+bool NsPCBFBehavior::registered = BehaviorBasedSystem::add(behavior_name,&NsPCBFBehavior::create);
 
 // ...now your behavior has been registered, you may recall it by loading
 //  a predicate in the form "<behavior_name>(<Arg1>, <Arg2>, ..., <ArgN>)" to the WM
@@ -69,7 +69,7 @@ bool NsPCBFBehavior::perceptualSchema(){
 
     wm_unlock();
 
-    sort(new_stack.begin(); new_stack.end());
+    sort(new_stack.begin(), new_stack.end());
 
     if(stack_changed(new_stack)){
         current_stack = new_stack;
@@ -88,7 +88,6 @@ bool NsPCBFBehavior::perceptualSchema(){
 //  if these conditions are not satisfied, only perceptualSchema is executed.
 void NsPCBFBehavior::motorSchema(){
     // write CUSTOM code here...
-    std::cout<<arg(0)<<": motorSchema() executed "<<std::endl;
 
     if(changed){
         //publish new stack
@@ -107,13 +106,13 @@ void NsPCBFBehavior::exit(){
 }
 
 
-std::vector<ECBF> NsPCBFBehavior::search_active_cbf_actions(std::string cbf_act_name = "cbf"){
+std::vector<ECBF> NsPCBFBehavior::search_active_cbf_actions(std::string cbf_act_name){
     std::vector<ECBF> out_stack;
     std::vector<WM_node *> candidates = WM->getNodesByName(cbf_act_name);
     for(auto i=0; i<candidates.size(); i++){
         if(candidates[i]->isBranchReleased()){
             //first param of cbf node is the id/name of the associated cbf
-            ECBF cbf(instance2vector(candidates[i])[1], candidates[i]->emphasis());
+            ECBF cbf(instance2vector(candidates[i]->instance)[1], candidates[i]->emphasis());
             out_stack.push_back(cbf);
         }
     }
@@ -123,7 +122,7 @@ std::vector<ECBF> NsPCBFBehavior::search_active_cbf_actions(std::string cbf_act_
 
 bool NsPCBFBehavior::stack_changed(std::vector<ECBF> new_stack){
     if(new_stack.size() != current_stack.size())
-        return false;
+        return true;
     
     for(auto i=0; i<current_stack.size(); i++){
         if(current_stack[i].name != new_stack[i].name)
