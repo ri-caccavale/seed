@@ -5,7 +5,7 @@
  * 
  */
 
-#include "nsp-cbf.h"
+#include "nspcbfStream.h"
 
 using namespace seed; //this is not needed to compile, but most IDEs require it
 
@@ -113,7 +113,7 @@ std::vector<ECBF> NsPCBFBehavior::search_active_cbf_actions(std::string cbf_act_
     for(auto i=0; i<candidates.size(); i++){
         if(candidates[i]->isBranchReleased()){
             //first param of cbf node is the id/name of the associated cbf
-            ECBF cbf( instance2vector(candidates[i])[1], candidates[i]->emphasis());
+            ECBF cbf(instance2vector(candidates[i])[1], candidates[i]->emphasis());
             out_stack.push_back(cbf);
         }
     }
