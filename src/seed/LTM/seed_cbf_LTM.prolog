@@ -239,9 +239,21 @@ schema(dummy(X), [], [dummy(X).goal], [] ).
 %template(MSG): template behavior used to show how to add behaviors in SEED
 schema(template(_), [], [], [] ).
 
+%specific NSP-CBF operators
+schema(cbf(goto(Pose_tf,Joint_tf)), [], [reached(Pose_tf,Joint_tf)], [f_ldist(Pose_tf,Joint_tf)] ).
+schema(cbf(keep_horizontal(x)), [], [], [f_x_adist(world)] ).
+schema(cbf(keep_horizontal(y)), [], [], [f_y_adist(world)] ).
+schema(cbf(keep_horizontal(z)), [], [], [f_z_adist(world)] ).
+schema(cbf(grasp_disk(Disk_tf,Disk_rad)), [], [reached(Disk_tf,robot_ee,Disk_rad)], [f_ldist(Disk_tf,robot_ee)] ).
+schema(cbf(avoid_spheric(Obstacle_tf,_)), [], [], [f_ldist(Obstacle_tf,robot_ee)] ).
+% open-gripper -> IIWA?
+% close-gripper -> IIWA?
+
 % NSP-CBF NODES
 schema(nspcbfStream, [], [], [] ).
 schema(cbf(_), [], [], [] ).
+
+
 
 schema(test_cbf, [
 	[nspcbfStream,0,["TRUE"]],
